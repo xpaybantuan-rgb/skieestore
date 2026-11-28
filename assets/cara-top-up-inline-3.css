@@ -2,11 +2,11 @@
 
 
 
-.top{gap:14px}.guide-search{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;background:#E0F2FE;color:#0F172A;border:2.5px solid #0F172A;box-shadow:3px 3px 0 #0F172A;border-radius:9px;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap}.guide-search svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wrap{max-width:900px;margin:28px auto;padding:0 18px 30px}.neo-card{background:#fff;border:2.5px solid #0F172A;border-radius:12px;box-shadow:3px 3px 0 #0F172A}.intro{padding:24px;margin-bottom:18px}.guide-kicker{display:block;color:#0756D8;font-size:10px;font-weight:900;letter-spacing:.12em}.intro h1{font-size:clamp(25px,5vw,36px);font-weight:900;margin:7px 0 9px}.intro p,.guide-step p,.guide-reminder li{font-size:13px;color:#334155;line-height:1.75}.guide-steps{display:grid;gap:14px}.guide-step{padding:19px}.guide-step-head{display:flex;align-items:center;gap:13px;margin-bottom:8px}.guide-number{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;background:#FFD600;border:2.5px solid #0F172A;box-shadow:2px 2px 0 #0F172A;border-radius:9px;color:#0F172A;font-size:17px;font-weight:1000}.guide-step h2,.guide-reminder h2{margin:3px 0 0;color:#0F172A;font-size:18px;font-weight:900}.guide-step p{margin:10px 0 0}.guide-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:9px 12px;background:#E0F2FE;border:2px solid #0F172A;border-radius:8px;box-shadow:2px 2px 0 #0F172A;color:#0F172A;font-size:11px;font-weight:900;text-decoration:none}.guide-note{margin-top:12px;padding:11px 13px;background:#FFF7CC;border:2px solid #0F172A;border-radius:8px;color:#334155;font-size:11px;line-height:1.65}.guide-reminder{margin-top:17px;padding:19px}.guide-reminder ul{padding-left:20px;margin:9px 0 0}.guide-reminder a{color:#0756D8;font-weight:800}@media(max-width:600px){.wrap{margin:17px auto;padding:0 14px 24px}.intro,.guide-step,.guide-reminder{padding:16px}.guide-step h2{font-size:16px}.guide-search{min-height:40px;padding:0 11px;font-size:11px}}
+.top{gap:14px}.guide-search{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;background:#E0F2FE;color:#172033;border:1px solid #E2E8F0;box-shadow:none;border-radius:9px;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap}.guide-search svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wrap{max-width:900px;margin:28px auto;padding:0 18px 30px}.neo-card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:none}.intro{padding:24px;margin-bottom:18px}.guide-kicker{display:block;color:#0756D8;font-size:10px;font-weight:900;letter-spacing:.12em}.intro h1{font-size:clamp(25px,5vw,36px);font-weight:900;margin:7px 0 9px}.intro p,.guide-step p,.guide-reminder li{font-size:13px;color:#334155;line-height:1.75}.guide-steps{display:grid;gap:14px}.guide-step{padding:19px}.guide-step-head{display:flex;align-items:center;gap:13px;margin-bottom:8px}.guide-number{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;background:#EFF8FF;border:1px solid #E2E8F0;box-shadow:none;border-radius:9px;color:#172033;font-size:17px;font-weight:1000}.guide-step h2,.guide-reminder h2{margin:3px 0 0;color:#172033;font-size:18px;font-weight:900}.guide-step p{margin:10px 0 0}.guide-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:9px 12px;background:#E0F2FE;border:1px solid #E2E8F0;border-radius:8px;box-shadow:none;color:#172033;font-size:11px;font-weight:900;text-decoration:none}.guide-note{margin-top:12px;padding:11px 13px;background:#FFF7CC;border:1px solid #E2E8F0;border-radius:8px;color:#334155;font-size:11px;line-height:1.65}.guide-reminder{margin-top:17px;padding:19px}.guide-reminder ul{padding-left:20px;margin:9px 0 0}.guide-reminder a{color:#0756D8;font-weight:800}@media(max-width:600px){.wrap{margin:17px auto;padding:0 14px 24px}.intro,.guide-step,.guide-reminder{padding:16px}.guide-step h2{font-size:16px}.guide-search{min-height:40px;padding:0 11px;font-size:11px}}
 
 
 footer.xp-footer#footer {
-  border-top: 3px solid #0f172a;
+  border-top: 1px solid #E2E8F0;
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
   background-color: #ffffff;
@@ -232,7 +232,7 @@ background:linear-gradient(135deg,#087BFF 0%,#00CFFF 100%)!important;
 }
 
 .xp-footer#footer, footer.xp-footer {
-border-top: 2px solid #0f172a !important;
+border-top: 1px solid #E2E8F0 !important;
   background-color: #ffffff !important;
 }
 
@@ -251,7 +251,7 @@ color:#087BFF!important;text-decoration:none!important;text-decoration-line:none
 }
 
 footer.xp-footer#footer {
-border-top: 3px solid #0f172a;
+border-top: 1px solid #E2E8F0;
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
   background-color: #ffffff;
@@ -293,7 +293,7 @@ color: #1d4ed8 !important;
 
 /* Home baseline: floating header shared across all repository pages with a header. */
 body > header {
-  border: 2px solid #0f172a !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 16px !important;
   background: #ffffff !important;
   margin: 10px auto 14px auto !important;
