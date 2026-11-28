@@ -39,7 +39,7 @@ button#chatToggle svg,button.chat-fab svg,.xp-footer button.chat-fab svg{
 
 
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,details.faq,details.faq-item{
- background:#FFFFFF!important;background-color:#FFFFFF!important;border:2px solid #0F172A!important;
- border-radius:16px!important;box-shadow:4px 4px 0 #0F172A!important;
+ background:#FFFFFF!important;background-color:#FFFFFF!important;border:1px solid #E2E8F0!important;
+ border-radius:16px!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important;
 }
 .faq-home-list{gap:14px!important;}
