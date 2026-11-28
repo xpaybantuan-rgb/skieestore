@@ -46,14 +46,6 @@
 
 
 
-.home-banner-section,.home-banner-section>.container,#homeBanner,.home-banner-track,.home-banner-slide{
- border:0!important;border-bottom:0!important;outline:0!important;box-shadow:none!important;
-}
-.home-banner-section{padding-bottom:0!important;margin-bottom:0!important}
-.home-banner-section + .section{border-top:0!important;box-shadow:none!important}
-.home-banner-slide:after,.home-banner-slide:before{border:0!important;box-shadow:none!important}
-
-
 
 /* SKIEESTORE clean modern storefront skin — visual only; preserve structure and geometry. */
 :root{
@@ -63,19 +55,16 @@
 }
 html,body{background:#F8FAFC!important;color:var(--store-text)!important}
 main{background:transparent!important;color:var(--store-text)!important}
-main .hero-card,main .home-banner,main .home-banner-slide,
+main .hero-card,
 main .gamecard,main .product,main .feature,main .promobox,
 main .faq-home-item,main .faq-item,main .faq-card,main .faq-question,
 main .accordion-item,main details.faq,main details.faq-item,
-main .state,main .flash-sale-card,main .home-banner-section .home-banner{
+main .state,main .flash-sale-card{
   border:1px solid var(--store-line)!important;
   border-radius:16px!important;
   box-shadow:0 4px 18px rgba(15,23,42,.045)!important;
 }
-main .home-banner,main .home-banner-slide{
-  border-color:transparent!important;
-  box-shadow:none!important;
-}
+
 main .gamecard:hover,main .product:hover,main .feature:hover,
 main .faq-home-item:hover,main .faq-item:hover{
   border-color:#B9D9FF!important;
