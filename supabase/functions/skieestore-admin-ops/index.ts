@@ -15,9 +15,8 @@ Deno.serve(async(req:Request)=>{
   const {data:admin,error:ae}=await db.from("xpaypoint_admins").select("user_id").eq("user_id",user.id).maybeSingle();if(ae||!admin)return reply({ok:false,error:"Akses admin ditolak"},403,origin);
   const b=await req.json().catch(()=>({}));
   if(b.action==="vipayment_balance"){
-   const key=Deno.env.get("VIPAYMENT_API_KEY");if(!key)return reply({ok:false,error:"VIPAYMENT_API_KEY belum ada di Supabase secrets"},503,origin);
-   const r=await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/vipayment-catalog",{method:"POST",headers:{"x-vipayment-key":key,"Accept":"application/json"},signal:AbortSignal.timeout(20000)});
-   const d=await r.json().catch(()=>null);if(!r.ok||d?.ok!==true)return reply({ok:false,error:"Gagal membaca profil VIPayment"},502,origin);
+   const r=await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/vipayment-profile",{method:"POST",headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},signal:AbortSignal.timeout(20000)});
+   const d=await r.json().catch(()=>null);if(!r.ok||d?.ok!==true)return reply({ok:false,error:d?.error||"Gagal membaca profil VIPayment"},502,origin);
    const p=d.profile?.data??d.profile??{};return reply({ok:true,balance:p.saldo??p.balance??p.deposit??p.wallet??null,account_level:p.level??null,checked_at:new Date().toISOString()},200,origin);
   }
   if(b.action==="members_list"){
