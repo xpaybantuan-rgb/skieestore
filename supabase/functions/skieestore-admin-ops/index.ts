@@ -14,6 +14,14 @@ Deno.serve(async(req:Request)=>{
   const {data:ud,error:ue}=await db.auth.getUser(token);const user=ud?.user;if(ue||!user)return reply({ok:false,error:"Sesi tidak valid"},401,origin);
   const {data:admin,error:ae}=await db.from("xpaypoint_admins").select("user_id").eq("user_id",user.id).maybeSingle();if(ae||!admin)return reply({ok:false,error:"Akses admin ditolak"},403,origin);
   const b=await req.json().catch(()=>({}));
+  if(b.action==="test_email"){
+   const resendKey=Deno.env.get("RESEND_API_KEY"),from=Deno.env.get("RESEND_FROM_EMAIL");
+   if(!resendKey||!from)return reply({ok:false,error:"Secret RESEND_API_KEY dan RESEND_FROM_EMAIL belum dikonfigurasi di Supabase."},503,origin);
+   const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+resendKey,"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({from,to:["adminskiee@gmail.com"],subject:"Tes Email SKIEESTORE",html:"<div style='font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:24px'><h2>Tes Email SKIEESTORE berhasil</h2><p>Email ini dikirim dari panel admin untuk memastikan integrasi notifikasi berjalan.</p><p>Jika kamu menerima email ini, pengiriman melalui Resend sudah aktif.</p></div>"}),signal:AbortSignal.timeout(15000)});
+   const result=await response.json().catch(()=>null);
+   if(!response.ok||!result?.id)return reply({ok:false,error:result?.message||"Resend gagal menerima email tes."},502,origin);
+   return reply({ok:true,email_id:result.id},200,origin);
+  }
   if(b.action==="vipayment_balance"){
    const r=await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/vipayment-profile",{method:"POST",headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},signal:AbortSignal.timeout(20000)});
    const d=await r.json().catch(()=>null);if(!r.ok||d?.ok!==true)return reply({ok:false,error:d?.error||"Gagal membaca profil VIPayment"},502,origin);
