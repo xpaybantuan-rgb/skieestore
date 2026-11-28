@@ -365,7 +365,7 @@ async function loadHomeBannersAndFlashSales(){
  if(!slides.length){bannerSection.hidden=true;}else{
  bannerSection.hidden=false;
  $("homeBanner").style.aspectRatio=(slides[0].ratio==="2:1"?"2 / 1":"16 / 9");
- track.innerHTML=slides.map((s,i)=>'<a class="home-banner-slide" href="'+safe(safeHref(s.href))+'"><img src="'+safe(safeImage(s.image))+'" alt="" loading="'+(i===0?"eager":"lazy")+'"></a>').join("");
+ track.innerHTML=slides.map(s=>'<a class="home-banner-slide" href="'+safe(safeHref(s.href))+'"><img src="'+safe(safeImage(s.image))+'" alt="" loading="eager" decoding="async"></a>').join("");
  dots.innerHTML=slides.map((_,i)=>'<button type="button" data-banner-dot="'+i+'" aria-label="Banner '+(i+1)+'" class="'+(i===0?"active":"")+'"></button>').join("");
  function show(n){active=(n+slides.length)%slides.length;track.style.transform="translateX(-"+(active*100)+"%)";dots.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===active));}
  $("homeBannerPrev").onclick=()=>{show(active-1);restart()};$("homeBannerNext").onclick=()=>{show(active+1);restart()};dots.onclick=e=>{const b=e.target.closest("[data-banner-dot]");if(b){show(Number(b.dataset.bannerDot));restart();}};
