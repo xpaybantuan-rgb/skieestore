@@ -105,7 +105,7 @@
 
 
 .xp-footer#footer, footer.xp-footer {
-  border-top: 2px solid #0f172a !important;
+  border-top: 1px solid #E2E8F0 !important;
   background-color: #ffffff !important;
 }
 
@@ -143,7 +143,7 @@ a,button{-webkit-tap-highlight-color:transparent!important;}
 
 
 footer.xp-footer#footer {
-  border-top: 3px solid #0f172a;
+  border-top: 1px solid #E2E8F0;
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
   background-color: #ffffff;
@@ -184,7 +184,7 @@ footer.xp-footer#footer .xp-foot-meta-row a:hover {
 
 /* Home baseline: floating header shared across all repository pages with a header. */
 body > header {
-  border: 2px solid #0f172a !important;
+  border: 1px solid #E2E8F0 !important;
   border-radius: 16px !important;
   background: #ffffff !important;
   margin: 10px auto 14px auto !important;
