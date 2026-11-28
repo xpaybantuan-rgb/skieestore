@@ -54,12 +54,11 @@ async function storeOpen(){const {data,error}=await db().from("xpaypoint_store_s
 async function createTopupPayment(supa:any,order:any,user:any,requestedMethod:string){
  const {data:product,error:productErr}=await supa.from("xpaypoint_products").select("base_price,sell_price,metadata").eq("id",order.product_id).single();
  if(productErr||!product)return json({ok:false,code:"PRODUCT_NOT_FOUND"},404);
- const basePrice=Number(product.base_price||0),normalPrice=Number(product.sell_price||order.sell_price||0);let finalPrice=normalPrice;
- if(user){const {data:member}=await supa.from("xpaypoint_memberships").select("tier,member_expired_at,expires_at").eq("user_id",user.id).maybeSingle();const expiry=member?.member_expired_at||member?.expires_at;if(member&&["pass","pro","vip","max"].includes(member.tier)&&((expiry&&new Date(expiry)>new Date())||(member.tier==="max"&&!expiry))){const special=Number(product.metadata?.member_prices?.[member.tier]||0);if(Number.isSafeInteger(special)&&special>0)finalPrice=Math.min(finalPrice,special);}}
- const {data:sales}=await supa.from("xpaypoint_flash_sales").select("promo_price").eq("product_id",order.product_id).eq("is_active",true).lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).limit(1);
- if(sales?.[0])finalPrice=Math.min(finalPrice,Number(sales[0].promo_price));
- if(finalPrice<Math.ceil(basePrice*1.007))return json({ok:false,code:"PRICE_BELOW_COST_MDR",minimum:Math.ceil(basePrice*1.007)},409);
- const payable=Math.max(0,finalPrice-Number(order.discount_xc||0));if(payable<10000)return json({ok:false,code:"DUITKU_MINIMUM_PAYMENT_10000",minimum:10000},409);
+ const basePrice=Number(product.base_price||0),normalPrice=Number(product.sell_price||order.sell_price||0),isOwner=String(user?.email||"").toLowerCase()==="adminskiee@gmail.com";let finalPrice=isOwner?basePrice:normalPrice;
+ if(!isOwner&&user){const {data:member}=await supa.from("xpaypoint_memberships").select("tier,member_expired_at,expires_at").eq("user_id",user.id).maybeSingle();const expiry=member?.member_expired_at||member?.expires_at;if(member&&["pass","pro","vip","max"].includes(member.tier)&&((expiry&&new Date(expiry)>new Date())||(member.tier==="max"&&!expiry))){const special=Number(product.metadata?.member_prices?.[member.tier]||0);if(Number.isSafeInteger(special)&&special>0)finalPrice=Math.min(finalPrice,special);}}
+ if(!isOwner){const {data:sales}=await supa.from("xpaypoint_flash_sales").select("promo_price").eq("product_id",order.product_id).eq("is_active",true).lte("starts_at",new Date().toISOString()).gt("ends_at",new Date().toISOString()).limit(1);if(sales?.[0])finalPrice=Math.min(finalPrice,Number(sales[0].promo_price));}
+ if(!isOwner&&finalPrice<Math.ceil(basePrice*1.007))return json({ok:false,code:"PRICE_BELOW_COST_MDR",minimum:Math.ceil(basePrice*1.007)},409);
+ const payable=isOwner?basePrice:Math.max(0,finalPrice-Number(order.discount_xc||0));if(payable<10000)return json({ok:false,code:"DUITKU_MINIMUM_PAYMENT_10000",minimum:10000},409);
  const update={user_id:user?.id||order.user_id||null,sell_price:finalPrice,payable_amount:payable,base_price_snapshot:basePrice,updated_at:new Date().toISOString()};
  const {error:updateErr}=await supa.from("xpaypoint_orders").update(update).eq("id",order.id).eq("status","pending_payment");
  if(updateErr)return json({ok:false,code:"ORDER_PRICE_UPDATE_FAILED",detail:updateErr.message},502);
