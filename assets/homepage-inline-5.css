@@ -57,27 +57,6 @@ button#chatToggle svg,button.chat-fab svg,.xp-footer button.chat-fab svg{
 
 
 
-/* Remove every possible separator/shadow around the banner-to-catalog transition. */
-body:has(.home-banner-section) .home-banner-section,
-body:has(.home-banner-section) .home-banner-section>.container,
-body:has(.home-banner-section) #homeBanner,
-body:has(.home-banner-section) #homeBannerTrack,
-body:has(.home-banner-section) #homeBannerTrack>.home-banner-slide,
-body:has(.home-banner-section) #games,
-body:has(.home-banner-section) #games>.container{
- border:0!important;border-top:0!important;border-bottom:0!important;
- outline:0!important;box-shadow:none!important;
-}
-body:has(.home-banner-section) .home-banner-section{padding-bottom:0!important;margin-bottom:0!important;background:var(--bg)!important}
-body:has(.home-banner-section) #homeBanner{background:#0F172A!important}
-body:has(.home-banner-section) #games{margin-top:0!important;background:var(--bg)!important}
-body:has(.home-banner-section) .home-banner-section:after,
-body:has(.home-banner-section) .home-banner-section:before,
-body:has(.home-banner-section) #games:before{content:none!important;display:none!important}
-
-
-
-
 /* SKIEESTORE visual-only clean storefront finish. Geometry, order and interactions stay untouched. */
 :root{
  --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F8FAFC;--text:#172033;--muted:#64748B;
@@ -148,8 +127,6 @@ main input:focus,main select:focus,main textarea:focus{
 }
 main h1,main h2,main h3,main h4,.xp-footer h3,.xp-footer h4{color:#172033!important}
 main .price,main .product-price,main .nominal-price,main .checkout-total{color:#0756B8!important}
-.home-banner{border:1px solid #E2E8F0!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(15,23,42,.07)!important}
-.home-banner-copy small,.home-banner-note{color:#7DEBFF!important}
 .home-banner-controls button{border:1px solid #ffffff80!important;box-shadow:none!important}
 .flash-sale-card{border:1px solid #E2E8F0!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important}
 .flash-sale-prices b{color:#0756B8!important}
