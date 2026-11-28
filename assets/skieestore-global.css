@@ -292,9 +292,9 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   margin:0!important;
   padding:10px 14px!important;
   background:#FFFFFF!important;
-  border:2.5px solid #0F172A!important;
+  border:1px solid #DCE5EF!important;
   border-radius:10px!important;
-  box-shadow:3px 3px 0 #0F172A!important;
+  box-shadow:none!important;
 }
 .header-search-panel .searchbox>svg,
 .main-header-search-panel .searchbox>svg{
@@ -340,7 +340,7 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   background:#FFFFFF!important;
   border:1px solid #DCE5EF!important;
   border-radius:10px!important;
-  box-shadow:3px 3px 0 #0F172A!important;
+  box-shadow:none!important;
 }
 
 
