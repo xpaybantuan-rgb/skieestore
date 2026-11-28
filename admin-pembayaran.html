@@ -506,13 +506,33 @@ $("sendTestEmail").addEventListener("click",async()=>{
  }catch(e){el.textContent="Gagal: "+(e.message||String(e));el.className="status error";}
  finally{button.disabled=false;}
 });
+const opsTabLoaded=new Set();
+const opsTabLoading=new Map();
+function opsLoadTab(id){
+ if(!currentUser||opsTabLoaded.has(id))return Promise.resolve();
+ if(opsTabLoading.has(id))return opsTabLoading.get(id);
+ const loaders={
+  adminFinance:()=>Promise.all([opsLoadBalance(),opsLoadFinance()]),
+  adminPriceOps:()=>opsLoadProducts(),
+  adminFlash:()=>Promise.all([opsLoadProducts(),opsLoadFlash()]),
+  adminMembers:()=>opsLoadMembers(),
+  adminTransactions:()=>Promise.all([opsLoadTransactions(),opsLoadMembershipTransactions()]),
+  adminBanners:()=>opsLoadBanners(),
+  adminStore:()=>Promise.all([opsLoadStore(),opsLoadDuitkuStatus()])
+ };
+ if(!loaders[id])return Promise.resolve();
+ const task=Promise.resolve().then(loaders[id]).then(()=>{opsTabLoaded.add(id)}).finally(()=>opsTabLoading.delete(id));
+ opsTabLoading.set(id,task);
+ return task;
+}
 function opsActivateTab(id){
  document.querySelectorAll("#dashboard .admin-extra").forEach(p=>{p.classList.toggle("active",p.id===id);p.setAttribute("aria-hidden",p.id===id?"false":"true");});
  document.querySelectorAll(".admin-tabs a").forEach(a=>{const active=a.getAttribute("href")==="#"+id;a.classList.toggle("active",active);a.setAttribute("aria-current",active?"page":"false");});
+ if(currentUser)opsLoadTab(id);
 }
 document.querySelectorAll(".admin-tabs a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();opsActivateTab((a.getAttribute("href")||"").slice(1));}));
 opsActivateTab("adminFinance");
-async function opsLoadAll(){opsInit();await Promise.all([opsLoadBalance(),opsLoadFinance(),opsLoadProducts(),opsLoadFlash(),opsLoadMembers(),opsLoadTransactions(),opsLoadMembershipTransactions(),opsLoadBanners(),opsLoadStore(),opsLoadDuitkuStatus()])}
+async function opsLoadAll(){opsInit();return opsLoadTab("adminFinance")}
 
  boot();
 })();
