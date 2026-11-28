@@ -404,17 +404,31 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
    opsStatus("opsFinanceStatus","Hanya transaksi sukses/lunas yang dihitung. Modal produk memakai harga modal VIPayment terkini; histori modal perlu snapshot harga saat transaksi untuk laporan historis presisi.","success");
   }catch(e){opsStatus("opsFinanceStatus",e.message,"error")}
  }
- async function opsLoadProducts(){
-  $("opsPriceRows").innerHTML='<tr><td colspan="8">Memuat…</td></tr>';
-  const {data:g,error:ge}=await sb.from("xpaypoint_games").select("id,name").order("name");if(ge){opsStatus("opsPriceStatus",ge.message,"error");return}
-  let p=[],offset=0;while(true){const {data:batch,error}=await sb.from("xpaypoint_products").select("id,game_id,name,provider,provider_sku,sell_price,base_price,is_active,metadata,region").order("name").range(offset,offset+999);if(error){opsStatus("opsPriceStatus",error.message,"error");return}p.push(...(batch||[]));if(!batch||batch.length<1000)break;offset+=1000;if(offset>=10000)break}
-  opsProducts=p;opsGames=g||[];const gameSel=$("opsPriceGame"),prev=gameSel.value;gameSel.innerHTML='<option value="">Semua game</option>'+opsGames.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");if(prev)gameSel.value=prev;
-  const gm=new Map(opsGames.map(x=>[x.id,x.name]));$("opsFlashProduct").innerHTML='<option value="">Pilih produk…</option>'+opsProducts.filter(p=>p.is_active).map(p=>'<option value="'+p.id+'">'+esc(gm.get(p.game_id)||"Game")+' · '+esc(p.name)+' · '+opsMoney(p.sell_price)+'</option>').join("");
-  opsRenderProducts();
- }
- function opsRenderProducts(){
-  const q=$("opsPriceSearch").value.toLowerCase(),game=$("opsPriceGame").value;
-  const rows=opsProducts.filter(p=>(!game||p.game_id===game)&&[p.name,p.provider_sku].join(" ").toLowerCase().includes(q)).slice(0,2000),gm=new Map(opsGames.map(x=>[x.id,x.name]));
+ let opsProductPage=0,opsProductCount=0,opsProductQueryTimer=null,opsFlashProducts=[];
+function opsInitPricePager(){
+ const row=document.querySelector("#adminPriceOps .ops-row");
+ if(row&&!$("opsPricePagination"))row.insertAdjacentHTML("beforeend",'<span id="opsPricePagination" class="ops-note" style="display:flex;align-items:center;gap:8px;flex-basis:100%;justify-content:flex-end"><button class="btn secondary" id="opsPricePrev" type="button">Sebelumnya</button><span id="opsPricePageLabel">Halaman 1</span><button class="btn secondary" id="opsPriceNext" type="button">Berikutnya</button></span>');
+ if($("opsPricePrev"))$("opsPricePrev").onclick=()=>{if(opsProductPage>0){opsProductPage--;opsLoadProducts()}};
+ if($("opsPriceNext"))$("opsPriceNext").onclick=()=>{if((opsProductPage+1)*50<opsProductCount){opsProductPage++;opsLoadProducts()}};
+}
+async function opsLoadProducts(){
+ opsInitPricePager();
+ $("opsPriceRows").innerHTML='<tr><td colspan="8">Memuat 50 produk…</td></tr>';
+ const {data:g,error:ge}=await sb.from("xpaypoint_games").select("id,name").order("name");if(ge){opsStatus("opsPriceStatus",ge.message,"error");return}
+ let query=sb.from("xpaypoint_products").select("id,game_id,name,provider,provider_sku,sell_price,base_price,is_active,metadata,region",{count:"exact"}).order("name").range(opsProductPage*50,opsProductPage*50+49);
+ const game=$("opsPriceGame").value,q=$("opsPriceSearch").value.trim().replace(/[(),]/g," ");
+ if(game)query=query.eq("game_id",game);
+ if(q)query=query.or("name.ilike.%"+q+"%,provider_sku.ilike.%"+q+"%");
+ const {data:p,error,count}=await query;if(error){opsStatus("opsPriceStatus",error.message,"error");return}
+ opsProducts=p||[];opsProductCount=count||0;opsGames=g||[];
+ const gameSel=$("opsPriceGame"),prev=gameSel.value;
+ if(!gameSel.dataset.ready){gameSel.innerHTML='<option value="">Semua game</option>'+opsGames.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");gameSel.value=prev;gameSel.dataset.ready="true"}
+ $("opsPricePageLabel").textContent="Halaman "+(opsProductPage+1)+" · "+opsProductCount.toLocaleString("id-ID")+" produk";
+ $("opsPricePrev").disabled=opsProductPage===0;$("opsPriceNext").disabled=(opsProductPage+1)*50>=opsProductCount;
+ opsRenderProducts();
+}
+function opsRenderProducts(){
+ const gm=new Map(opsGames.map(x=>[x.id,x.name]));
   $("opsPriceRows").innerHTML=rows.length?rows.map(p=>{const cost=Number(p.base_price||0),min=Math.ceil(cost*1.007),m=p.metadata||{},tiers=m.member_prices||{},normal=Number(p.sell_price||0),pass=Number(tiers.pass||normal),vip=Number(tiers.vip||normal),pro=Number(tiers.pro||normal),bad=normal<min||pass<min||vip<min||pro<min,tight=!bad&&(normal-cost-Math.ceil(normal*.007)<500);return '<tr data-product="'+p.id+'"><td><b>'+esc(gm.get(p.game_id)||"")+'</b><br>'+esc(p.name)+'<br><small>'+esc(p.provider_sku||"")+'</small></td><td>'+opsMoney(cost)+'<br><small>'+(p.provider==="vipayment"?"VIPayment":"Manual")+'</small></td><td><input data-normal class="'+(normal<min?"price-bad":"")+'" value="'+normal+'" type="number" min="1"></td><td><input data-pass class="'+(pass<min?"price-bad":"")+'" value="'+pass+'" type="number" min="1"></td><td><input data-vip class="'+(vip<min?"price-bad":"")+'" value="'+vip+'" type="number" min="1"></td><td><input data-pro class="'+(pro<min?"price-bad":"")+'" value="'+pro+'" type="number" min="1"></td><td>'+opsMoney(normal-cost-Math.ceil(normal*.007))+'</td><td class="'+(bad||tight?"ops-red":"ops-green")+'">'+(bad?"RUGI · minimum "+opsMoney(min):tight?"MODAL MENDEKATI HARGA JUAL":"AMAN")+'</td></tr>'}).join(""):'<tr><td colspan="8">Produk tidak ditemukan.</td></tr>';
  }
  async function opsSavePrices(){
@@ -428,6 +442,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
   try{const {data,error}=await sb.functions.invoke("vipayment-sync-regions",{body:{}});if(error)throw error;if(!data?.success)throw new Error(data?.error||"Sinkronisasi gagal");opsStatus("opsPriceStatus","Sinkron selesai: "+(data.saved_unique_skus||data.received||0)+" SKU; modal produk live diperbarui "+(data.live_updated||0)+"; dinonaktifkan karena stok/kode tidak valid "+(data.live_deactivated||0)+". Harga jual tidak diubah.","success");await opsLoadProducts()}catch(e){opsStatus("opsPriceStatus",e.message,"error")}finally{b.disabled=false;b.textContent="Sinkronkan Produk & Harga Modal VIPayment"}
  }
  async function opsLoadFlash(){
+  if(!opsFlashProducts.length){const {data:all,error:productError}=await sb.from("xpaypoint_products").select("id,game_id,name,sell_price,is_active").eq("is_active",true).order("name").limit(1000);if(productError){opsStatus("opsFlashStatus",productError.message,"error");return}opsFlashProducts=all||[];const {data:games}=await sb.from("xpaypoint_games").select("id,name");const gm=new Map((games||[]).map(x=>[x.id,x.name]));$("opsFlashProduct").innerHTML='<option value="">Pilih produk…</option>'+opsFlashProducts.map(p=>'<option value="'+p.id+'">'+esc(gm.get(p.game_id)||"Game")+' · '+esc(p.name)+' · '+opsMoney(p.sell_price)+'</option>').join("")}
   const {data,error}=await sb.from("xpaypoint_flash_sales").select("id,product_id,promo_price,starts_at,ends_at,is_active").order("updated_at",{ascending:false});if(error){opsStatus("opsFlashStatus",error.message,"error");return}
   opsFlash=data||[];const ids=[...new Set(opsFlash.map(x=>x.product_id))],{data:ps}=ids.length?await sb.from("xpaypoint_products").select("id,name").in("id",ids):{data:[]};const names=new Map((ps||[]).map(x=>[x.id,x.name]));
   $("opsFlashRows").innerHTML=opsFlash.length?opsFlash.map(x=>'<tr><td>'+esc(names.get(x.product_id)||x.product_id)+'</td><td>'+opsMoney(x.promo_price)+'</td><td>'+new Date(x.starts_at).toLocaleString("id-ID")+'</td><td>'+new Date(x.ends_at).toLocaleString("id-ID")+'</td><td data-countdown="'+x.id+'">—</td><td>'+(x.is_active&&new Date(x.ends_at)>new Date()?"Aktif":"Nonaktif")+'</td><td><button class="btn secondary" data-flash-toggle="'+x.id+'">'+(x.is_active?"Matikan":"Aktifkan")+'</button></td></tr>').join(""):'<tr><td colspan="7">Belum ada Flash Sale.</td></tr>';
@@ -435,7 +450,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
   $("opsFlashRows").querySelectorAll("[data-flash-toggle]").forEach(b=>b.onclick=async()=>{const x=opsFlash.find(y=>y.id===b.dataset.flashToggle);try{await opsCall("flash_save",{id:x.id,product_id:x.product_id,promo_price:x.promo_price,starts_at:x.starts_at,ends_at:x.ends_at,is_active:!x.is_active});opsStatus("opsFlashStatus","Status Flash Sale diperbarui.","success");opsLoadFlash()}catch(e){opsStatus("opsFlashStatus",e.message,"error")}});
  }
  async function opsSaveFlash(){
-  const id=$("opsFlashProduct").value,price=Number($("opsFlashPrice").value),hours=Number($("opsFlashHours").value),p=opsProducts.find(x=>x.id===id);
+  const id=$("opsFlashProduct").value,price=Number($("opsFlashPrice").value),hours=Number($("opsFlashHours").value),p=opsFlashProducts.find(x=>x.id===id);
   if(!p||!Number.isSafeInteger(price)||price<=0||!Number.isInteger(hours)||hours<1||hours>720){opsStatus("opsFlashStatus","Pilih produk, isi harga promo dan durasi 1–720 jam.","error");return}
   if(price>=Number(p.sell_price)){opsStatus("opsFlashStatus","Harga promo harus lebih rendah dari harga jual normal.","error");return}
   const start=new Date(),end=new Date(start.getTime()+hours*3600000),row={product_id:id,promo_price:price,starts_at:start.toISOString(),ends_at:end.toISOString(),is_active:true,created_by:currentUser.id,updated_at:start.toISOString()};
@@ -481,7 +496,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
  }
  function opsInit(){
   $("opsRefreshFinance").onclick=opsLoadFinance;$("opsLoadPrices").onclick=opsLoadProducts;$("opsSavePrices").onclick=opsSavePrices;$("opsSyncPrice").onclick=opsSyncPrices;
-  $("opsPriceSearch").oninput=opsRenderProducts;$("opsPriceGame").onchange=opsRenderProducts;
+  $("opsPriceSearch").oninput=()=>{clearTimeout(opsProductQueryTimer);opsProductQueryTimer=setTimeout(()=>{opsProductPage=0;opsLoadProducts()},350)};$("opsPriceGame").onchange=()=>{opsProductPage=0;opsLoadProducts()};
   $("opsApplyMargin").onclick=()=>{const margin=Number($("opsBulkMargin").value);if(!Number.isSafeInteger(margin)||margin<0){opsStatus("opsPriceStatus","Isi margin massal dalam rupiah, minimal 0.","error");return}for(const row of $("opsPriceRows").querySelectorAll("tr[data-product]")){const p=opsProducts.find(x=>x.id===row.dataset.product),v=Math.ceil(Number(p.base_price||0)*1.007)+margin;row.querySelector("[data-normal]").value=v;row.querySelector("[data-pass]").value=v;row.querySelector("[data-vip]").value=v;row.querySelector("[data-pro]").value=v}opsStatus("opsPriceStatus","Margin diterapkan pada produk yang sedang tampil. Tekan Simpan harga untuk menyimpan.","success")};
   $("opsLoadFlash").onclick=opsLoadFlash;$("opsSaveFlash").onclick=opsSaveFlash;$("opsLoadMembers").onclick=opsLoadMembers;$("opsMemberSearch").oninput=opsRenderMembers;$("opsLoadTransactions").onclick=opsLoadTransactions;$("opsStoreToggle").onclick=opsToggleStore;$("opsLoadBanners").onclick=opsLoadBanners;$("opsBannerSave").onclick=opsSaveBanner;
  }
