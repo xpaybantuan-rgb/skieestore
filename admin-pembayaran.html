@@ -151,7 +151,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
  <div class="toolbar"><div><h2>Kontrol Flash Sale</h2><p class="muted">Pilih produk, tentukan harga dan durasi. Promo tersimpan pada tabel khusus.</p></div><button class="btn secondary" id="opsLoadFlash">Muat Flash Sale</button></div>
  <div class="ops-row"><select id="opsFlashProduct"><option value="">Pilih produk…</option></select><input id="opsFlashPrice" type="number" min="1" placeholder="Harga promo (Rp)"><input id="opsFlashHours" type="number" min="1" max="720" value="3" placeholder="Durasi jam"><button class="btn" id="opsSaveFlash">Simpan & Aktifkan</button></div>
  <div class="table-scroll"><table class="ops-table"><thead><tr><th>Produk</th><th>Harga Promo</th><th>Mulai</th><th>Berakhir</th><th>Sisa Waktu</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="opsFlashRows"><tr><td colspan="6">Belum dimuat</td></tr></tbody></table></div><div class="status" id="opsFlashStatus"></div>
- <p class="ops-note">Harga promo diterapkan otomatis oleh aturan database saat pesanan baru dibuat selama jadwal Flash Sale aktif. Label atau visual Flash Sale di Beranda belum dihubungkan karena index.html tetap tidak diubah.</p>
+ <p class="ops-note">Flash Sale aktif otomatis tampil di Beranda selama jadwal promo masih berlaku. Setelah menyimpan, muat ulang Beranda untuk melihat promo.</p>
 </section>
 <section class="panel admin-extra" id="adminMembers">
  <div class="toolbar"><div><h2>Manajemen anggota SKIEE</h2><p class="muted">Daftar akun Supabase, tier, dan tanggal kedaluwarsa. Perubahan manual tercatat sebagai tindakan admin.</p></div><button class="btn secondary" id="opsLoadMembers">Muat anggota</button></div>
@@ -454,7 +454,7 @@ function opsRenderProducts(){
   if(!p||!Number.isSafeInteger(price)||price<=0||!Number.isInteger(hours)||hours<1||hours>720){opsStatus("opsFlashStatus","Pilih produk, isi harga promo dan durasi 1–720 jam.","error");return}
   if(price>=Number(p.sell_price)){opsStatus("opsFlashStatus","Harga promo harus lebih rendah dari harga jual normal.","error");return}
   const start=new Date(),end=new Date(start.getTime()+hours*3600000),row={product_id:id,promo_price:price,starts_at:start.toISOString(),ends_at:end.toISOString(),is_active:true,created_by:currentUser.id,updated_at:start.toISOString()};
-  try{await opsCall("flash_save",row);opsStatus("opsFlashStatus","Flash Sale aktif sampai "+end.toLocaleString("id-ID"),"success");opsLoadFlash()}catch(e){opsStatus("opsFlashStatus",e.message,"error")}
+  try{await opsCall("flash_save",row);opsStatus("opsFlashStatus","Flash Sale aktif sampai "+end.toLocaleString("id-ID"),"success");await opsLoadFlash()}catch(e){opsStatus("opsFlashStatus",e.message,"error")}
  }
  async function opsLoadMembers(){
   $("opsMemberRows").innerHTML='<div class="empty">Memuat akun Supabase…</div>';
@@ -537,7 +537,8 @@ function opsLoadTab(id){
   adminEmail:()=>Promise.resolve()
  };
  if(!loaders[id])return Promise.resolve();
- const task=Promise.resolve().then(loaders[id]).then(()=>{opsTabLoaded.add(id)}).finally(()=>opsTabLoading.delete(id));
+ const statusMap={adminFinance:"opsFinanceStatus",adminPriceOps:"opsPriceStatus",adminFlash:"opsFlashStatus",adminMembers:"opsMemberStatus",adminTransactions:"opsTransactionStatus",adminBanners:"opsBannerStatus",adminStore:"opsStoreStatus"};
+ const task=Promise.resolve().then(loaders[id]).then(()=>{const statusEl=$(statusMap[id]);if(statusEl?.classList.contains("error"))throw new Error(statusEl.textContent||"Panel gagal dimuat.");opsTabLoaded.add(id)}).finally(()=>opsTabLoading.delete(id));
  opsTabLoading.set(id,task);
  return task;
 }
