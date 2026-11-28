@@ -78,9 +78,11 @@ body > header #headerSearchToggle svg,
 body > header #mainHeaderSearchToggle svg,
 body > header .header-search-toggle svg,
 body > header .header-search-btn svg,
-body > header .header-actions .iconbtn svg {
-  width: 20px !important;
-  height: 20px !important;
-  max-width: 20px !important;
-  max-height: 20px !important;
+body > header .header-actions .iconbtn svg,
+body > header #siteMenuToggle svg,
+body > header .site-nav-menu-toggle svg {
+  width: 19px !important;
+  height: 19px !important;
+  max-width: 19px !important;
+  max-height: 19px !important;
 }
