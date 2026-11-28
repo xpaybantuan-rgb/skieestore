@@ -67,12 +67,6 @@ body>header,.header,header.header,.header-search-panel,.main-header-search-panel
   color:var(--theme-blue)!important;background:var(--theme-blue-soft)!important;
   border-color:var(--theme-blue-border)!important;box-shadow:none!important;
 }
-.header-search-btn,.header-search-toggle,#mainHeaderSearchToggle{
-  color:var(--theme-blue)!important;background:var(--theme-blue-soft)!important;
-  border:1px solid #DBEAFE!important;border-radius:var(--theme-radius-sm)!important;
-  box-shadow:none!important;
-}
-
 /* Existing cards, banners and content surfaces. */
 main .hero-card,main .gamecard,main .product,main .feature,main .promobox,
 main .flash-sale-card,main .faq-home-item,main .faq-item,main .faq-card,
@@ -528,7 +522,7 @@ html body .site-header {
   box-shadow:0 1px 3px rgba(15,23,42,.025)!important;
 }
 html body .intro,
-html body .section,
+html body .section:not(#games),
 html body .guide-card,
 html body .step-card,
 html body .info-card,
@@ -619,9 +613,9 @@ html body .xp-footer .chat-fab {
 
 /* Homepage banner: retain its artwork while softening the frame and controls. */
 html body .home-banner {
-  border:1px solid rgba(226,232,240,.8)!important;
+  border:0!important;
   border-radius:18px!important;
-  box-shadow:0 3px 14px rgba(15,23,42,.07)!important;
+  box-shadow:none!important;
 }
 html body .home-banner-controls button,
 html body #homeBannerPrev,
