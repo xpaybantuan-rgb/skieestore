@@ -49,16 +49,16 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
 .payment .actions{align-items:center}
 .empty{background:#fff;border-color:#e2e5ec;border-radius:16px;padding:36px 20px}
 .status{font-size:11px}
-@media(max-width:700px){.wrap{width:min(100% - 22px,1240px);margin:12px auto 40px}.top{padding:14px;border-radius:15px;position:static}.panel{padding:16px;border-radius:16px}.login{margin:8vh auto;padding:23px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi-value{font-size:22px}#dashboard .toolbar{align-items:flex-start;gap:12px;padding:18px}.payment{padding:15px}.meta{gap:8px;padding:11px}}
+@media(max-width:700px){.wrap{width:min(100% - 22px,1240px);margin:12px auto 40px}.top{padding:14px;border-radius:15px;position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}.panel{padding:16px;border-radius:16px}.login{margin:8vh auto;padding:23px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi-value{font-size:22px}#dashboard .toolbar{align-items:flex-start;gap:12px;padding:18px}.payment{padding:15px}.meta{gap:8px;padding:11px}}
 @media(max-width:420px){.kpis{grid-template-columns:1fr 1fr}.kpi-value{font-size:20px}.top{gap:8px}.brand{font-size:17px}}
 
-.admin-extra{margin-top:14px}.admin-extra h2{font-size:18px;margin:0 0 5px}.filterbar{display:flex;gap:9px;margin:12px 0;flex-wrap:wrap}.filterbar input,.filterbar select{border:1px solid #e2e5eb;border-radius:10px;padding:11px 12px;background:#fff;font:inherit;font-size:12px;min-width:180px}.filterbar input{flex:1}.table-scroll{overflow:auto}.admin-table{width:100%;border-collapse:collapse;min-width:680px}.admin-table th,.admin-table td{text-align:left;padding:12px 10px;border-bottom:1px solid #eef0f4;font-size:11px}.admin-table th{color:#777f8d;font-size:10px}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.catalog-item{border:1px solid #e9eaf0;border-radius:13px;padding:13px;background:#fff}.catalog-item strong{display:block;font-size:12px;margin:6px 0}.catalog-item small{color:#818896;font-size:10px}.catalog-price{font-weight:900;color:#0756D8;font-size:13px;margin-top:8px}@media(max-width:650px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.catalog-grid{grid-template-columns:1fr}.filterbar>*{width:100%}}
+.admin-extra{margin-top:14px;scroll-margin-top:88px}.admin-extra h2{font-size:18px;margin:0 0 5px}.filterbar{display:flex;gap:9px;margin:12px 0;flex-wrap:wrap}.filterbar input,.filterbar select{border:1px solid #e2e5eb;border-radius:10px;padding:11px 12px;background:#fff;font:inherit;font-size:12px;min-width:180px}.filterbar input{flex:1}.table-scroll{overflow:auto}.admin-table{width:100%;border-collapse:collapse;min-width:680px}.admin-table th,.admin-table td{text-align:left;padding:12px 10px;border-bottom:1px solid #eef0f4;font-size:11px}.admin-table th{color:#777f8d;font-size:10px}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.catalog-item{border:1px solid #e9eaf0;border-radius:13px;padding:13px;background:#fff}.catalog-item strong{display:block;font-size:12px;margin:6px 0}.catalog-item small{color:#818896;font-size:10px}.catalog-price{font-weight:900;color:#0756D8;font-size:13px;margin-top:8px}@media(max-width:650px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.catalog-grid{grid-template-columns:1fr}.filterbar>*{width:100%}}
 .vip-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.vip-tools input,.vip-tools select{border:1px solid #e2e5eb;border-radius:10px;padding:11px 12px;background:#fff;font:inherit;font-size:12px;min-width:220px;flex:1}.vip-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.vip-stat{background:#f8f9fb;border:1px solid #eceef3;border-radius:12px;padding:13px}.vip-stat small{display:block;color:#7b8290;font-size:10px}.vip-stat strong{display:block;font-size:20px;margin-top:5px}.vip-list{display:grid;gap:9px;margin-top:14px}.vip-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(130px,170px);gap:12px;align-items:center;border:1px solid #e8eaf0;border-radius:13px;padding:13px}.vip-row h3{font-size:12px;margin:0 0 5px}.vip-row small{font-size:10px;color:#7b8290;display:block;line-height:1.5}.vip-row input[type=number]{width:100%;border:1px solid #e1e4ea;border-radius:9px;padding:10px;font:inherit;font-size:12px}.vip-row input[type=checkbox]{width:18px;height:18px;accent-color:#087BFF}.vip-price label{font-size:9px;font-weight:800;color:#737987;display:block;margin-bottom:5px}.vip-pagination{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.vip-pagination span{font-size:11px;color:#737987}.vip-hint{font-size:10px;color:#777f8d;line-height:1.6;margin-top:10px}@media(max-width:600px){.vip-stats{grid-template-columns:1fr 1fr}.vip-row{grid-template-columns:auto minmax(0,1fr)}.vip-price{grid-column:2}.vip-tools>*{width:100%}}
 
 /* Admin operations-only layout: legacy GoPay/catalog/wallet panels are intentionally removed from the visible dashboard. */
 #dashboard>.panel.toolbar,#dashboard>.kpis,#dashboard>#payments,#dashboard>#adminOrders,#dashboard>#adminCatalog,#dashboard>#adminVipayment,#dashboard>#adminWallet{display:none!important}
 #topActions #refresh{display:none!important}
-.admin-tabs{position:sticky;top:58px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--theme-bg)}
+.admin-tabs{position:static;top:auto;z-index:auto;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:10px 0;background:var(--theme-bg)}
 .admin-tabs a{flex:0 0 auto;border:1px solid var(--theme-line);border-radius:var(--theme-radius-sm);padding:9px 13px;background:var(--theme-surface-raised);color:var(--theme-muted);font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .admin-tabs a:focus,.admin-tabs a:hover,.admin-tabs a.active{background:var(--theme-blue-soft);border-color:var(--theme-blue-border);color:var(--theme-blue);box-shadow:none;outline:none}
 #dashboard .admin-extra{display:none!important}
@@ -70,7 +70,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
 
   <link rel="stylesheet" href="assets/header-compact.css?v=1">
 <style id="admin-operations-style">
-.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.admin-tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:14px 0}
 .admin-tabs a{padding:9px 13px;border:1px solid var(--theme-line);border-radius:var(--theme-radius-sm);background:var(--theme-surface-raised);color:var(--theme-muted);text-decoration:none;font-size:11px;font-weight:750;box-shadow:none}
 .ops-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ops-kpi{border:1px solid var(--theme-line);border-radius:var(--theme-radius-md);padding:14px;background:var(--theme-surface-raised)}
@@ -390,7 +390,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
  $("loadAdminWallet").onclick=loadAdminWallet;
 
 
- async function opsCall(action,extra={}){const {data,error}=await sb.functions.invoke("skieestore-admin-ops",{body:{action,...extra}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Operasi gagal");return data}
+ async function opsCall(action,extra={}){const {data,error}=await sb.functions.invoke("skieestore-admin-ops",{body:{action,...extra}});if(error){let detail=null;try{detail=await error.context?.clone?.().json()}catch{}throw new Error(detail?.error||error.message||"Edge Function gagal dijalankan")}if(!data?.ok)throw new Error(data?.error||"Operasi gagal");return data}
  const opsMoney=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
  let opsProducts=[],opsGames=[],opsMembers=[],opsFlash=[];
  function opsStatus(id,msg,type=""){const e=$(id);if(e){e.textContent=msg;e.className="status "+type}}
@@ -533,19 +533,22 @@ function opsLoadTab(id){
   adminMembers:()=>opsLoadMembers(),
   adminTransactions:()=>Promise.all([opsLoadTransactions(),opsLoadMembershipTransactions()]),
   adminBanners:()=>opsLoadBanners(),
-  adminStore:()=>Promise.all([opsLoadStore(),opsLoadDuitkuStatus()])
+  adminStore:()=>Promise.all([opsLoadStore(),opsLoadDuitkuStatus()]),
+  adminEmail:()=>Promise.resolve()
  };
  if(!loaders[id])return Promise.resolve();
  const task=Promise.resolve().then(loaders[id]).then(()=>{opsTabLoaded.add(id)}).finally(()=>opsTabLoading.delete(id));
  opsTabLoading.set(id,task);
  return task;
 }
-function opsActivateTab(id){
- document.querySelectorAll("#dashboard .admin-extra").forEach(p=>{p.classList.toggle("active",p.id===id);p.setAttribute("aria-hidden",p.id===id?"false":"true");});
- document.querySelectorAll(".admin-tabs a").forEach(a=>{const active=a.getAttribute("href")==="#"+id;a.classList.toggle("active",active);a.setAttribute("aria-current",active?"page":"false");});
- if(currentUser)opsLoadTab(id);
+function opsActivateTab(id,fromClick=false){
+ const target=$(id);if(!target||!target.classList.contains("admin-extra"))return;
+ document.querySelectorAll("#dashboard .admin-extra").forEach(p=>{const active=p.id===id;p.classList.toggle("active",active);p.setAttribute("aria-hidden",active?"false":"true");});
+ document.querySelectorAll(".admin-tabs a").forEach(a=>{const active=a.getAttribute("href")==="#"+id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ if(currentUser)opsLoadTab(id).catch(e=>{const statusIds={adminFinance:"opsFinanceStatus",adminPriceOps:"opsPriceStatus",adminFlash:"opsFlashStatus",adminMembers:"opsMemberStatus",adminTransactions:"opsTransactionStatus",adminBanners:"opsBannerStatus",adminStore:"opsStoreStatus",adminEmail:"testEmailStatus"};if(statusIds[id])opsStatus(statusIds[id],e.message||"Panel gagal dimuat.","error")});
+ if(fromClick)target.scrollIntoView({behavior:"smooth",block:"start"});
 }
-document.querySelectorAll(".admin-tabs a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();opsActivateTab((a.getAttribute("href")||"").slice(1));}));
+document.querySelector(".admin-tabs")?.addEventListener("click",e=>{const a=e.target.closest("a[href^=\"#admin\"]");if(!a)return;e.preventDefault();opsActivateTab(a.getAttribute("href").slice(1),true)});
 opsActivateTab("adminFinance");
 async function opsLoadAll(){opsInit();return opsLoadTab("adminFinance")}
 
