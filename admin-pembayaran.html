@@ -428,7 +428,7 @@ async function opsLoadProducts(){
  opsRenderProducts();
 }
 function opsRenderProducts(){
- const gm=new Map(opsGames.map(x=>[x.id,x.name]));
+ const rows=opsProducts,gm=new Map(opsGames.map(x=>[x.id,x.name]));
   $("opsPriceRows").innerHTML=rows.length?rows.map(p=>{const cost=Number(p.base_price||0),min=Math.ceil(cost*1.007),m=p.metadata||{},tiers=m.member_prices||{},normal=Number(p.sell_price||0),pass=Number(tiers.pass||normal),vip=Number(tiers.vip||normal),pro=Number(tiers.pro||normal),bad=normal<min||pass<min||vip<min||pro<min,tight=!bad&&(normal-cost-Math.ceil(normal*.007)<500);return '<tr data-product="'+p.id+'"><td><b>'+esc(gm.get(p.game_id)||"")+'</b><br>'+esc(p.name)+'<br><small>'+esc(p.provider_sku||"")+'</small></td><td>'+opsMoney(cost)+'<br><small>'+(p.provider==="vipayment"?"VIPayment":"Manual")+'</small></td><td><input data-normal class="'+(normal<min?"price-bad":"")+'" value="'+normal+'" type="number" min="1"></td><td><input data-pass class="'+(pass<min?"price-bad":"")+'" value="'+pass+'" type="number" min="1"></td><td><input data-vip class="'+(vip<min?"price-bad":"")+'" value="'+vip+'" type="number" min="1"></td><td><input data-pro class="'+(pro<min?"price-bad":"")+'" value="'+pro+'" type="number" min="1"></td><td>'+opsMoney(normal-cost-Math.ceil(normal*.007))+'</td><td class="'+(bad||tight?"ops-red":"ops-green")+'">'+(bad?"RUGI · minimum "+opsMoney(min):tight?"MODAL MENDEKATI HARGA JUAL":"AMAN")+'</td></tr>'}).join(""):'<tr><td colspan="8">Produk tidak ditemukan.</td></tr>';
  }
  async function opsSavePrices(){
@@ -529,7 +529,7 @@ function opsLoadTab(id){
  const loaders={
   adminFinance:()=>Promise.all([opsLoadBalance(),opsLoadFinance()]),
   adminPriceOps:()=>opsLoadProducts(),
-  adminFlash:()=>Promise.all([opsLoadProducts(),opsLoadFlash()]),
+  adminFlash:()=>opsLoadFlash(),
   adminMembers:()=>opsLoadMembers(),
   adminTransactions:()=>Promise.all([opsLoadTransactions(),opsLoadMembershipTransactions()]),
   adminBanners:()=>opsLoadBanners(),
