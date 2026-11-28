@@ -57,20 +57,22 @@ body > header #headerSearchToggle:not([hidden]),
 body > header #mainHeaderSearchToggle:not([hidden]),
 body > header .header-search-toggle:not([hidden]),
 body > header .header-search-btn:not([hidden]),
+body > header #siteMenuToggle:not([hidden]),
+body > header .site-nav-menu-toggle:not([hidden]),
 body > header .header-actions .iconbtn:not([hidden]) {
   box-sizing: border-box !important;
   display: grid !important;
   place-items: center !important;
-  flex: 0 0 36px !important;
-  width: 36px !important;
-  min-width: 36px !important;
-  max-width: 36px !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
   padding: 0 !important;
   margin: 0 !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
 }
 body > header #headerSearchToggle svg,
 body > header #mainHeaderSearchToggle svg,
