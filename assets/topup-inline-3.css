@@ -53,7 +53,7 @@
 .topup-page .catalog-page>.intro{
  position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
  min-height:112px!important;padding:18px 22px!important;margin:0 0 16px!important;
- border:0!important;border-radius:18px!important;background:#0F172A!important;
+ border:1px solid #E2E8F0!important;border-radius:16px!important;background:#FFFFFF!important;
  color:#fff!important;box-shadow:none!important;overflow:hidden!important;
 }
 .topup-page .catalog-page>.intro:after{
@@ -62,14 +62,14 @@
 }
 .topup-page .catalog-page>.intro>*{position:relative!important;z-index:1!important}
 .topup-page .catalog-page>.intro .eyebrow{
- color:#FFDF4D!important;font-size:9px!important;letter-spacing:.16em!important;margin:0 0 5px!important;
+ color:#2563EB!important;font-size:9px!important;letter-spacing:.16em!important;margin:0 0 5px!important;
 }
 .topup-page .catalog-page>.intro h1{
- color:#fff!important;font:700 clamp(20px,3vw,27px)/1.15 "Space Grotesk",sans-serif!important;
+ color:#090D16!important;font:700 clamp(20px,3vw,27px)/1.15 "Space Grotesk",sans-serif!important;
  letter-spacing:-.5px!important;margin:0 0 6px!important;
 }
 .topup-page .catalog-page>.intro p{
- max-width:680px!important;color:#e2e8f0!important;font-size:11px!important;line-height:1.55!important;margin:0!important;
+ max-width:680px!important;color:#475569!important;font-size:11px!important;line-height:1.55!important;margin:0!important;
 }
 @media(max-width:620px){
  .topup-page .main{padding-top:14px!important}
