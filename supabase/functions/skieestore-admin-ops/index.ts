@@ -26,7 +26,7 @@ Deno.serve(async(req:Request)=>{
    return reply({ok:true,members:users.map(u=>({...u,membership:map.get(u.user_id)||{tier:"free",expires_at:null,is_manual:false}}))},200,origin);
   }
   if(b.action==="member_set"){
-   const id=String(b.user_id||""),tier=String(b.tier||"free");if(!id||!["free","pass","vip","pro"].includes(tier))return reply({ok:false,error:"Data member tidak valid"},400,origin);
+   const id=String(b.user_id||""),tier=String(b.tier||"free");if(!id||!["free","pass","vip","pro","max"].includes(tier))return reply({ok:false,error:"Data member tidak valid"},400,origin);
    const now=new Date(),expiry=tier==="free"?null:(b.expires_at?new Date(b.expires_at):new Date(now.getTime()+30*86400000));if(expiry&&!Number.isFinite(expiry.getTime()))return reply({ok:false,error:"Tanggal kedaluwarsa tidak valid"},400,origin);
    const {data,error}=await db.from("xpaypoint_memberships").upsert({user_id:id,tier,starts_at:tier==="free"?null:now.toISOString(),expires_at:expiry?.toISOString()??null,member_expired_at:expiry?.toISOString()??null,is_manual:true,updated_by:user.id,updated_at:now.toISOString()},{onConflict:"user_id"}).select().single();if(error)throw error;return reply({ok:true,membership:data},200,origin);
   }
