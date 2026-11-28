@@ -658,7 +658,7 @@ async function loadCurrentMemberTier(){
  const {data:member,error}=await authClient.from("xpaypoint_memberships").select("tier,member_expired_at,expires_at").eq("user_id",currentAuthSession.user.id).maybeSingle();
  if(error){console.warn("Status member belum dapat dibaca",error.message);return;}
  const expiry=member?.member_expired_at||member?.expires_at;
- if(member&&["pass","vip","pro"].includes(member.tier)&&expiry&&new Date(expiry)>new Date())currentMemberTier=member.tier;
+ if(member&&(["pass","vip","pro","max"].includes(member.tier)&&expiry&&new Date(expiry)>new Date()||member.tier==="max"&&!expiry))currentMemberTier=member.tier;
  const email=$("receiptEmail");if(email&&!email.value&&currentAuthSession.user.email)email.value=currentAuthSession.user.email;
 }
 function applyMemberPrice(product){
