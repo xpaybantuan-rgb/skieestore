@@ -1,20 +1,4 @@
 
-#homeBanner.home-banner,.home-banner-section .home-banner{
- border:0!important;box-shadow:none!important;outline:0!important;
-}
-.home-banner-section{padding-bottom:0!important;margin-bottom:0!important}
-.home-banner-track,.home-banner-slide{border:0!important;box-shadow:none!important}
-.home-banner-slide:nth-child(1){background:#0F172A!important}
-.home-banner-slide:nth-child(2){background:#1E1B4B!important}
-.home-banner-slide:nth-child(3){background:#7C2D12!important}
-.home-banner-slide:after{display:none!important;content:none!important}
-.home-banner-slide:before{background:linear-gradient(90deg,rgba(2,6,23,.72),rgba(2,6,23,.18))!important}
-.home-banner-copy small,.home-banner-note{color:#FFDF4D!important}
-.home-banner-copy strong{color:#fff!important}
-.home-banner-copy span{color:#f8fafc!important}
-
-
-
 /* Production hotfix: force the floating assistant above the mobile navigation. */
 .chat-fab,#chatToggle,.xp-footer .chat-fab{
  position:fixed!important;right:14px!important;bottom:24px!important;
