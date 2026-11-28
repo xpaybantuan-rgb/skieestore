@@ -120,7 +120,14 @@ Deno.serve(async(req:Request)=>{
    const {data:p,error:pr}=await db.from("xpaypoint_products").select("sell_price,base_price").eq("id",productId).maybeSingle();if(pr)throw pr;if(!p)return reply({ok:false,error:"Produk tidak ditemukan."},404,origin);
    const floor=Math.ceil(Number(p.base_price||0)*1.007);if(price>=Number(p.sell_price)||price<floor)return reply({ok:false,error:"Harga promo harus di bawah harga normal dan minimal modal + MDR QRIS 0,7%."},409,origin);
    const row={product_id:productId,promo_price:price,starts_at:start.toISOString(),ends_at:end.toISOString(),is_active:b.is_active!==false,created_by:user.id,updated_at:new Date().toISOString()};
-   const q=id?db.from("xpaypoint_flash_sales").update(row).eq("id",id):db.from("xpaypoint_flash_sales").upsert(row,{onConflict:"product_id"});
+   let q;
+   if(id){
+    q=db.from("xpaypoint_flash_sales").update(row).eq("id",id);
+   }else{
+    const {data:existing,error:findError}=await db.from("xpaypoint_flash_sales").select("id").eq("product_id",productId).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+    if(findError)throw findError;
+    q=existing?db.from("xpaypoint_flash_sales").update(row).eq("id",existing.id):db.from("xpaypoint_flash_sales").insert(row);
+   }
    const {data,error}=await q.select("*").single();if(error)throw error;return reply({ok:true,flash_sale:data},200,origin);
   }
   return reply({ok:false,error:"Action tidak dikenal"},400,origin);
