@@ -129,7 +129,7 @@
 <a href="/profil"><span class="skiee-svg-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#38BDF8" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span>Profil</span></a>
 </nav>
 <div class="actions header-actions">
-<button class="iconbtn header-search-toggle header-search-btn " id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false"><svg viewBox="0 0 24 24" fill="#38BDF8" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button class="iconbtn header-search-toggle header-search-btn " id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 
 </div>
 </div></header>
@@ -356,22 +356,37 @@ function renderProducts(){if(!activeGame)return;const q=$("productSearch").value
 function selectGame(id){const game=games.find(g=>g.id===id);if(!game)return;location.href="/topup?game="+encodeURIComponent(game.id)}
 
 
-async function loadHomeBannersAndFlashSales(){
+async function loadHomeBanners(){
  const safeHref=v=>{const s=String(v||"/topup").trim();if(s.startsWith("/")&&!s.startsWith("//"))return s;try{const u=new URL(s);if(u.protocol==="https:")return u.href;}catch(e){}return "/topup";};
  const safeImage=v=>{const s=String(v||"").trim();if(s.startsWith("/")&&!s.startsWith("//"))return s;try{const u=new URL(s);if(u.protocol==="https:")return u.href;}catch(e){}return "";};
- const track=$("homeBannerTrack"),dots=$("homeBannerDots");let slides=[],active=0,timer=null;
+ const track=$("homeBannerTrack"),dots=$("homeBannerDots"),banner=$("homeBanner");
+ let slides=[],active=0,timer=null,nextPreload=null,pointerStart=null,suppressBannerClick=false;
  try{const rows=await api("site_banners?select=id,title,image_url,target_url,aspect_ratio,sort_order&is_active=eq.true&order=sort_order.asc,created_at.desc");if(rows.length)slides=rows.map(x=>({href:x.target_url||"/topup",image:x.image_url||"",ratio:x.aspect_ratio||"16:9"}));}catch(e){console.warn("Banner database tidak dapat dimuat",e);}
- const bannerSection=$("homeBanner").closest(".home-banner-section");
- if(!slides.length){bannerSection.hidden=true;}else{
+ const bannerSection=banner.closest(".home-banner-section");
+ if(!slides.length){bannerSection.hidden=true;return;}
  bannerSection.hidden=false;
- $("homeBanner").style.aspectRatio=(slides[0].ratio==="2:1"?"2 / 1":"16 / 9");
- track.innerHTML=slides.map(s=>'<a class="home-banner-slide" href="'+safe(safeHref(s.href))+'"><img src="'+safe(safeImage(s.image))+'" alt="" loading="eager" decoding="async"></a>').join("");
+ banner.style.aspectRatio=(slides[0].ratio==="2:1"?"2 / 1":"16 / 9");
+ track.innerHTML=slides.map((s,i)=>{const image=safeImage(s.image);return '<a class="home-banner-slide" href="'+safe(safeHref(s.href))+'">'+(image?'<img src="'+safe(image)+'" alt="" loading="eager" fetchpriority="'+(i===0?"high":"auto")+'" decoding="async">':"")+'</a>';}).join("");
  dots.innerHTML=slides.map((_,i)=>'<button type="button" data-banner-dot="'+i+'" aria-label="Banner '+(i+1)+'" class="'+(i===0?"active":"")+'"></button>').join("");
- function show(n){active=(n+slides.length)%slides.length;track.style.transform="translateX(-"+(active*100)+"%)";dots.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===active));}
- $("homeBannerPrev").onclick=()=>{show(active-1);restart()};$("homeBannerNext").onclick=()=>{show(active+1);restart()};dots.onclick=e=>{const b=e.target.closest("[data-banner-dot]");if(b){show(Number(b.dataset.bannerDot));restart();}};
- function restart(){if(timer)clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show(active+1),7000);}
- if(slides.length<2){$("homeBannerPrev").hidden=true;$("homeBannerNext").hidden=true;dots.hidden=true;}else restart();
+ function preloadNext(){
+  const next=slides[(active+1)%slides.length],image=next&&safeImage(next.image);
+  if(!image){if(nextPreload){nextPreload.remove();nextPreload=null;}return;}
+  if(!nextPreload){nextPreload=document.createElement("link");nextPreload.id="homeBannerNextPreload";nextPreload.rel="preload";nextPreload.as="image";nextPreload.setAttribute("fetchpriority","high");document.head.appendChild(nextPreload);}
+  nextPreload.href=image;
  }
+ function show(n){active=(n+slides.length)%slides.length;track.style.transform="translateX(-"+(active*100)+"%)";dots.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===active));preloadNext();}
+ function restart(){if(timer)clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show(active+1),4500);}
+ $("homeBannerPrev").onclick=()=>{show(active-1);restart();};
+ $("homeBannerNext").onclick=()=>{show(active+1);restart();};
+ dots.onclick=e=>{const b=e.target.closest("[data-banner-dot]");if(b){show(Number(b.dataset.bannerDot));restart();}};
+ banner.addEventListener("pointerdown",e=>{if(e.isPrimary===false||e.target.closest("button"))return;pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};if(banner.setPointerCapture)banner.setPointerCapture(e.pointerId);});
+ banner.addEventListener("pointerup",e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;pointerStart=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){suppressBannerClick=true;show(active+(dx<0?1:-1));restart();setTimeout(()=>{suppressBannerClick=false;},350);}});
+ banner.addEventListener("pointercancel",()=>{pointerStart=null;});
+ banner.addEventListener("click",e=>{if(suppressBannerClick){e.preventDefault();e.stopImmediatePropagation();suppressBannerClick=false;}},true);
+ preloadNext();
+ if(slides.length<2){$("homeBannerPrev").hidden=true;$("homeBannerNext").hidden=true;dots.hidden=true;}else restart();
+}
+async function loadFlashSales(){
  try{
   const now=new Date().toISOString(),sales=await api("xpaypoint_flash_sales?select=id,product_id,promo_price,starts_at,ends_at&is_active=eq.true&starts_at=lte."+encodeURIComponent(now)+"&ends_at=gt."+encodeURIComponent(now)+"&order=ends_at.asc");
   if(!sales.length)return;
@@ -383,7 +398,7 @@ async function loadHomeBannersAndFlashSales(){
 
 async function init(){ renderCatalogSkeleton(); const yearEl=$("year");if(yearEl)yearEl.textContent=new Date().getFullYear();try{const g=await api("xpaypoint_games?select=id,slug,name,category,image_url,banner_url,sort_order&is_active=eq.true&order=sort_order.asc,name.asc");games=g.map(x=>({...x,active_products:0}));renderGames();try{products=await api("xpaypoint_products?select=id,game_id,name,description,nominal_value,sell_price,is_active,sort_order,region&is_active=eq.true&order=sort_order.asc");const productCounts=new Map();products.forEach(p=>{const id=String(p.game_id||"").toLowerCase();if(id)productCounts.set(id,(productCounts.get(id)||0)+1)});games=games.map(x=>({...x,active_products:productCounts.get(String(x.id||"").toLowerCase())||0}));document.querySelectorAll(".gamecard[data-game]").forEach(card=>{const game=games.find(x=>String(x.id).toLowerCase()===String(card.dataset.game).toLowerCase());const count=card.querySelector(".gameinfo small");if(game&&count)count.textContent=game.active_products+" produk aktif";});}catch(productError){console.error("Produk katalog gagal diproses:",productError);notify("Produk gagal dimuat: "+String(productError?.message||productError).slice(0,110));}}catch(e){$("gameGrid").innerHTML='<div class="state">Katalog belum dapat dimuat. Periksa koneksi lalu muat ulang halaman.</div>';notify(e.name==="TimeoutError"?"Koneksi katalog terlalu lama. Coba muat ulang.":e.message)}}
 // Start game catalog before optional chat initialization so chat errors cannot block the catalog.
-init().then(loadHomeBannersAndFlashSales);
+init().then(loadFlashSales); loadHomeBanners();
 function renderSearchSuggestions(){const q=$("gameSearch").value.trim().toLowerCase(),box=$("searchSuggestions");if(!q){box.hidden=true;box.innerHTML="";$("gameSearch").setAttribute("aria-expanded","false");return}const matches=games.filter(g=>g.name.toLowerCase().includes(q)).slice(0,12);box.innerHTML=matches.length?matches.map(g=>'<button type="button" class="search-suggestion" data-search-game="'+g.id+'">'+(g.image_url?'<img loading="lazy" src="'+safe(g.image_url)+'" alt="">':'<span class="search-suggestion-art"></span>')+'<span class="search-suggestion-copy"><strong>'+safe(g.name)+'</strong><small>'+safe(g.category||"Game")+' · Klik untuk top up</small></span></button>').join(""):'<div class="search-suggestion-empty">Game tidak ditemukan.</div>';box.hidden=false;$("gameSearch").setAttribute("aria-expanded","true");box.querySelectorAll("[data-search-game]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.searchGame;box.hidden=true;$("headerSearchPanel").hidden=true;$("headerSearchToggle").setAttribute("aria-expanded","false");selectGame(id)}))}
 $("gameSearch").addEventListener("input",renderSearchSuggestions);
 $("headerSearchPanel").addEventListener("click",e=>{if(e.target.closest("[data-search-game]"))return});
