@@ -1,40 +1,27 @@
-
-/* Production hotfix: force the floating assistant above the mobile navigation. */
-.chat-fab,#chatToggle,.xp-footer .chat-fab{
- position:fixed!important;right:14px!important;bottom:24px!important;
- width:46px!important;height:46px!important;min-width:46px!important;
- max-width:46px!important;flex:none!important;z-index:99999!important;
- border-radius:50%!important;box-sizing:border-box!important;
-}
-.chat-fab svg,#chatToggle svg{width:24px!important;height:24px!important}
-@media(max-width:760px){
- .chat-fab,#chatToggle,.xp-footer .chat-fab{
-  right:14px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;
-  width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;
- }
- .chat-fab svg,#chatToggle svg{width:23px!important;height:23px!important}
-}
-.gamegrid .gamecard .gameinfo small,#gameGrid .gamecard .gameinfo small{
- max-width:none!important;overflow:visible!important;text-overflow:clip!important;
- white-space:nowrap!important;font-size:10px!important;letter-spacing:0!important;
-}
-
-
-
-/* AI launcher: fixed square footprint; no inherited pill styling or distorted flex sizing. */
-button#chatToggle,button.chat-fab,.xp-footer button.chat-fab{
- position:fixed!important;display:flex!important;align-items:center!important;justify-content:center!important;
- right:16px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;
- width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
- max-width:48px!important;max-height:48px!important;aspect-ratio:1/1!important;flex:0 0 48px!important;
- padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
- box-shadow:0 4px 12px rgba(15,23,42,.18)!important;outline:0!important;
- transform:none!important;z-index:99999!important;box-sizing:border-box!important;overflow:hidden!important;
-}
-button#chatToggle svg,button.chat-fab svg,.xp-footer button.chat-fab svg{
- display:block!important;width:28px!important;height:28px!important;min-width:28px!important;
- max-width:28px!important;min-height:28px!important;max-height:28px!important;flex:none!important;
-}
-@media(min-width:761px){
- button#chatToggle,button.chat-fab,.xp-footer button.chat-fab{bottom:28px!important}
-}
+/* Cek Pesanan — canonical tracker and history presentation */
+.panel{max-width:760px;margin:0 auto;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:none;min-width:0}
+.kicker{color:#2563EB;font:700 11px Inter,sans-serif;letter-spacing:.12em}
+.panel h1{font:700 clamp(28px,4vw,36px)/1.15 'Plus Jakarta Sans',sans-serif;color:#090D16;margin:8px 0}
+.panel>.muted{font:400 14px/1.65 Inter,sans-serif;color:#475569}
+.form{display:flex;align-items:stretch;gap:10px;margin:22px 0 0}
+.form input{flex:1;min-width:0;width:100%;height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 14px;background:#fff;color:#090D16;font:500 16px Inter,sans-serif;outline:none;text-transform:uppercase}
+.form input:focus,.pay-phone:focus{border-color:#2563EB;box-shadow:0 0 0 3px #2563EB18}
+.form button,.pay-now{min-height:48px;padding:0 20px;border:1px solid #2563EB;border-radius:12px;background:#2563EB;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.recent-orders{margin-top:28px;padding-top:22px;border-top:1px solid #E2E8F0}
+.recent-orders h2{font:700 18px 'Plus Jakarta Sans',sans-serif;color:#090D16;margin:0 0 6px}
+.recent-orders>.muted{font:400 13px/1.6 Inter,sans-serif}
+.recent-orders-list{display:grid;gap:9px;margin-top:14px}
+.recent-order-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;width:100%;min-width:0;min-height:68px;padding:13px 14px;border:1px solid #E2E8F0;border-radius:13px;background:#fff;color:#090D16;text-align:left;cursor:pointer}
+.recent-order-item strong{font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.recent-order-details{grid-column:1/-1;color:#475569;font:400 12px/1.5 Inter,sans-serif;overflow-wrap:anywhere}
+.recent-order-item small{grid-column:1/-1;color:#64748B;font:400 11px Inter,sans-serif}
+.recent-orders-empty{padding:16px;border:1px dashed #E2E8F0;border-radius:12px;background:#F8FAFC;color:#64748B;font:400 13px/1.6 Inter,sans-serif}
+.result{margin-top:18px;min-width:0}.result .card{border:1px solid #E2E8F0;border-radius:15px;padding:17px;background:#F8FAFC;min-width:0}
+.result .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E2E8F0;font:400 13px Inter,sans-serif;min-width:0}
+.result .row strong{font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;min-width:0}
+.status{display:inline-flex;align-items:center;min-height:28px;padding:5px 10px;border-radius:999px;background:#EFF6FF;color:#2563EB;font:600 11px Inter,sans-serif}
+.steps{margin-top:22px;padding:13px 15px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;color:#475569;font:400 13px/1.65 Inter,sans-serif}
+.error{padding:13px;border:1px solid #FECACA;border-radius:12px;background:#FEF2F2;color:#B91C1C;font:500 13px/1.6 Inter,sans-serif}
+.pay-phone{width:100%;min-width:0;min-height:46px;margin-top:14px;padding:0 13px;border:1px solid #E2E8F0;border-radius:11px;font:500 16px Inter,sans-serif}
+.pay-now{display:block;width:100%;margin-top:12px}.pay-help{margin:9px 0 0;color:#64748B;font:400 12px/1.6 Inter,sans-serif;text-align:center}
+@media(max-width:620px){.panel{padding:18px;border-radius:16px}.form{flex-direction:column}.form input,.form button{width:100%;min-height:48px}.recent-order-item{grid-template-columns:minmax(0,1fr)}.recent-order-details,.recent-order-item small{grid-column:1}}
