@@ -41,7 +41,7 @@ const CHAT_ENDPOINT=SUPABASE_URL+"/functions/v1/ai-chat";
 let chatDeviceId=localStorage.getItem("xp-chat-device");
 if(!chatDeviceId){chatDeviceId=crypto.randomUUID();localStorage.setItem("xp-chat-device",chatDeviceId)}
 let chatMessages=[],chatLoaded=false,chatBusy=false,chatCooldownUntil=0,chatCooldownTimer=0,chatConversationId=localStorage.getItem("xp-chat-conversation")||"",fallbackCount=0;
-const CHAT_GREETING="Halo Gamers! 👋 Ada yang bisa SKIEESTORE AI bantu seputar top up game, voucher, atau cek status invoice kamu? Ketik aja pertanyaanmu di bawah!";
+const CHAT_GREETING="Halo, Kak! 👋 Saya AI SKIEE, asisten virtual resmi SKIEE. Ada yang bisa saya bantu seputar Top Up Game, Voucher Digital, atau Aplikasi Premium?";
 const CS_WHATSAPP_URL="https://wa.me/6282160778137?text=Halo%20Admin%20SKIEESTORE%2C%20saya%20butuh%20bantuan%20dari%20website%20skieestore.biz.id%3A%0A%0A%E2%80%A2%20Layanan%3A%20%0A%E2%80%A2%20Nomor%20Invoice%3A%20%0A%E2%80%A2%20Kendala%20%2F%20Pertanyaan%3A%20";
 function applyFallbackEscalation(userText,assistantText){
   const issuePattern=/(belum masuk|belum diterima|belum diproses|pesanan gagal|transaksi gagal|pembayaran gagal|pembayaran terpotong|salah (?:input|isi)|user id salah|server id salah|invoice tidak ditemukan|pesanan tidak ditemukan|komplain|keluhan|refund|uang kembali|produk tidak masuk|item belum masuk|status pesanan bermasalah|kendala transaksi|error saat (?:bayar|checkout|transaksi))/i;
@@ -71,27 +71,45 @@ function scrollChatToLatest(){
   window.__skieeChatScrollTimer2=setTimeout(move,220);
   window.__skieeChatScrollTimer3=setTimeout(move,450);
 }
-function chatMessageHtml(value){
-  let html=safe(value);
+function normalizeChatMode(provider){
+  const value=String(provider||"").toLowerCase();
+  if(value.includes("fast")||value.includes("groq"))return "Fast Mode";
+  if(value.includes("lite")||value.includes("cloudflare")||value.includes("llama"))return "Lite Mode";
+  return "Smart Mode";
+}
+function maskAiVendorNames(value){
+  return String(value??"").replace(/\b(?:gemini|llama|gpt|gemma|mixtral|deepseek|mistral|qwen)(?:[-\s][a-z0-9._/-]+)+\b|@cf\/[a-z0-9/_-]+/gi,"AI SKIEE").replace(/\b(?:groq|gemini|google|cloudflare|workers\s*ai|llama|meta|openai|mistral|qwen)\b/gi,"AI SKIEE");
+}
+function safeChatHref(value){
+  try{const url=new URL(String(value||"").replace(/&amp;/g,"&"));if(url.protocol!=="https:"&&url.protocol!=="http:")return "";return url.href;}catch(error){return "";}
+}
+function chatMessageHtml(value,isAssistant=false){
+  const source=isAssistant?maskAiVendorNames(value):String(value??"");
+  let html=safe(source);
   const markdownLinks=[];
   html=html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(_,label,url){
+    const href=safeChatHref(url);if(!href)return safe(label)+" ("+safe(url)+")";
     const token="__SKIEE_CHAT_LINK_"+markdownLinks.length+"__";
-    const csLink=label==="Hubungi CS WhatsApp SKIEESTORE";
-    markdownLinks.push(csLink?'<a class="chat-escalation-link" href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:#2563EB;font-weight:700;text-decoration:underline">'+label+'</a>':'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
+    const escalation=label==="Hubungi CS WhatsApp SKIEESTORE";
+    markdownLinks.push('<a class="chat-link'+(escalation?" chat-escalation-link":"")+'" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+'</a>');
     return token;
   });
-  html=html.replace(/(^|[\s(])([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})(?=$|[\s),!?;:])/gi,function(_,prefix,email){return prefix+'<a href="mailto:'+email+'">'+email+'</a>'});
-  html=html.replace(/(^|[\s(])((https?:\/\/)[^\s<]+)/g,function(_,prefix,url){
-    const clean=url.replace(/[.,!?;:]+$/,"");
-    const tail=url.slice(clean.length);
-    return prefix+'<a href="'+clean+'" target="_blank" rel="noopener noreferrer">'+clean+'</a>'+tail;
+  html=html.replace(/(^|[\s(])(https?:\/\/[^\s<]+)/gi,function(_,prefix,url){
+    const clean=url.replace(/[.,!?;:]+$/,""),tail=url.slice(clean.length),href=safeChatHref(clean);
+    if(!href)return prefix+url;
+    return prefix+'<a class="chat-link" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(clean)+'</a>'+tail;
   });
   markdownLinks.forEach((link,index)=>{html=html.replace("__SKIEE_CHAT_LINK_"+index+"__",link)});
   return html;
 }
 function renderChat(){
   const box=$("chatMessages");
-  box.innerHTML=chatMessages.map(m=>'<div class="chat-bubble '+(m.role==="user"?"user":"bot")+'"><small class="chat-sender">'+(m.role==="user"?"KlienSKIEE":safe(m.provider||"SKIEESTORE AI"))+'</small><div>'+chatMessageHtml(m.content)+'</div></div>').join("");
+  box.innerHTML=chatMessages.map(m=>{
+    const isUser=m.role==="user";
+    const sender=isUser?"Kamu":"AI SKIEE";
+    const badge=isUser?"":'<span class="chat-mode-badge">'+safe(normalizeChatMode(m.provider))+'</span>';
+    return '<div class="chat-bubble '+(isUser?"user":"bot")+'"><small class="chat-sender">'+sender+badge+'</small><div>'+chatMessageHtml(m.content,!isUser)+'</div></div>';
+  }).join("");
   scrollChatToLatest();
 }
 function syncChatSendState(){const button=$("chatSend");if(!button)return;const remaining=Math.max(0,Math.ceil((chatCooldownUntil-Date.now())/1000));button.disabled=chatBusy||remaining>0;button.textContent=remaining>0?remaining+"s":"➤";if(remaining===0&&chatCooldownTimer){clearInterval(chatCooldownTimer);chatCooldownTimer=0}}

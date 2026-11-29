@@ -148,7 +148,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 #chatPanel,.chat-panel{background:#fff!important;box-shadow:none!important;filter:none!important}
 #chatPanel .chat-avatar,.chat-panel .chat-avatar,.chat-avatar{background:linear-gradient(135deg,#00CFFF 0%,#0756D8 100%)!important;box-shadow:0 6px 18px rgba(8,123,255,.22)!important}
 #chatPanel .chat-send,#chatPanel button.chat-send,.chat-panel .chat-send,.chat-send,button.chat-send{background:linear-gradient(135deg,#087BFF 0%,#00CFFF 100%)!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(8,123,255,.25)!important;filter:none!important}
-#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user,.chat-bubble.user{background:linear-gradient(135deg,#087BFF 0%,#00CFFF 100%)!important;color:#fff!important;box-shadow:0 5px 16px rgba(8,123,255,.18)!important}
+#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user,.chat-bubble.user{background:#2563EB!important;color:#fff!important;box-shadow:none!important}
 #chatPanel .chat-messages,.chat-panel .chat-messages,.chat-messages{background:radial-gradient(ellipse at 12% 0%,rgba(0,207,255,.10) 0%,transparent 36%),#fff!important}
 #chatPanel .chat-head,#chatPanel .chat-history-head,.chat-panel .chat-head,.chat-panel .chat-history-head{background:linear-gradient(115deg,#fff,#EAFBFF)!important;border-color:#CDEEFF!important}
 #chatPanel .chat-compose textarea:focus,.chat-panel .chat-compose textarea:focus{border-color:#00CFFF!important;box-shadow:0 0 0 3px rgba(8,123,255,.12)!important}
@@ -565,7 +565,7 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 #chatPanel .chat-messages,.chat-panel .chat-messages,.chat-messages{background:#F8FAFC!important;background-image:none!important}
 #chatPanel .chat-bubble,.chat-panel .chat-bubble,.chat-bubble{border:1px solid #E2E8F0!important;border-radius:14px!important;box-shadow:none!important}
 #chatPanel .chat-bubble.bot,.chat-panel .chat-bubble.bot{background:#fff!important;color:#172033!important}
-#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user{background:#087BFF!important;color:#fff!important;border-color:#087BFF!important}
+#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user{background:#2563EB!important;color:#fff!important;border-color:#2563EB!important}
 #chatPanel .chat-compose,.chat-panel .chat-compose{background:#fff!important;border-top:1px solid #E2E8F0!important}
 #chatPanel .chat-tool-btn,#chatPanel .chat-close,.chat-panel .chat-tool-btn,.chat-panel .chat-close{
  background:#fff!important;color:#172033!important;border:1px solid #E2E8F0!important;border-radius:10px!important;box-shadow:none!important;
@@ -617,3 +617,8 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 .skiee-svg-mini svg{width:20px;height:20px;margin-right:6px;display:block}
 .feature-icon .skiee-svg-box{width:24px;height:24px}
 .bottomnav .skiee-svg-box svg{width:22px;height:22px}
+
+.chat-sender{display:flex;align-items:center;gap:7px;margin:0 0 5px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:#475569}
+.chat-mode-badge{display:inline-flex;align-items:center;border:1px solid #E2E8F0;border-radius:999px;padding:2px 7px;background:#fff;color:#2563EB;font-family:Inter,sans-serif;font-size:9px;font-weight:600;line-height:1.4;white-space:nowrap}
+.chat-bubble.bot a.chat-link{color:#2563EB!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+.chat-bubble.bot a.chat-escalation-link{font-weight:700}
