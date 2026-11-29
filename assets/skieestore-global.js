@@ -505,33 +505,19 @@ document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().g
 })();
 
 (function(){
- const root=document.getElementById("regionCheckPage");
- if(!root)return;
- const $=id=>document.getElementById(id);
- const form=$("regionCheckForm"),game=$("regionGame"),target=$("regionPlayerId"),additional=$("regionAdditionalTarget"),button=$("regionCheckButton"),result=$("regionCheckResult");
- const gameCodes={"mobile-legends":"mobile-legends-region"};
- const countryNames={SG:"Singapura",MY:"Malaysia",PH:"Filipina",TH:"Thailand",VN:"Vietnam",BR:"Brasil",US:"Amerika Serikat",JP:"Jepang",KR:"Korea Selatan",TW:"Taiwan",HK:"Hong Kong",MO:"Makau",IN:"India",TR:"Turki",RU:"Rusia"};
- form.addEventListener("submit",async event=>{
-  event.preventDefault();
-  const code=gameCodes[game.value],player=target.value.trim(),extra=additional.value.trim();
-  if(!code||!player){result.hidden=false;result.className="region-check-result error";result.textContent="Pilih game dan masukkan User ID terlebih dahulu.";return;}
-  button.disabled=true;button.textContent="MEMERIKSA…";result.hidden=false;result.className="region-check-result loading";result.textContent="Sedang mengecek nickname dan region akun…";
-  try{
-   const response=await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/api/cek-nickname",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,target:player,additional_target:extra})});
-   const payload=await response.json().catch(()=>({}));
-   if(!response.ok||!payload.ok||!payload.nickname)throw new Error(payload.error||"Nickname tidak ditemukan. Periksa kembali User ID.");
-   const country=payload.country||payload.data?.country||null;
-   const countryCode=String((country&&typeof country==="object"?country.code:"")||payload.country_code||payload.region_code||payload.data?.country_code||payload.data?.region_code||"").trim().toUpperCase();
-   const countryName=String((country&&typeof country==="object"?country.name:"")||(typeof country==="string"?country:"")||payload.region||payload.region_name||payload.data?.region||payload.data?.region_name||payload.data?.country_name||payload.data?.server_region||payload.data?.area||"").trim();
-   const upper=countryName.toUpperCase(),indo=countryCode==="ID"||countryCode==="IDN"||/^(ID|IDN|INDONESIA|INDONESIA SERVER|INDONESIAN)$/.test(upper)||/INDONESIA/.test(upper),global=countryCode==="GLOBAL"||/GLOBAL|INTERNATIONAL|WORLDWIDE/.test(upper);
-   const region=countryName||countryCode,regionLabel=indo?"Indonesia 🇮🇩":global?"Global 🌐":(countryNames[countryCode]||region||"Tidak tersedia");
-   result.className=region?"region-check-result success":"region-check-result error";
-   result.innerHTML='<div class="region-check-success-title"></div><div class="region-check-data"><span>Game</span><strong></strong></div><div class="region-check-data"><span>Nickname</span><strong></strong></div><div class="region-check-data"><span>Region</span><strong></strong></div><p class="region-check-hint"></p>';
-   result.querySelector(".region-check-success-title").textContent=region?"✓ Nickname dan region berhasil ditemukan":"Nickname ditemukan, tetapi region belum tersedia";
-   const values=result.querySelectorAll(".region-check-data strong");
-   values[0].textContent=game.options[game.selectedIndex].text;values[1].textContent=String(payload.nickname).trim();values[2].textContent=region?regionLabel:"Belum dikembalikan oleh VIPayment.";
-   if(!region)result.querySelector(".region-check-hint").textContent="Pastikan saldo akun VIPayment minimal Rp100.000 dan layanan Mobile Legends Region aktif.";
-  }catch(error){result.className="region-check-result error";result.textContent="✕ "+(error.message||"Gagal mengecek region. Coba lagi.");}
-  finally{button.disabled=false;button.textContent="CEK REGION SEKARANG";}
+ const root=document.getElementById("regionCheckPage");if(!root)return;
+ const $=id=>document.getElementById(id),form=$("regionCheckForm"),game=$("regionGame"),target=$("regionPlayerId"),additional=$("regionAdditionalTarget"),additionalField=$("regionAdditionalField"),button=$("regionCheckButton"),result=$("regionCheckResult");
+ const worker="https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev",games={"mobile-legends":"Mobile Legends","free-fire":"Free Fire","free-fire-max":"Free Fire MAX","pubg-mobile":"PUBG Mobile","valorant":"Valorant","honor-of-kings":"Honor of Kings"};
+ function sync(){const ml=game.value==="mobile-legends",val=game.value==="valorant";additionalField.hidden=!ml;additional.required=ml;target.placeholder=val?"Contoh: Nickname#TAG":"Masukkan ID akun game";target.inputMode=val?"text":"numeric";if(!ml)additional.value=""}
+ game.addEventListener("change",sync);sync();
+ form.addEventListener("submit",async e=>{e.preventDefault();const g=game.value,p=target.value.trim(),z=additional.value.trim();
+ if(!games[g]||!p||(g==="mobile-legends"&&!z)){result.hidden=false;result.className="region-check-result error";result.textContent=g==="mobile-legends"&&!z?"Masukkan User ID dan Zone ID Mobile Legends.":"Pilih game dan masukkan ID akun terlebih dahulu.";return}
+ if(g==="valorant"&&!/^[^#]{1,32}#[^#]{1,16}$/.test(p)){result.hidden=false;result.className="region-check-result error";result.textContent="Format Valorant harus Nickname#Tag.";return}
+ button.disabled=true;button.textContent="MEMERIKSA…";result.hidden=false;result.className="region-check-result loading";result.textContent="Sedang mengecek nickname dan region akun…";
+ try{const r=await fetch(worker+"/api/cek-region",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:g,target:p,zone:z})}),d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw Error(d.error||"Pengecekan gagal. Coba kembali.");
+ result.className="region-check-result success";result.innerHTML='<div class="region-check-success-title"></div><div class="region-check-data"><span>Game</span><strong></strong></div><div class="region-check-data"><span>Nickname</span><strong></strong></div><div class="region-check-data"><span>Region</span><strong></strong></div><p class="region-check-hint"></p>';
+ result.querySelector(".region-check-success-title").textContent="✓ Nickname dan region berhasil ditemukan";const v=result.querySelectorAll(".region-check-data strong");v[0].textContent=games[g];v[1].textContent=d.nickname;v[2].textContent=d.region;
+ if(d.cached)result.querySelector(".region-check-hint").textContent="Hasil region diambil dari cache.";else if(d.nickname_source==="fallback")result.querySelector(".region-check-hint").textContent="Nickname diverifikasi melalui sumber cadangan karena layanan utama sedang bermasalah.";
+ }catch(err){result.className="region-check-result error";result.textContent="✕ "+(err.message||"Gagal mengecek region. Coba lagi.")}finally{button.disabled=false;button.textContent="CEK REGION SEKARANG"}
  });
 })();
