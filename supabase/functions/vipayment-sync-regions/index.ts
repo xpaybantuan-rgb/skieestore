@@ -199,6 +199,8 @@ Deno.serve(async (req: Request) => {
       if (!liveBatch || liveBatch.length < 500) break;
     }
     let liveUpdated = 0, liveDeactivated = 0, ambiguousSkipped = 0;
+    const liveOperations: Array<{ id: string; patch: Record<string, unknown>; updated: boolean; deactivated: boolean }> = [];
+    const liveUpdatedAt = new Date().toISOString();
     for (const product of liveProducts) {
       const matches = byCode.get(String(product.provider_sku || "")) || [];
       if (matches.length === 1) {
@@ -207,7 +209,7 @@ Deno.serve(async (req: Request) => {
         const active = supplier.status === "available" && validCost && !!supplier.target_type;
         const patch: Record<string, unknown> = {
           is_active: active,
-          updated_at: new Date().toISOString(),
+          updated_at: liveUpdatedAt,
           metadata: {
             ...((product.metadata && typeof product.metadata === "object") ? product.metadata : {}),
             supplier_note: String(supplier.note || supplier.description || ""),
@@ -216,23 +218,45 @@ Deno.serve(async (req: Request) => {
             target_server_required: supplier.target_type ? (supplier.target_type === "id_zone" || (supplier.target_type === "uid_server" && /server|zone/i.test(String(supplier.note || supplier.description || "")) && !/(if needed|if required|jika dibutuhkan|jika diperlukan)/i.test(String(supplier.note || supplier.description || "")))) : false,
           },
         };
-        if (validCost) {
-          patch.base_price = Number(supplier.base_price);
-        }
-        const { error: updateError } = await db.from("xpaypoint_products").update(patch).eq("id", product.id);
-        if (updateError) throw updateError;
-        liveUpdated++;
-        if (!active) liveDeactivated++;
+        if (validCost) patch.base_price = Number(supplier.base_price);
+        liveOperations.push({ id: product.id, patch, updated: true, deactivated: !active });
       } else if (matches.length > 1) {
         // Supplier code is shared by multiple variants. Do not guess which
         // price belongs to the live product and do not deactivate it.
         ambiguousSkipped++;
       } else {
-        const { error: deactivateError } = await db.from("xpaypoint_products")
-          .update({ is_active: false, updated_at: new Date().toISOString() })
-          .eq("id", product.id);
-        if (deactivateError) throw deactivateError;
-        liveDeactivated++;
+        liveOperations.push({
+          id: product.id,
+          patch: { is_active: false, updated_at: liveUpdatedAt },
+          updated: false,
+          deactivated: true,
+        });
+      }
+    }
+
+    // Run bounded parallel batches instead of serial PATCH requests. This keeps
+    // the full catalogue reconciliation inside the Edge Function execution window.
+    const liveBatchSize = 50;
+    for (let start = 0; start < liveOperations.length; start += liveBatchSize) {
+      const batch = liveOperations.slice(start, start + liveBatchSize);
+      const results = await Promise.all(batch.map(async (operation) => {
+        const { error } = await db.from("xpaypoint_products")
+          .update(operation.patch)
+          .eq("id", operation.id);
+        return { operation, error };
+      }));
+      const failures = results.filter((result) => result.error);
+      if (failures.length) {
+        console.error("VIPayment live product batch failed", {
+          batch_start: start,
+          batch_size: batch.length,
+          failed_count: failures.length,
+        });
+        throw new Error("Gagal memperbarui " + failures.length + " produk pada batch " + start + ".");
+      }
+      for (const result of results) {
+        if (result.operation.updated) liveUpdated++;
+        if (result.operation.deactivated) liveDeactivated++;
       }
     }
 
