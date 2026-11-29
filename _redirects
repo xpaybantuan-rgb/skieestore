@@ -1,0 +1,6 @@
+# Cloudflare Pages internal rewrites only (200); do not add 301/302 for these routes.
+# Public pages remain accessible without authentication.
+/settings /settings.html 200
+/skieepay-admin /skieepay-admin.html 200
+
+/masuk /login 301
