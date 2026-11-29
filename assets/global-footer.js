@@ -28,5 +28,5 @@ footer.innerHTML=`
   </div>
   <div class="xp-foot-copy"><span>© 2026 SKIEESTORE. All Rights Reserved.</span></div>
  </div>`;
-if(!existing)document.body.appendChild(footer);
+document.body.appendChild(footer);
 })();

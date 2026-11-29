@@ -48,7 +48,7 @@
 
 
 
-.topup-page .main{padding-top:18px!important}
+.topup-page .main{padding-top:0!important}
 .topup-page .catalog-page>.back{margin-bottom:10px!important}
 .topup-page .catalog-page>.intro{
  position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
@@ -72,7 +72,7 @@
  max-width:680px!important;color:#475569!important;font-size:11px!important;line-height:1.55!important;margin:0!important;
 }
 @media(max-width:620px){
- .topup-page .main{padding-top:14px!important}
+ .topup-page .main{padding-top:0!important}
  .topup-page .catalog-page>.intro{min-height:104px!important;padding:16px 17px!important;border-radius:17px!important;margin-bottom:13px!important}
  .topup-page .catalog-page>.intro h1{font-size:21px!important}
  .topup-page .catalog-page>.intro p{font-size:10px!important}

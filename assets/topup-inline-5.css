@@ -41,7 +41,7 @@ button#chatToggle svg,button.chat-fab svg,.xp-footer button.chat-fab svg{
 #catalogPage>.panel{background:transparent!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
 #catalogPage>.panel>.panelhead{background:transparent!important;border:0!important;box-shadow:none!important;}
 
-.topup-banner-section{width:100%;min-width:0;margin:18px 0 22px;padding:0}
+.topup-page>header.header{margin-bottom:0!important}.topup-banner-section{width:100%;min-width:0;margin:0 0 22px;padding:0}
 .topup-banner-section[hidden]{display:none}
 .topup-banner{display:block;position:relative;width:100%;aspect-ratio:16/9;max-height:320px;overflow:hidden;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC}
 .topup-banner.ratio-wide{aspect-ratio:2/1}

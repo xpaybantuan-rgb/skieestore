@@ -7,22 +7,18 @@
  header.innerHTML='<div class="container headrow"><a class="brand brand-image" href="/" aria-label="SKIEESTORE Beranda"><img src="/assets/skieestore-logo-transparent.png?v=1" alt="SKIEESTORE"></a><nav class="nav" aria-label="Navigasi utama"></nav><div class="actions header-actions"><button type="button" id="mainHeaderSearchToggle" class="header-search-btn" aria-label="Cari game" aria-expanded="false"></button></div></div>';
  if(!header.isConnected)document.body.insertBefore(header,document.body.firstChild);
  header.setAttribute("data-site-nav-ready","true");
- const headrow=header.querySelector(".headrow")||header,oldNav=headrow.querySelector(".nav");if(oldNav)oldNav.setAttribute("aria-hidden","true");
+ const headrow=header.querySelector(".headrow")||header;
  let actions=headrow.querySelector(".header-actions,.actions");if(!actions){actions=document.createElement("div");actions.className="site-nav-actions";headrow.appendChild(actions)}actions.classList.add("site-nav-actions");
- let search=headrow.querySelector("#headerSearchToggle,#mainHeaderSearchToggle,.header-search-btn,.guide-search")||document.querySelector("#headerSearchToggle,#mainHeaderSearchToggle");
-  if(search&&!headrow.contains(search))actions.appendChild(search);
- if(search&&search.classList.contains("guide-search")){search.classList.remove("guide-search");search.classList.add("header-search-btn");actions.appendChild(search);}
- if(!search&&showSearch){search=document.createElement("a");search.href="/topup";search.className="header-search-btn";search.setAttribute("aria-label","Cari game");actions.appendChild(search);}
- if(search){search.hidden=!showSearch;search.setAttribute("aria-label","Cari game");search.setAttribute("title","Cari game");search.classList.remove("brutal-btn");search.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';}
+ document.querySelectorAll("button#headerSearchToggle,button.header-search-toggle,button.guide-search").forEach(node=>{if(!header.contains(node))node.remove()});
+ const search=headrow.querySelector("#mainHeaderSearchToggle");
+ if(search){search.hidden=!showSearch;search.setAttribute("aria-label","Cari game");search.setAttribute("title","Cari game");search.classList.add("header-search-btn");search.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';}
  if(search&&!search.dataset.siteSearchBound){
   search.dataset.siteSearchBound="true";
-  const panel=document.getElementById("mainHeaderSearchPanel");
-  search.addEventListener("click",event=>{
-   if(!panel){location.href="/topup";return;}
-   event.preventDefault();const open=panel.hidden;panel.hidden=!open;search.setAttribute("aria-expanded",String(open));
-   if(open){const input=panel.querySelector("input");if(input)input.focus();}
-  });
-  document.addEventListener("click",event=>{if(panel&&!panel.hidden&&!event.target.closest("#mainHeaderSearchPanel")&&!event.target.closest("#mainHeaderSearchToggle")){panel.hidden=true;search.setAttribute("aria-expanded","false");}});
+  const panel=document.getElementById("mainHeaderSearchPanel")||document.getElementById("headerSearchPanel");
+  const input=panel&&panel.querySelector("input");
+  search.addEventListener("click",event=>{if(!panel){location.href="/topup";return;}event.preventDefault();const open=panel.hidden;panel.hidden=!open;search.setAttribute("aria-expanded",String(open));if(open&&input)input.focus();});
+  if(input&&!input.closest("form")&&!input.dataset.siteSearchBound){input.dataset.siteSearchBound="true";input.addEventListener("keydown",event=>{if(event.key==="Enter"){const query=input.value.trim();if(query)location.href="/topup?q="+encodeURIComponent(query);}});}
+  document.addEventListener("click",event=>{if(panel&&!panel.hidden&&!event.target.closest("#mainHeaderSearchPanel,#headerSearchPanel,#mainHeaderSearchToggle")){panel.hidden=true;search.setAttribute("aria-expanded","false");}});
   document.addEventListener("keydown",event=>{if(panel&&event.key==="Escape"){panel.hidden=true;search.setAttribute("aria-expanded","false");}});
  }
  let toggle=headrow.querySelector("#siteMenuToggle");if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.id="siteMenuToggle";toggle.className="site-nav-menu-toggle";toggle.setAttribute("aria-label","Buka menu");toggle.setAttribute("aria-expanded","false");actions.appendChild(toggle)}
@@ -41,5 +37,4 @@
  function renderUser(user){if(!authBox)return;if(user){const name=(user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name))||user.email?.split("@")[0]||"Member";authBox.innerHTML='<div class="site-menu-user"><div class="site-menu-user-info"><strong></strong><small></small></div><button type="button" class="site-menu-logout" id="siteMenuLogout">Keluar</button></div>';authBox.querySelector("strong").textContent=name;authBox.querySelector("small").textContent=user.email||"Akun aktif";authBox.querySelector("#siteMenuLogout").addEventListener("click",async()=>{try{await client.auth.signOut();renderUser(null)}catch(e){alert("Gagal keluar. Coba lagi.")}})}else authBox.innerHTML='<div class="site-menu-guest"><a class="site-menu-login" href="/login">MASUK →</a><a class="site-menu-register" href="/daftar">DAFTAR +</a></div>'}
  function initAuth(){if(!window.supabase||!window.supabase.createClient)return;try{client=window.supabase.createClient("https://rjgeitbkpcyymgemcztx.supabase.co","sb_publishable_1b6C4q5vgbX0XfP_EV5yjQ_Qk9Cq4lR",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.getSession().then(({data})=>renderUser(data.session?.user||null)).catch(()=>{});client.auth.onAuthStateChange((_event,session)=>renderUser(session?.user||null))}catch(e){}}
  if(window.supabase)initAuth();else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=initAuth;document.head.appendChild(s)}
-
 })();
