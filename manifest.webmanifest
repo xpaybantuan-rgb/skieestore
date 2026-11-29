@@ -1,0 +1,16 @@
+{
+  "name": "SKIEESTORE — Top Up Game & Voucher Digital",
+  "short_name": "SKIEESTORE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/assets/skieestore-logo-asli.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

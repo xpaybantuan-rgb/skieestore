@@ -12,7 +12,8 @@ footer.innerHTML=`
    <section class="xp-foot-links-section"><h3>Informasi &amp; Bantuan</h3><div class="xp-foot-links">
     <a href="/tentang-skieestore">Tentang SKIEESTORE</a><a href="/pusat-bantuan">Pusat Bantuan</a><a href="/cara-top-up">Cara Top Up</a><a href="/kebijakan-privasi">Kebijakan Privasi</a><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
    </div></section>
-   <section class="xp-foot-links-section"><h3>Fitur &amp; Panduan</h3><div class="xp-foot-links">
+   <section class="xp-foot-links-section"><h3>Jelajahi SKIEESTORE</h3><div class="xp-foot-links"><a href="/topup?game=mobile-legends">Top Up Mobile Legends</a><a href="/topup?game=free-fire">Top Up Free Fire</a><a href="/topup">Katalog Top Up Game</a><a href="/profil#membership">Membership Rp 9.000</a><a href="/cek-pesanan">Cek Status Pesanan</a><a href="/kontak">Kontak SKIEESTORE</a></div></section>
+  <section class="xp-foot-links-section"><h3>Fitur &amp; Panduan</h3><div class="xp-foot-links">
     <a href="/profil">SKIEE Membership</a><a href="/artikel">Artikel / Blog</a><a href="/kalkulator/win-rate">Kalkulator Win Rate</a><a href="/kalkulator/magic-wheel">Kalkulator Magic Wheel</a><a href="/kalkulator/zodiac">Kalkulator Zodiac</a>
    </div></section>
    <section class="xp-foot-contact-section"><h3>Hubungi Kami</h3><div class="xp-foot-contact">
