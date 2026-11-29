@@ -1,4 +1,4 @@
-# 40 ATURAN MUTLAK DEVELOPER SKIEESTORE (skieestore.biz.id)
+# 45 ATURAN MUTLAK DEVELOPER SKIEESTORE (skieestore.biz.id)
 Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantuan-rgb/skieestore` pada branch `main`. Baca dokumen ini SEBELUM memeriksa atau mengedit kode pada setiap sesi kerja.
 
 ## BAGIAN I: ATURAN ANTI-TUMPUK & BERSIH-BERSIH KODE (WAJIB EKSEKUSI)
@@ -27,7 +27,7 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 17) **KERJAKAN HANYA YANG DIMINTA:** Fokus 100% pada target masalah yang diperintahkan. Jangan berinisiatif "merapikan" atau mengubah halaman lain yang tidak disebut dalam prompt.
 18) **WAJIB BUKTI AUDIT SEBELUM EDIT:** Di awal jawaban sebelum perubahan kode, tuliskan bagian **"Hasil Audit"** yang menyebutkan: (a) File penyebab bentrok, (b) Baris kode lama yang akan dihapus.
 19) **WAJIB BUKTI PENGHAPUSAN SETELAH EDIT:** Di akhir jawaban setelah perubahan kode, tuliskan bagian **"Laporan Perubahan"** yang merinci secara jujur: file apa saja yang diedit, kode lama apa yang sudah dihapus, dan pastikan tidak ada file baru yang dibuat.
-20) **BACA ULANG SEBELUM EKSEKUSI:** Sebelum membalas perintah apa pun dalam sesi kerja, baca kembali Aturan 1 sampai 40 dan konfirmasi di baris pertama jawaban dengan kalimat: `[PATUH: 40 ATURAN MUTLAK SKIEESTORE]`.
+20) **BACA ULANG SEBELUM EKSEKUSI:** Sebelum membalas perintah apa pun dalam sesi kerja, baca kembali Aturan 1 sampai 40 dan konfirmasi di baris pertama jawaban dengan kalimat: `[PATUH: 45 ATURAN MUTLAK SKIEESTORE]`.
 
 ## BAGIAN V: ETIKA EKSEKUSI & ANTI-HALUSINASI
 21) **EKSEKUSI LANGSUNG, MINIM NARASI:** Dilarang memberikan penjelasan panjang lebar, basa-basi, atau berhenti di tengah jalan untuk bertanya hal-hal sepele yang bikin founder bingung. Selama instruksi tidak melanggar aturan utama, langsung eksekusi tuntas sampai selesai dalam satu alur kerja.
@@ -52,9 +52,17 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 BAGIAN VII: KONTEKS TEKNIS & PANDUAN CARA PAKAI
 
 36. ARSITEKTUR & STACK RESMI: Website menggunakan Vanilla HTML, CSS, dan JavaScript statis yang di-host di Cloudflare Pages dengan integrasi database/storage Supabase. Dilarang menambahkan framework berat (React, Vue, Tailwind CLI) tanpa izin tertulis founder.
-37. STANDAR COMMIT MESSAGE: Setiap commit wajib memakai format deskriptif dan terukur (contoh: fix(ui): rapikan padding global footer atau docs(rules): lengkapi 40 aturan mutlak AGENTS.md).
+37. STANDAR COMMIT MESSAGE: Setiap commit wajib memakai format deskriptif dan terukur (contoh: fix(ui): rapikan padding global footer atau docs(rules): tambah bagian VIII autopilot 41-45 di AGENTS.md).
 38. PANDUAN PEMANGGILAN & EKSEKUSI SESI:
 	• Cara Memulai Tugas: Founder cukup menyebut target spesifik (1 komponen/halaman per sesi) agar Single-Pass Execution berjalan tanpa efek samping.
-	• Urutan Kerja AI: (1) Baca AGENTS.md -> (2) Konfirmasi [PATUH: 40 ATURAN MUTLAK SKIEESTORE] -> (3) Tulis Hasil Audit -> (4) Edit & hapus kode lama + naikkan versi ?v= -> (5) Commit ke main & verifikasi deploy Cloudflare -> (6) Tulis Laporan Perubahan.
+	• Urutan Kerja AI: (1) Baca AGENTS.md -> (2) Konfirmasi [PATUH: 45 ATURAN MUTLAK SKIEESTORE] -> (3) Tulis Hasil Audit -> (4) Edit & hapus kode lama + naikkan versi ?v= -> (5) Commit ke main & verifikasi deploy Cloudflare -> (6) Tulis Laporan Perubahan.
 39. STANDAR TIPOGRAFI 2 FONT (Plus Jakarta Sans & Inter): Seluruh halaman website wajib menggunakan kombinasi 2 font resmi: Plus Jakarta Sans (weight 600, 700, 800) untuk judul/heading (h1, h2, h3, .section-title) dan Inter (weight 400, 500, 600) untuk teks isi, tombol, label, form input, serta nominal harga dengan font-variant-numeric: tabular-nums. Dilarang memakai font lain di luar sistem ini.
 40. OPTIMASI MUAT FONT (ANTI-FOIT & SINGLE IMPORT): Pemanggilan Google Fonts wajib digabung dalam satu tag <link> dengan parameter display=swap di <head> setiap halaman HTML. Dilarang menumpuk @import font ganda di dalam file CSS.
+
+
+## BAGIAN VIII: EKOSISTEM AUTOPILOT 5 INTEGRASI GITHUB (ZERO-MANUAL FOUNDER)
+41) **MODE AUTOPILOT DIRECT-TO-MAIN (TANPA MANUAL FOUNDER):** Karena founder menghendaki alur kerja tanpa langkah manual pengecekan atau klik Merge PR berulang, AI wajib bekerja secara mandiri dan langsung mengeksekusi perubahan tuntas hingga ter-commit/ter-merge ke branch `main` agar Cloudflare Workers and Pages otomatis men-deploy ke `skieestore.biz.id`.
+42) **SIMULASI SELF-REVIEW CODERABBIT SEBELUM PUSH:** Sebelum melakukan push ke `main`, AI wajib menjalankan pemeriksaan mandiri layaknya audit CodeRabbit (`coderabbitai`): memastikan nol syntax error, nol konflik CSS/JS, kepatuhan penuh pada Aturan 1–40, serta merespons dan memperbaiki otomatis jika ada catatan review dari CodeRabbit di GitHub.
+43) **PENJAGAAN INTEGRASI SUPABASE (ZERO-BREAKAGE):** Dilarang keras mengubah, menghapus, atau memodifikasi konfigurasi klien, URL endpoint, anon key, struktur tabel, maupun bucket storage Supabase (seperti `skieestore-banners` dan katalog produk) tanpa perintah eksplisit dari founder.
+44) **KESADARAN MONITORING SENTRY (ZERO CONSOLE ERROR):** Setiap perubahan JavaScript wajib bebas dari uncaught exception, variabel `undefined`, atau null reference agar tidak memicu laporan error baru di dashboard Sentry saat pengunjung mengakses `skieestore.biz.id`.
+45) **OUTPUT SKRIP SELF-CHECK RINGKAS (HEMAT KUOTA VISUAL):** Di akhir Laporan Perubahan, AI wajib menyertakan 1 blok singkat perintah JavaScript Console (maksimal 8 baris) yang dapat dijalankan founder untuk memverifikasi layout/warna/viewport secara instan tanpa harus mengunggah tangkapan layar.
