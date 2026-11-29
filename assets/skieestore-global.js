@@ -250,14 +250,26 @@ function syncChatViewport(){
   const panel=$("chatPanel");
   if(!panel||panel.hidden)return;
   const vv=window.visualViewport;
-  if(vv){panel.style.setProperty("--chat-vv-top",Math.max(0,vv.offsetTop)+"px");panel.style.setProperty("--chat-vv-height",vv.height+"px")}
-  else{panel.style.setProperty("--chat-vv-top","0px");panel.style.setProperty("--chat-vv-height",window.innerHeight+"px")}
+  const top=vv?Math.max(0,vv.offsetTop):0;
+  const height=Math.max(0,vv?vv.height:window.innerHeight);
+  panel.style.setProperty("--chat-vv-top",top+"px");
+  panel.style.setProperty("--chat-vv-height",height+"px");
+  panel.style.setProperty("top",top+"px","important");
+  panel.style.setProperty("height",height+"px","important");
+  panel.style.setProperty("max-height",height+"px","important");
+  panel.style.setProperty("bottom","auto","important");
+  panel.style.display="flex";
+  panel.style.flexDirection="column";
+}
+function refreshChatViewport(){
+  syncChatViewport();
+  if(!$("chatPanel").hidden)scrollChatToLatest();
 }
 if(window.visualViewport){
-  window.visualViewport.addEventListener("resize",()=>{syncChatViewport();if(!$("chatPanel").hidden)scrollChatToLatest()});
-  window.visualViewport.addEventListener("scroll",()=>{syncChatViewport();if(!$("chatPanel").hidden)scrollChatToLatest()});
+  window.visualViewport.addEventListener("resize",refreshChatViewport,{passive:true});
+  window.visualViewport.addEventListener("scroll",refreshChatViewport,{passive:true});
 }
-window.addEventListener("resize",()=>{syncChatViewport();if(!$("chatPanel").hidden)scrollChatToLatest()});
+window.addEventListener("resize",refreshChatViewport,{passive:true});
 function openChat(){
   chatPreviousOverflow=document.body.style.overflow;
   document.body.classList.add("chat-open");
@@ -269,6 +281,9 @@ function closeChat(){
   document.body.classList.remove("chat-open");
   $("chatPanel").hidden=true;$("chatPanel").classList.remove("keyboard-aware");$("chatToggle").hidden=false;$("chatToggle").setAttribute("aria-expanded","false");
   $("chatHistoryPanel").hidden=true;document.body.style.overflow=chatPreviousOverflow;
+  ["top","height","max-height","bottom"].forEach(property=>$("chatPanel").style.removeProperty(property));
+  $("chatPanel").style.removeProperty("--chat-vv-top");
+  $("chatPanel").style.removeProperty("--chat-vv-height");
   $("chatToggle").focus();
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatPanel").hidden){if(!$("chatHistoryPanel").hidden)$("chatHistoryPanel").hidden=true;else closeChat()}});
