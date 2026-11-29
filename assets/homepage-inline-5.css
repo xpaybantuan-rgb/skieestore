@@ -158,7 +158,7 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 .home-banner-section{padding:18px 16px 8px;background:transparent}
 .home-banner-wrap{width:min(1120px,100%);margin:0 auto}
 .home-banner{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:16/9;min-height:140px;background:#E2E8F0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.home-banner-track{display:flex;width:100%;height:100%;transition:transform .6s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.home-banner-track{display:flex;width:100%;height:100%;transition:transform .42s cubic-bezier(.22,.61,.36,1)}
 .home-banner-slide{display:block;position:relative;flex:0 0 100%;height:100%;min-width:0;overflow:hidden}
 .home-banner-slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .home-banner-slide.ratio-wide{aspect-ratio:2/1}
