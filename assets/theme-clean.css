@@ -73,8 +73,7 @@ body>header,.header,header.header,.header-search-panel,.main-header-search-panel
    border-color:#2563EB!important;box-shadow:none!important;
 }
 /* Existing cards, banners and content surfaces. */
-main .hero-card,main .gamecard,main .product,main .feature,main .promobox,
-main .flash-sale-card,main .faq-home-item,main .faq-item,main .faq-card,
+main .hero-card,main .gamecard,main .product,main .feature,main .promoboxmain .faq-home-item,main .faq-item,main .faq-card,
 main .faq-question,main .accordion-item,main details.faq,main details.faq-item,
 main .state,main .notice,main .info-card,.product-choice,.shortcut-card,.payment-option{
   color:var(--theme-text)!important;background:var(--theme-surface-raised)!important;
@@ -159,7 +158,7 @@ main input:focus,main select:focus,main textarea:focus{
 
 /* Final visual-skin pass: neutralize remaining hard-edged legacy surfaces.
    Deliberately changes paint only; no display, sizing, spacing, positioning or grid rules. */
-:where(.hero-card,.gamecard,.gameart,.product,.feature,.promobox,.flash-sale-card,
+:where(.hero-card,.gamecard,.gameart,.product,.feature,.promobox,
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,
 details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 .shortcut-card,.payment-option,.nav,.nav a,.bottomnav a,
@@ -169,7 +168,7 @@ button,.btn,.primary,.chip,input,select,textarea,.searchbox,
   box-shadow:none!important;
   border-color:var(--theme-line)!important;
 }
-:where(.hero-card,.gamecard,.product,.feature,.promobox,.flash-sale-card,
+:where(.hero-card,.gamecard,.product,.feature,.promobox,
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,
 details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 .shortcut-card,.payment-option) {

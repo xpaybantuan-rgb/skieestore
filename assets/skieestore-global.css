@@ -501,8 +501,7 @@ nav.skiee-mobile-nav a.active,nav.skiee-mobile-nav a[aria-current="page"],
 .skiee-icon-box,.feature .ficon{
  background:#EFF8FF!important;border:1px solid #DCEAF7!important;border-radius:12px!important;box-shadow:none!important;
 }
-main .hero-card,main .gamecard,main .product,main .feature,main .promobox,
-main .flash-sale-card,main .faq-home-item,main .faq-item,main .faq-card,
+main .hero-card,main .gamecard,main .product,main .feature,main .promoboxmain .faq-home-item,main .faq-item,main .faq-card,
 main .faq-question,main .accordion-item,main details.faq,main details.faq-item,
 main .state,main .notice,main .info-card,.product-choice,.shortcut-card,.payment-option{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;
@@ -542,8 +541,6 @@ main input:focus,main select:focus,main textarea:focus{
 main h1,main h2,main h3,main h4,.xp-footer h3,.xp-footer h4{color:#172033!important}
 main .price,main .product-price,main .nominal-price,main .checkout-total{color:#0756B8!important}
 
-.flash-sale-card{border:1px solid #E2E8F0!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important}
-.flash-sale-prices b{color:#0756B8!important}
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,details.faq,details.faq-item{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important;
 }
@@ -622,3 +619,8 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 .chat-mode-badge{display:inline-flex;align-items:center;border:1px solid #E2E8F0;border-radius:999px;padding:2px 7px;background:#fff;color:#2563EB;font-family:Inter,sans-serif;font-size:9px;font-weight:600;line-height:1.4;white-space:nowrap}
 .chat-bubble.bot a.chat-link{color:#2563EB!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
 .chat-bubble.bot a.chat-escalation-link{font-weight:700}
+
+/* AI SKIEE text-selection isolation. */
+#chatPanel,#chatToggle{-webkit-user-select:none;user-select:none}
+#chatPanel .chat-messages,#chatPanel .chat-messages *{-webkit-user-select:text;user-select:text}
+#chatPanel .chat-compose textarea{-webkit-user-select:text;user-select:text}

@@ -36,12 +36,7 @@ main .panel,main .card,main .intro,main .notice,main .info-card,
 main .feature,main .gamecard,main .game,main .product,main .product-choice,
 main .payment-option,main .shortcut-card,main .faq-home-item,main .faq-item,
 main .faq-card,main .faq-question,main .accordion-item,main details,
-main .state,main .promobox,main .flash-sale-card{
-  background:#fff!important;color:var(--ui-text)!important;
-  border:1px solid var(--ui-line)!important;border-radius:16px!important;
-  box-shadow:var(--ui-shadow)!important;
-}
-main .intro{background:linear-gradient(135deg,#fff 0%,#F1F7FF 100%)!important}
+main .state,main .promobox,main main .intro{background:linear-gradient(135deg,#fff 0%,#F1F7FF 100%)!important}
 main .gamecard:hover,main .game:hover,main .product:hover,main .feature:hover,
 main .payment-option:hover,main .product-choice:hover{
   border-color:#BFDBFE!important;box-shadow:0 10px 28px rgba(37,99,235,.09)!important;

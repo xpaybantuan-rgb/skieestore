@@ -59,13 +59,7 @@ main .hero-card,
 main .gamecard,main .product,main .feature,main .promobox,
 main .faq-home-item,main .faq-item,main .faq-card,main .faq-question,
 main .accordion-item,main details.faq,main details.faq-item,
-main .state,main .flash-sale-card{
-  border:1px solid var(--store-line)!important;
-  border-radius:16px!important;
-  box-shadow:0 4px 18px rgba(15,23,42,.045)!important;
-}
-
-main .gamecard:hover,main .product:hover,main .feature:hover,
+main .state,main main .gamecard:hover,main .product:hover,main .feature:hover,
 main .faq-home-item:hover,main .faq-item:hover{
   border-color:#B9D9FF!important;
   box-shadow:0 8px 24px rgba(8,123,255,.09)!important;

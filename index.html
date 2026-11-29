@@ -64,7 +64,7 @@
 
 
 
-<link rel="stylesheet" href="/assets/skieestore-global.css?v=20261129-ai-4">
+<link rel="stylesheet" href="/assets/skieestore-global.css?v=20261129-flash-1">
 <link rel="stylesheet" href="/assets/homepage-inline-2.css?v=2"><link rel="icon" type="image/webp" href="/assets/skieestore-logo-exact.webp?v=3">
 
 
@@ -85,7 +85,7 @@
 
 
   <link rel="stylesheet" href="assets/header-compact.css?v=3">
-<link rel="stylesheet" href="/assets/homepage-inline-3.css?v=4">
+<link rel="stylesheet" href="/assets/homepage-inline-3.css?v=20261129-flash-1">
 
 
 
@@ -115,20 +115,20 @@
 
 
 
-<link rel="stylesheet" href="/assets/modern-ui.css?v=20261129-5">
+<link rel="stylesheet" href="/assets/modern-ui.css?v=20261129-flash-1">
 
 
 <link rel="stylesheet" href="/assets/homepage-inline-4.css?v=1">
 <link rel="stylesheet" href="/assets/site-nav.css?v=20261129-3">
 <link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261129-4">
-<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261129-6"></head>
+<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261129-flash-1"></head>
 <body>
 <button class="header-search-toggle header-search-btn" id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 <script src="/assets/site-nav.js?v=20261129-13"></script>
 <div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gameSearch" type="search" placeholder="Cari nama game..." autocomplete="off" aria-label="Cari game" aria-controls="searchSuggestions" aria-expanded="false"></label><div class="search-suggestions" id="searchSuggestions" hidden></div></div></div>
 <main>
 <section class="home-banner-section" id="homeBannerSection" aria-label="Promo SKIEESTORE"><div class="container"><div class="home-banner" id="homeBanner"><div class="home-banner-track" id="homeBannerTrack"><a class="home-banner-slide" href="/topup"><img src="https://rjgeitbkpcyymgemcztx.supabase.co/storage/v1/object/public/skieestore-banners/f9f4f7b7-69a5-43eb-82ec-802529a09f18.jpg" alt="Banner SKIEESTORE" width="1600" height="900" fetchpriority="high" loading="eager" decoding="async"></a></div></div><div class="home-banner-dots" id="homeBannerDots" hidden></div></div></section>
-<section class="section flash-sale-section" id="flashSaleSection" hidden><div class="container"><div class="flash-sale-head"><div><div class="kicker">⚡ PROMO WAKTU TERBATAS</div><h2>FLASH SALE</h2><p class="sub">Harga promo aktif dari Admin SKIEESTORE.</p></div><a class="btn btn-outline" href="/topup">Lihat semua</a></div><div class="flash-sale-grid" id="flashSaleGrid"></div></div></section>
+<section class="flash-sale-section" id="flashSaleSection" aria-labelledby="flashSaleTitle" hidden><div class="container"><div class="flash-sale-shell"><div class="flash-sale-header"><div class="flash-sale-heading"><h2 id="flashSaleTitle"><span aria-hidden="true">⚡</span> FLASH SALE</h2><p>Harga promo aktif dari Admin SKIEESTORE.</p></div><div class="flash-sale-clock" aria-label="Hitung mundur promo terdekat"><span>Berakhir dalam</span><strong id="flashSaleCountdown">-- : -- : --</strong></div></div><div class="flash-sale-track" id="flashSaleTrack" aria-label="Daftar produk Flash Sale" tabindex="0"></div></div></div></section>
 <section class="section" id="games"><div class="container">
 <div class="section-head"><div><div class="kicker">Pilih permainanmu</div><h2>Jelajahi Games</h2><p class="sub">Katalog game yang tersedia di sistem SKIEESTORE.</p></div>
 </div>
@@ -396,13 +396,79 @@ async function loadHomeBanners(){
  }catch(error){console.warn("Banner Beranda gagal dimuat:",error);startAutoSlide();}
 }
 async function loadFlashSales(){
+ const section=$("flashSaleSection"),track=$("flashSaleTrack"),clock=$("flashSaleCountdown");
+ if(!section||!track||!clock)return;
+ let clockTimer=0,scrollTimer=0,resetTimer=0,resumeTimer=0,paused=false;
+ const clearScroll=()=>{if(scrollTimer){clearInterval(scrollTimer);scrollTimer=0;}if(resetTimer){clearTimeout(resetTimer);resetTimer=0;}};
+ const stopAll=()=>{clearScroll();if(clockTimer){clearInterval(clockTimer);clockTimer=0;}if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=0;}};
+ const formatItemTime=ms=>{const total=Math.max(0,Math.floor(ms/1000)),hours=Math.floor(total/3600),minutes=Math.floor(total%3600/60),seconds=total%60;return hours+"j "+String(minutes).padStart(2,"0")+"m "+String(seconds).padStart(2,"0")+"d";};
+ const formatClock=ms=>{const total=Math.max(0,Math.floor(ms/1000)),hours=Math.floor(total/3600),minutes=Math.floor(total%3600/60),seconds=total%60;return String(hours).padStart(2,"0")+" : "+String(minutes).padStart(2,"0")+" : "+String(seconds).padStart(2,"0");};
+ const originals=()=>Array.from(track.querySelectorAll(".flash-sale-item:not([data-flash-clone])"));
+ const ensureLoopClone=()=>{const cards=originals(),existing=track.querySelector("[data-flash-clone]");if(cards.length<2){if(existing)existing.remove();return;}if(existing&&existing.dataset.flashCloneOf===cards[0].dataset.saleId)return;if(existing)existing.remove();const clone=cards[0].cloneNode(true);clone.dataset.flashClone="true";clone.dataset.flashCloneOf=cards[0].dataset.saleId||"";clone.setAttribute("aria-hidden","true");clone.tabIndex=-1;track.appendChild(clone);};
+ const leftOf=node=>node.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;
+ const startScroll=()=>{clearScroll();if(paused||document.hidden||window.matchMedia("(prefers-reduced-motion: reduce)").matches||originals().length<2)return;scrollTimer=setInterval(()=>{const cards=originals();if(cards.length<2)return;const current=cards.reduce((best,card,index)=>Math.abs(leftOf(card)-track.scrollLeft)<Math.abs(leftOf(cards[best])-track.scrollLeft)?index:best,0);const clone=track.querySelector("[data-flash-clone]");if(current>=cards.length-1&&clone){track.scrollTo({left:leftOf(clone),behavior:"smooth"});resetTimer=setTimeout(()=>{track.scrollLeft=0;resetTimer=0;},620);}else if(cards[current+1])track.scrollTo({left:leftOf(cards[current+1]),behavior:"smooth"});},3500);};
+ const pauseScroll=()=>{paused=true;clearScroll();};
+ const resumeScroll=()=>{paused=false;if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=0;}startScroll();};
+ const imageUrl=value=>{try{const url=new URL(String(value||""),location.origin);return url.protocol==="https:"||url.origin===location.origin?url.href:"";}catch(error){return "";}};
  try{
-  const now=new Date().toISOString(),sales=await api("xpaypoint_flash_sales?select=id,product_id,promo_price,starts_at,ends_at&is_active=eq.true&starts_at=lte."+encodeURIComponent(now)+"&ends_at=gt."+encodeURIComponent(now)+"&order=ends_at.asc");
-  if(!sales.length)return;
-  const ids=sales.map(x=>x.product_id),ps=await api("xpaypoint_products?select=id,name,sell_price,game_id&id=in.("+ids.join(",")+")&is_active=eq.true"),map=new Map(ps.map(x=>[x.id,x]));
-  const cards=sales.map(s=>{const p=map.get(s.product_id);if(!p)return "";const g=games.find(x=>x.id===p.game_id);return '<article class="flash-sale-card"><div class="flash-game">'+safe(g?.name||"Game")+'</div><strong>'+safe(p.name)+'</strong><div class="flash-sale-prices"><b>'+money(s.promo_price)+'</b><del>'+money(p.sell_price)+'</del></div><span class="flash-countdown" data-flash-countdown="'+s.id+'" data-ends="'+safe(s.ends_at)+'">Menghitung…</span><a href="/topup?game='+encodeURIComponent(p.game_id)+'&product='+encodeURIComponent(p.id)+'">Beli sekarang ↗</a></article>';}).filter(Boolean).join("");
-  if(cards){$("flashSaleGrid").innerHTML=cards;$("flashSaleSection").hidden=false;const tick=()=>document.querySelectorAll("[data-flash-countdown]").forEach(el=>{let ms=new Date(el.dataset.ends).getTime()-Date.now();if(ms<=0){el.textContent="Berakhir";return;}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);el.textContent=(d?d+"h ":"")+h+"j "+m+"m "+s+"d";});tick();setInterval(tick,1000);}
- }catch(e){console.warn("Flash Sale belum dapat dimuat",e);}
+  const now=new Date().toISOString();
+  const sales=await api("xpaypoint_flash_sales?select=id,product_id,promo_price,starts_at,ends_at&is_active=eq.true&starts_at=lte."+encodeURIComponent(now)+"&ends_at=gt."+encodeURIComponent(now)+"&order=ends_at.asc");
+  if(!Array.isArray(sales)||!sales.length){section.hidden=true;return;}
+  const ids=sales.map(s=>s.product_id).filter(Boolean);
+  if(!ids.length){section.hidden=true;return;}
+  const productRows=await api("xpaypoint_products?select=id,name,sell_price,game_id&id=in.("+ids.join(",")+")&is_active=eq.true");
+  const productMap=new Map(productRows.map(product=>[String(product.id),product]));
+  const gameMap=new Map(games.map(game=>[String(game.id),game]));
+  const cards=sales.map(sale=>{
+   const product=productMap.get(String(sale.product_id));
+   if(!product)return "";
+   const promo=Number(sale.promo_price),original=Number(product.sell_price);
+   if(!Number.isFinite(promo)||!Number.isFinite(original)||promo<=0||original<=promo)return "";
+   const game=gameMap.get(String(product.game_id)),gameName=game?.name||"Game";
+   const discount=Math.max(1,Math.min(99,Math.round((original-promo)/original*100)));
+   const image=imageUrl(game?.image_url);
+   const href="/topup?game="+encodeURIComponent(product.game_id||"")+"&product="+encodeURIComponent(product.id||"");
+   const endsAt=Date.parse(sale.ends_at);
+   if(!Number.isFinite(endsAt)||endsAt<=Date.now())return "";
+   return '<a class="flash-sale-item" data-sale-id="'+safe(sale.id)+'" data-ends-at="'+endsAt+'" href="'+safe(href)+'" aria-label="Top up '+safe(gameName)+' — '+safe(product.name)+' dengan harga promo '+safe(money(promo))+'">'+
+    '<span class="flash-sale-thumb">'+(image?'<img src="'+safe(image)+'" alt="" width="52" height="52" loading="eager" decoding="async">':'')+'<span class="flash-sale-thumb-fallback"'+(image?' hidden':'')+' aria-hidden="true">🎮</span></span>'+
+    '<span class="flash-sale-details"><span class="flash-sale-meta"><span class="flash-sale-game">'+safe(gameName)+'</span><span class="flash-sale-discount">-'+discount+'%</span></span>'+
+    '<strong class="flash-sale-product">'+safe(product.name)+'</strong>'+
+    '<span class="flash-sale-prices"><b>'+safe(money(promo))+'</b><del>'+safe(money(original))+'</del></span>'+
+    '<span class="flash-sale-item-time"><span aria-hidden="true">◷</span><span data-flash-item-countdown>'+formatItemTime(endsAt-Date.now())+'</span></span></span></a>';
+  }).filter(Boolean).join("");
+  if(!cards){section.hidden=true;return;}
+  track.innerHTML=cards;
+  track.querySelectorAll(".flash-sale-thumb img").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;const fallback=img.nextElementSibling;if(fallback)fallback.hidden=false;},{once:true}));
+  section.hidden=false;
+  ensureLoopClone();
+  const tick=()=>{
+   let nearest=Infinity;
+   originals().forEach(card=>{
+    const end=Number(card.dataset.endsAt),remaining=end-Date.now();
+    if(!Number.isFinite(end)||remaining<=0){const id=card.dataset.saleId;card.remove();track.querySelectorAll("[data-flash-clone]").forEach(clone=>{if(clone.dataset.flashCloneOf===id)clone.remove();});return;}
+    nearest=Math.min(nearest,end);
+    const timer=card.querySelector("[data-flash-item-countdown]");
+    if(timer)timer.textContent=formatItemTime(remaining);
+   });
+   track.querySelectorAll("[data-flash-clone]").forEach(clone=>{const timer=clone.querySelector("[data-flash-item-countdown]");if(timer)timer.textContent=formatItemTime(Number(clone.dataset.endsAt)-Date.now());});
+   if(nearest===Infinity){section.hidden=true;stopAll();return false;}
+   clock.textContent=formatClock(nearest-Date.now());
+   ensureLoopClone();
+   return true;
+  };
+  if(!tick())return;
+  clockTimer=setInterval(tick,1000);
+  track.addEventListener("mouseenter",pauseScroll);
+  track.addEventListener("mouseleave",resumeScroll);
+  track.addEventListener("touchstart",pauseScroll,{passive:true});
+  track.addEventListener("touchend",()=>{if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(resumeScroll,650);},{passive:true});
+  track.addEventListener("touchcancel",resumeScroll,{passive:true});
+  track.addEventListener("focusin",pauseScroll);
+  track.addEventListener("focusout",event=>{if(!track.contains(event.relatedTarget))resumeScroll();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearScroll();else startScroll();});
+  startScroll();
+ }catch(error){section.hidden=true;stopAll();console.warn("Flash Sale belum dapat dimuat:",error);}
 }
 
 $("gameGrid").addEventListener("click",event=>{const card=event.target.closest("button[data-game]");if(card)selectGame(card.dataset.game)});
@@ -482,6 +548,6 @@ document.documentElement.dataset.theme="light";localStorage.removeItem("xp-theme
 
 
 
-<link rel="stylesheet" href="/assets/theme-clean.css?v=20261129-15">
+<link rel="stylesheet" href="/assets/theme-clean.css?v=20261129-flash-1">
 
 <script src="/assets/global-assistant.js?v=20261129-ai-4" defer></script><script src="/assets/skieestore-global.js?v=20261129-ai-4" defer></script><script src="/assets/global-footer.js?v=20261129-11" defer></script></body></html>
