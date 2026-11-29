@@ -81,7 +81,7 @@ main .faq-home-item:hover,main .faq-item:hover,.product-choice:hover,
 .shortcut-card:hover,.payment-option:hover{
   border-color:var(--theme-blue-border)!important;box-shadow:var(--theme-shadow-hover)!important;
 }
-.home-banner{border:1px solid var(--theme-line)!important;border-radius:var(--theme-radius-lg)!important}
+
 main h1,main h2,main h3,main h4,.xp-footer h3,.xp-footer h4{color:var(--theme-text)}
 main .kicker,main .eyebrow,main .price,main .product-price,main .nominal-price{
   color:var(--theme-blue)!important;
@@ -158,7 +158,7 @@ main input:focus,main select:focus,main textarea:focus{
 :where(.hero-card,.gamecard,.gameart,.product,.feature,.promobox,.flash-sale-card,
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,
 details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
-.shortcut-card,.payment-option,.home-banner,.nav,.nav a,.bottomnav a,
+.shortcut-card,.payment-option,.nav,.nav a,.bottomnav a,
 .skiee-mobile-nav a,.skiee-bottom-nav .nav-item,.iconbtn,.ghostbtn,
 button,.btn,.primary,.chip,input,select,textarea,.searchbox,
 .header-search-panel,.main-header-search-panel,#searchSuggestions,#topupSearchResults) {
@@ -168,7 +168,7 @@ button,.btn,.primary,.chip,input,select,textarea,.searchbox,
 :where(.hero-card,.gamecard,.product,.feature,.promobox,.flash-sale-card,
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,
 details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
-.shortcut-card,.payment-option,.home-banner) {
+.shortcut-card,.payment-option) {
   background-color:var(--theme-surface-raised)!important;
   color:var(--theme-text)!important;
 }
@@ -611,12 +611,6 @@ html body .xp-footer .chat-fab {
   text-shadow:none!important;
 }
 
-/* Homepage banner: retain its artwork while softening the frame and controls. */
-html body .home-banner {
-  border:0!important;
-  border-radius:18px!important;
-  box-shadow:none!important;
-}
 html body .home-banner-controls button,
 html body #homeBannerPrev,
 html body #homeBannerNext {
