@@ -18,60 +18,15 @@
 .xp-footer .xp-foot-security{border-top:1px solid #eee;margin-top:28px;padding:17px 0;color:#090D16;font-size:12px;line-height:1.6}
 .xp-footer .xp-foot-security strong{display:block;color:#090D16;font-size:13px;margin-bottom:4px}
 .xp-footer .xp-foot-copy{border-top:1px solid #eee;padding:15px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#090D16;font-size:12px;line-height:1.45}.xp-footer .xp-foot-copy>span{min-width:0}
-@media(max-width:760px){.xp-footer{padding:30px 0 calc(100px + env(safe-area-inset-bottom));margin-top:28px}.xp-footer .xp-foot-wrap{width:calc(100% - 36px)}.xp-footer .xp-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.xp-footer .xp-foot-desc{margin-bottom:28px}.xp-footer h3{margin:4px 0 14px}.xp-footer .xp-foot-links{gap:12px}.xp-footer .xp-foot-contact{gap:12px}.xp-footer .xp-foot-copy{padding:16px 68px 0 0;font-size:11px;gap:10px}.xp-footer .chat-fab{position:fixed;right:20px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:65;width:54px;height:54px;flex:none}.xp-footer .chat-fab svg{width:30px;height:30px}}
-
-.chat-fab{position:static;flex:0 0 54px;width:54px;height:54px;padding:0;cursor:pointer;display:grid;place-items:center}
-.chat-fab svg{width:31px;height:31px;display:block}
-.chat-footer{flex:0 0 auto;text-align:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));font-size:9px}.chat-panel{position:fixed;inset:0;z-index:99999;width:100%;height:100vh;height:100dvh;min-height:0;max-width:none;max-height:none;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-/* Keep the chat chrome pinned when Android opens its keyboard */
-.chat-panel.keyboard-aware{inset:auto 0 auto 0;top:var(--chat-vv-top,0px);height:var(--chat-vv-height,100dvh);}
-.chat-head, .chat-toolbar, .chat-compose{flex:0 0 auto;position:relative;z-index:2}
-.chat-messages{flex:1 1 0;min-height:0;overscroll-behavior:contain}
-.chat-typing{flex:0 0 auto}
-.chat-panel[hidden]{display:none}
-
-.chat-toolbar{flex:none;display:flex;gap:8px;padding:9px 12px}
-.chat-tool-btn{padding:9px 12px;font:700 11px Inter,sans-serif;cursor:pointer}
-.chat-history-panel{position:absolute;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-.chat-history-panel[hidden]{display:none}
-.chat-history-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:17px;font-weight:800}
-.chat-history-list{overflow:auto;min-height:0;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
-.chat-history-item{display:flex;align-items:center;gap:8px;padding:11px}
-.chat-history-open{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--text);font:700 11px Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere}
-.chat-history-open small{display:block;color:var(--muted);font-weight:500;margin-top:5px}
-.chat-history-delete{flex:none;padding:8px;font-size:11px;cursor:pointer}
-.chat-history-empty{padding:24px 12px;color:var(--muted);font-size:12px;text-align:center}
-.chat-head{flex:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.chat-brand{display:flex;align-items:center;gap:11px}.chat-avatar{width:42px;height:42px;display:grid;place-items:center;font-weight:900}
-.chat-brand strong{display:block;font-size:13px;letter-spacing:.01em}.chat-brand small{display:block;font-size:10px;margin-top:3px}
-.chat-close{width:36px;height:36px;font-size:20px;cursor:pointer}
-.chat-toolbar{padding:11px 14px}
-.chat-tool-btn{padding:10px 14px;font:800 11px Inter,sans-serif;cursor:pointer;transition:.18s}
-.chat-messages{min-height:0;padding:18px 16px;display:flex;flex-direction:column;gap:13px;overflow:auto;flex:1}
-.chat-bubble{max-width:88%;padding:12px 15px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.chat-bubble.bot{align-self:flex-start}
-.chat-bubble.user{align-self:flex-end}
-.chat-typing{font-size:10px;padding:0 17px 9px}
-.chat-compose{flex:none;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px}
-.chat-compose textarea{flex:1;min-width:0;resize:none;height:44px;min-height:44px;max-height:132px;overflow-y:auto;padding:12px 14px;font:500 16px/1.5 Inter,sans-serif}
-.chat-compose textarea.expanded{position:fixed;z-index:100002;left:4vw;top:12vh;width:92vw;height:68vh!important;max-height:68vh;min-height:68vh;padding:18px;font-size:16px}
-.chat-compose .chat-compose-btn{width:42px;height:42px;flex:none;font-size:19px;display:grid;place-items:center;cursor:pointer}
-.chat-compose .chat-clear[hidden]{display:none}
-.chat-send{width:46px;height:46px;flex:none;font-size:18px;font-weight:900;cursor:pointer}
-.chat-send:disabled{opacity:.45;cursor:not-allowed}
-.chat-compose.expanded{position:relative;z-index:100001}
-@media(max-width:620px){.chat-fab{right:14px;bottom:78px;padding:11px 13px}.chat-panel{inset:0;width:100%;height:100vh;height:100dvh}}
+@media(max-width:760px){.xp-footer{padding:30px 0 calc(100px + env(safe-area-inset-bottom));margin-top:28px}.xp-footer .xp-foot-wrap{width:calc(100% - 36px)}.xp-footer .xp-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.xp-footer .xp-foot-desc{margin-bottom:28px}.xp-footer h3{margin:4px 0 14px}.xp-footer .xp-foot-links{gap:12px}.xp-footer .xp-foot-contact{gap:12px}.xp-footer .xp-foot-copy{padding:16px 68px 0 0;font-size:11px;gap:10px}}
 
 /* Shared footer/chat across every SKIEESTORE customer page */
 .xp-footer{display:block}
 .xp-footer .xp-foot-copy{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .xp-footer .xp-foot-copy>span{min-width:0}
-.xp-footer .chat-fab{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:65;width:56px;height:56px;flex:0 0 56px}
-.xp-footer .chat-fab svg{width:31px;height:31px}
 @media(max-width:760px){
  .xp-footer{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
  .xp-footer .xp-foot-copy{padding:16px 0 0;font-size:12px}
- .xp-footer .chat-fab{right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px}
 }
 
 
@@ -139,7 +94,6 @@ button, input, select, textarea{max-width:100%;min-width:0}
 
 /* Exact user-supplied SKIEESTORE logo */
 .brand-image{display:flex;align-items:center;flex:0 1 220px;min-width:0}.brand-image img{display:block;width:220px;height:auto;max-height:64px;object-fit:contain;object-position:left center;background:transparent}.xp-foot-brand{display:inline-flex;align-items:center;justify-content:flex-start;background:transparent}.xp-foot-logo{display:block;width:240px;height:auto;max-height:90px;max-width:100%;object-fit:contain;background:transparent}@media(max-width:620px){.brand-image{flex-basis:170px}.brand-image img{width:170px;max-height:52px}.xp-foot-logo{width:200px;max-height:76px}}
-#chatPanel .chat-compose textarea:focus{border-color:#00CFFF!important;box-shadow:0 0 0 3px rgba(8,123,255,.12)!important}
 
 /* Shared header navigation SVGs: one consistent icon system across customer pages. */
 .header .nav a{display:inline-flex;align-items:center;gap:8px}
@@ -193,20 +147,6 @@ button, input, select, textarea{max-width:100%;min-width:0}
 .xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] svg path:last-of-type{
   fill:#fff!important;
   stroke:none!important;
-}
-
-
-/* FINAL GLOBAL HEADER + FOOTER SPACING — excludes the AI chat window */
-body:not(.chat-open) {
-  padding-bottom: 0 !important;
-}
-body:not(.chat-open) main {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-body:not(.chat-open) footer.xp-footer#footer, body:not(.chat-open) #footer.xp-footer, body:not(.chat-open) footer.xp-footer {
-  padding-bottom: 82px !important;
-  margin-bottom: 0 !important;
 }
 
 
@@ -407,29 +347,25 @@ body, main{color:#172033}
 .header-search-btn, .header-search-toggle, #mainHeaderSearchToggle{
  background:#EFF8FF!important;color:#087BFF!important;border:1px solid #D7E9FA!important;border-radius:10px!important;box-shadow:none!important;
 }
-.skiee-icon-box, .feature .ficon{
+.skiee-icon-box{
  background:#EFF8FF!important;border:1px solid #DCEAF7!important;border-radius:12px!important;box-shadow:none!important;
 }
-main .hero-card, main .gamecard, main .product, main .feature, main .promoboxmain .faq-home-item, main .faq-item, main .faq-card, main .faq-question, main .accordion-item, main details.faq, main details.faq-item, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
+main .hero-card, main .product, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;
  box-shadow:0 4px 16px rgba(15,23,42,.045)!important;color:#172033!important;
 }
-main .gamecard:hover, main .product:hover, main .feature:hover, main .faq-home-item:hover, main .faq-item:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
+main .product:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
  border-color:#B9D9FF!important;box-shadow:0 8px 22px rgba(8,123,255,.08)!important;
 }
-main button, main .btn, main .primary, main .catalog-more, main .product button, main .chip, .header-menu-panel a{
+main button, main .btn, main .primary, main .product button, .header-menu-panel a{
  border-radius:10px!important;box-shadow:none!important;
  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease!important;
 }
-main .primary, main .btn-primary, main .product button:not(:disabled), main .catalog-more{
+main .primary, main .btn-primary, main .product button:not(:disabled){
  background:#087BFF!important;color:#fff!important;border:1px solid #087BFF!important;
 }
-main .primary:hover, main .btn-primary:hover, main .product button:not(:disabled):hover, main .catalog-more:hover{
+main .primary:hover, main .btn-primary:hover, main .product button:not(:disabled):hover{
  background:#0669DC!important;border-color:#0669DC!important;box-shadow:0 5px 14px rgba(8,123,255,.16)!important;
-}
-main .chip{background:#fff!important;color:#64748B!important;border:1px solid #E2E8F0!important}
-main .chip.active, main .chip.active:hover{
- background:#EFF8FF!important;color:#087BFF!important;border-color:#9CCBFF!important;box-shadow:none!important;
 }
 main input:not([type=checkbox]):not([type=radio]):not([type=submit]), main select, main textarea, main .searchbox, .header-search-panel .searchbox, .main-header-search-panel .searchbox{
  background:#fff!important;color:#172033!important;border:1px solid #DCE5EF!important;
@@ -440,10 +376,6 @@ main input:focus, main select:focus, main textarea:focus{
 }
 main h1, main h2, main h3, main h4{color:#172033!important}.xp-footer h3, .xp-footer h4{color:#090D16!important}
 main .price, main .product-price, main .nominal-price, main .checkout-total{color:#0756B8!important}
-
-.faq-home-item, .faq-item, .faq-card, .faq-question, .accordion-item, .help-faq-item, details.faq, details.faq-item{
- background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important;
-}
 .xp-footer#footer, footer.xp-footer, #footer.xp-footer{
  background:#fff!important;border-top:1px solid #E2E8F0!important;border-radius:0!important;box-shadow:none!important;
 }
@@ -496,13 +428,3 @@ main .price, main .product-price, main .nominal-price, main .checkout-total{colo
 .skiee-svg-mini svg{width:20px;height:20px;margin-right:6px;display:block}
 .feature-icon .skiee-svg-box{width:24px;height:24px}
 .bottomnav .skiee-svg-box svg{width:22px;height:22px}
-
-.chat-sender{display:flex;align-items:center;gap:7px;margin:0 0 5px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:#475569}
-.chat-mode-badge{display:inline-flex;align-items:center;border:1px solid #E2E8F0;border-radius:999px;padding:2px 7px;background:#fff;color:#2563EB;font-family:Inter,sans-serif;font-size:9px;font-weight:600;line-height:1.4;white-space:nowrap}
-.chat-bubble.bot a.chat-link{color:#2563EB!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
-.chat-bubble.bot a.chat-escalation-link{font-weight:700}
-
-/* AI SKIEE text-selection isolation. */
-#chatPanel, #chatToggle{-webkit-user-select:none;user-select:none}
-#chatPanel .chat-messages, #chatPanel .chat-messages *{-webkit-user-select:text;user-select:text}
-#chatPanel .chat-compose textarea{-webkit-user-select:text;user-select:text}

@@ -30,6 +30,48 @@ const css=`
 #chatToggle svg,.chat-fab svg,.skiee-ai-fab svg{display:block!important;width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;max-width:29px!important;max-height:29px!important}
 #chatPanel,.chat-panel{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;z-index:2147483002!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#090D16!important}
 #chatPanel[hidden],.chat-panel[hidden]{display:none!important}
+
+#chatPanel .chat-head,#chatPanel .chat-toolbar,#chatPanel .chat-compose{flex:0 0 auto;position:relative;z-index:2}
+#chatPanel .chat-head{padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#chatPanel .chat-brand{display:flex;align-items:center;gap:11px}
+#chatPanel .chat-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;font-weight:900}
+#chatPanel .chat-brand strong{display:block;font-size:13px;letter-spacing:.01em}
+#chatPanel .chat-brand small{display:block;font-size:10px;margin-top:3px}
+#chatPanel .chat-close{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+#chatPanel .chat-toolbar{flex:none;display:flex;gap:8px;padding:11px 14px}
+#chatPanel .chat-tool-btn{min-height:44px;padding:10px 14px;font:600 11px Inter,sans-serif;cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
+#chatPanel .chat-history-panel{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#chatPanel .chat-history-panel[hidden]{display:none}
+#chatPanel .chat-history-head{flex:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;padding:8px 17px;font-weight:700}
+#chatPanel .chat-history-list{overflow:auto;min-height:0;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+#chatPanel .chat-history-item{display:flex;align-items:center;gap:8px;padding:11px}
+#chatPanel .chat-history-open{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:#090D16;font:600 12px Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#chatPanel .chat-history-open small{display:block;color:#64748B;font-weight:500;margin-top:5px}
+#chatPanel .chat-history-delete{flex:none;min-width:44px;min-height:44px;padding:8px;font-size:11px;cursor:pointer}
+#chatPanel .chat-history-empty{padding:24px 12px;color:#64748B;font-size:12px;text-align:center}
+#chatPanel .chat-messages{flex:1 1 0;height:0;min-height:0;padding:18px 16px;display:flex;flex-direction:column;gap:13px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;overflow-anchor:none;scroll-behavior:auto}
+#chatPanel .chat-sender{display:flex;align-items:center;gap:7px;margin:0 0 5px;font:600 11px Inter,sans-serif;color:#475569}
+#chatPanel .chat-mode-badge{display:inline-flex;align-items:center;border:1px solid #E2E8F0;border-radius:999px;padding:2px 7px;background:#fff;color:#2563EB;font:600 9px/1.4 Inter,sans-serif;white-space:nowrap}
+#chatPanel .chat-bubble{max-width:88%;padding:12px 15px;font:400 12px/1.7 Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#chatPanel .chat-bubble.bot{align-self:flex-start}
+#chatPanel .chat-bubble.user{align-self:flex-end}
+#chatPanel .chat-bubble a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+#chatPanel .chat-bubble.bot a.chat-link{color:#2563EB;text-decoration-thickness:1px;text-underline-offset:2px}
+#chatPanel .chat-bubble.bot a.chat-escalation-link{font-weight:700}
+#chatPanel .chat-typing{flex:0 0 auto;font:400 10px Inter,sans-serif;padding:0 17px 9px}
+#chatPanel .chat-compose{padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px}
+#chatPanel .chat-compose textarea{flex:1;min-width:0;resize:none;height:44px;min-height:44px;max-height:132px;overflow-y:auto;padding:12px 14px;font:500 16px/1.5 Inter,sans-serif}
+#chatPanel .chat-compose textarea.expanded{position:fixed;z-index:100002;left:4vw;top:12vh;width:92vw;height:68vh;max-height:68vh;min-height:68vh;padding:18px;font-size:16px}
+#chatPanel .chat-compose .chat-compose-btn{width:44px;height:44px;min-width:44px;min-height:44px;flex:none;font-size:19px;display:grid;place-items:center;cursor:pointer}
+#chatPanel .chat-compose .chat-clear[hidden]{display:none}
+#chatPanel .chat-send{width:46px;height:46px;min-width:46px;min-height:46px;flex:none;font-size:18px;font-weight:700;cursor:pointer}
+#chatPanel .chat-send:disabled{opacity:.45;cursor:not-allowed}
+#chatPanel .chat-footer{flex:0 0 auto;text-align:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));font:400 9px Inter,sans-serif}
+#chatPanel .chat-messages,#chatPanel .chat-messages *{-webkit-user-select:text;user-select:text}
+#chatPanel .chat-compose textarea{-webkit-user-select:text;user-select:text}
+body.chat-open .skiee-bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:760px){#chatToggle,.chat-fab,.skiee-ai-fab{right:16px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;max-width:54px!important;max-height:54px!important}#chatPanel{padding-top:env(safe-area-inset-top)!important;padding-bottom:env(safe-area-inset-bottom)!important}}
+
 #chatPanel .chat-head,#chatPanel .chat-history-head{background:linear-gradient(115deg,#fff,#EFF6FF)!important;border:0!important;border-bottom:1px solid #E2E8F0!important;box-shadow:none!important;color:#090D16!important}
 #chatPanel .chat-toolbar{background:#fff!important;border:0!important;border-bottom:1px solid #E2E8F0!important;box-shadow:none!important}
 #chatPanel .chat-avatar{background:linear-gradient(135deg,#2563EB,#2563EB)!important;border:0!important;border-radius:14px!important;box-shadow:0 5px 16px rgba(37,99,235,.16)!important;color:#fff!important}

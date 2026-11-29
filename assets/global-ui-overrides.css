@@ -5,7 +5,7 @@ body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,legend,summary
  color:var(--skiee-ink)!important;opacity:1!important
 }
 body :is(input,textarea)::placeholder{color:#475569!important;opacity:1!important}
-.button, .btn, .primary, .btn-primary, .auth-submit, .site-menu-login, .chat-send{opacity:1!important}
+.button, .btn, .primary, .btn-primary, .auth-submit, .site-menu-login{opacity:1!important}
 .primary, .btn-primary, .auth-submit, .site-menu-login{color:#fff!important}
 /* Search autocomplete: one quiet white card, no neo-brutalist borders or hard shadows. */
 .search-suggestions, .topup-search-results, .search-results, .autocomplete-dropdown, [role="listbox"].search-results{
@@ -15,21 +15,6 @@ body :is(input,textarea)::placeholder{color:#475569!important;opacity:1!importan
 .search-suggestions *, .topup-search-results *, .search-results *, .autocomplete-dropdown *{opacity:1!important}
 .search-suggestion, .topup-search-result{border:0!important;border-radius:12px!important;box-shadow:none!important}
 .search-suggestion:hover, .search-suggestion:focus-visible, .topup-search-result:hover{background:#F8FAFC!important}
-/* Chat assistant must sit above sticky headers and the mobile bottom navigation. */
-#chatPanel, .chat-panel{
- position:fixed!important;z-index:2147483646!important;inset:0!important;
- width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important}
-#chatHistoryPanel, .chat-history-panel{z-index:2147483647!important}
-body.chat-open>header, body.chat-open header.header, body.chat-open .header, body.chat-open .skiee-bottom-nav, body.chat-open .bottomnav{z-index:1!important}
-#chatPanel .chat-compose textarea, #chatInput{
- border:1px solid var(--skiee-line)!important;border-radius:12px!important;background:#fff!important;
- color:var(--skiee-ink)!important;box-shadow:none!important;outline:none!important;opacity:1!important
-}
-.chat-panel .chat-compose textarea{opacity:1!important
-}
-#chatPanel .chat-compose textarea:focus, #chatInput:focus{
- border-color:#93C5FD!important;box-shadow:0 0 0 3px rgba(59,130,246,.12)!important
-}
 /* Shared footer structure and alignment. */
 .xp-footer{background:#fff!important;color:var(--skiee-ink)!important;border-top:1px solid var(--skiee-line)!important;box-shadow:none!important;padding-bottom:72px!important}
 .xp-footer .xp-foot-wrap{width:min(1160px,calc(100% - 36px))!important;margin:0 auto!important}
@@ -51,7 +36,6 @@ body.chat-open>header, body.chat-open header.header, body.chat-open .header, bod
 .xp-footer .xp-foot-meta-row strong{color:var(--skiee-ink)!important;font-weight:800!important}
 .xp-footer .xp-foot-copy{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-top:26px!important;padding-top:16px!important;border-top:1px solid var(--skiee-line)!important;color:var(--skiee-ink)!important;font-size:11px!important;opacity:1!important}
 .xp-footer .xp-foot-copy>span{color:var(--skiee-ink)!important;opacity:1!important}
-.xp-footer .chat-fab{flex:none!important}
 @media(max-width:760px){
  .xp-footer{padding:30px 0 calc(104px + env(safe-area-inset-bottom))!important}
  .xp-footer .xp-foot-wrap{width:calc(100% - 32px)!important}
@@ -86,7 +70,6 @@ body.chat-open>header, body.chat-open header.header, body.chat-open .header, bod
 
 /* Catch utility-class variants used by page-specific templates without muting copy. */
 body [class*="text-gray-"], body [class*="text-slate-"], body [class*="text-muted"]{color:#090D16!important;opacity:1!important}
-#chatPanel.keyboard-aware, .chat-panel.keyboard-aware{inset:auto 0 auto 0!important;top:var(--chat-vv-top,0px)!important;height:var(--chat-vv-height,100dvh)!important}
 
 /* Final shared search autocomplete skin: white, thin slate border, soft shadow. */
 .search-suggestions, .topup-search-results, .search-results, .autocomplete-dropdown, [role="listbox"].search-results{

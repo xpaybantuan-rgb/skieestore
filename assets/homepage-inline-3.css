@@ -9,40 +9,8 @@
 .payment-qris .payment-mark{background:#eaf2ff;color:#0756d8;letter-spacing:-1px}.payment-dana .payment-mark{background:#eaf4ff;color:#087bff}.payment-ovo .payment-mark{background:#f2eaff;color:#5b2da8}.payment-gopay .payment-mark{background:#e9f7ff;color:#087bff}.payment-shopee .payment-mark{background:#fff0e9;color:#ee4d2d}.payment-bank .payment-mark{background:#eef2f7;color:#344054}
 @media(max-width:800px){.payment-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.payment-method-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.payment-method{min-height:64px;justify-content:flex-start;padding:10px 12px;border-radius:13px;gap:9px}.payment-method strong{font-size:10px}.payment-mark{width:31px;height:31px;border-radius:10px}.skeleton-card{display:block;padding:9px;border-radius:14px;text-align:center}.skeleton-art{width:100%;height:auto;aspect-ratio:1/1;margin-bottom:8px;border-radius:12px}.skeleton-title, .skeleton-meta{margin-left:auto;margin-right:auto}}
-
-
-
-
-
-/* Global floating assistant: smaller and clear of the mobile bottom navigation. */
-.chat-fab, #chatToggle, .xp-footer .chat-fab{position:fixed!important;right:16px!important;bottom:24px!important;width:48px!important;height:48px!important;min-width:48px!important;flex:none!important;z-index:9998!important}
-.chat-fab svg, #chatToggle svg{width:26px!important;height:26px!important}
-@media(max-width:620px){.chat-fab, #chatToggle, .xp-footer .chat-fab{right:14px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;width:46px!important;height:46px!important;min-width:46px!important}.chat-fab svg, #chatToggle svg{width:24px!important;height:24px!important}}
 /* Compact catalog count badges; prevent ellipsis clipping. */
 .game-count-badge, .game-badge, .catalog-count, .product-count, .badge-count{max-width:100%;white-space:nowrap;overflow:visible;text-overflow:clip}
-
-
-
-/* Floating AI assistant: thumb-friendly 52px target, safely above mobile navigation. */
-#chatToggle, .chat-fab, .xp-footer .chat-fab{
- position:fixed!important;right:18px!important;bottom:28px!important;
- width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
- max-width:52px!important;max-height:52px!important;flex:0 0 52px!important;
- display:grid!important;place-items:center!important;
- padding:0!important;z-index:99998!important;box-sizing:border-box!important;
-}
-#chatToggle svg, .chat-fab svg, .xp-footer .chat-fab svg{
- width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
- display:block!important;
-}
-@media(max-width:760px){
- #chatToggle, .chat-fab, .xp-footer .chat-fab{
-  right:16px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;
-  width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
-  max-width:52px!important;max-height:52px!important;flex-basis:52px!important;
- }
- #chatToggle svg, .chat-fab svg, .xp-footer .chat-fab svg{width:29px!important;height:29px!important}
-}
 
 
 
@@ -55,7 +23,7 @@
 }
 html, body{background:#F8FAFC!important;color:var(--store-text)!important}
 main{background:transparent!important;color:var(--store-text)!important}
-main .hero-card, main .product, main .promobox, main .faq-item, main .faq-card, main .faq-question, main .accordion-item, main details.faq, main details.faq-item, main .state, main .product:hover, main .faq-item:hover{
+main .hero-card, main .product, main .promobox, main .state, main .product:hover{
   border-color:#B9D9FF!important;
   box-shadow:0 8px 24px rgba(8,123,255,.09)!important;
 }
@@ -78,11 +46,7 @@ main input:focus, main select:focus, main textarea:focus{
 main h1, main h2, main h3, main h4{color:var(--store-text)!important}
 main p, main small{color:inherit}
 main .price, main .product-price, main .nominal-price, main .checkout-total{color:#0867D1!important}
-main .faq-item, main .faq-card, main .faq-question, main .accordion-item, main details.faq, main details.faq-item{
-  border-color:var(--store-line)!important;box-shadow:0 3px 14px rgba(15,23,42,.035)!important;
-}
 footer.xp-footer#footer, footer.xp-footer, #footer.xp-footer{
   background:#fff!important;border-top:1px solid var(--store-line)!important;
   box-shadow:none!important;border-radius:0!important;
 }
-#chatPanel .chat-compose textarea{border:1px solid var(--store-line)!important;border-radius:12px!important;box-shadow:none!important}

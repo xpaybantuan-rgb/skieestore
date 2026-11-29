@@ -1,37 +1,4 @@
 
-/* Production hotfix: force the floating assistant above the mobile navigation. */
-.chat-fab, #chatToggle, .xp-footer .chat-fab{
- position:fixed!important;right:14px!important;bottom:24px!important;
- width:46px!important;height:46px!important;min-width:46px!important;
- max-width:46px!important;flex:none!important;z-index:99999!important;box-sizing:border-box!important;
-}
-.chat-fab svg, #chatToggle svg{width:24px!important;height:24px!important}
-@media(max-width:760px){
- .chat-fab, #chatToggle, .xp-footer .chat-fab{
-  right:14px!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;
-  width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;
- }
- .chat-fab svg, #chatToggle svg{width:23px!important;height:23px!important}
-}
-
-
-
-/* AI launcher: fixed square footprint; no inherited pill styling or distorted flex sizing. */
-button#chatToggle, button.chat-fab, .xp-footer button.chat-fab{
- position:fixed!important;display:flex!important;align-items:center!important;justify-content:center!important;
- right:16px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;
- width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
- max-width:48px!important;max-height:48px!important;aspect-ratio:1/1!important;flex:0 0 48px!important;
- padding:0!important;margin:0!important;
- transform:none!important;z-index:99999!important;box-sizing:border-box!important;overflow:hidden!important;
-}
-button#chatToggle svg, button.chat-fab svg, .xp-footer button.chat-fab svg{
- display:block!important;width:28px!important;height:28px!important;min-width:28px!important;
- max-width:28px!important;min-height:28px!important;max-height:28px!important;flex:none!important;
-}
-@media(min-width:761px){
- button#chatToggle, button.chat-fab, .xp-footer button.chat-fab{bottom:28px!important}
-}
 
 
 
@@ -57,11 +24,11 @@ body, main{color:#172033}
  background:#FFFFFF!important;background-color:#FFFFFF!important;color:#2563EB!important;
  border-color:#2563EB!important;box-shadow:none!important;
 }
-main .hero-card, main .product, main .faq-item, main .faq-card, main .faq-question, main .accordion-item, main details.faq, main details.faq-item, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
+main .hero-card, main .product, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;
  box-shadow:0 4px 16px rgba(15,23,42,.045)!important;color:#172033!important;
 }
-main .product:hover, main .faq-item:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
+main .product:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
  border-color:#B9D9FF!important;box-shadow:0 8px 22px rgba(8,123,255,.08)!important;
 }
 main button, main .btn, main .primary, main .product button, .header-menu-panel a{
@@ -83,9 +50,6 @@ main input:focus, main select:focus, main textarea:focus{
 }
 main h1, main h2, main h3, main h4, .xp-footer h3, .xp-footer h4{color:#172033!important}
 main .price, main .product-price, main .nominal-price, main .checkout-total{color:#2563EB!important}
-.faq-item, .faq-card, .faq-question, .accordion-item, .help-faq-item, details.faq, details.faq-item{
- background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important;
-}
 .xp-footer#footer, footer.xp-footer, #footer.xp-footer{
  background:#fff!important;border-top:1px solid #E2E8F0!important;border-radius:0!important;box-shadow:none!important;
 }
