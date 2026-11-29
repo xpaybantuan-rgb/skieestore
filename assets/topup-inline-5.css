@@ -41,17 +41,9 @@ button#chatToggle svg,button.chat-fab svg,.xp-footer button.chat-fab svg{
 #catalogPage>.panel{background:transparent!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
 #catalogPage>.panel>.panelhead{background:transparent!important;border:0!important;box-shadow:none!important;}
 
-.topup-banner-section{margin:18px 0 22px;min-width:0}
+.topup-banner-section{width:100%;min-width:0;margin:18px 0 22px;padding:0}
 .topup-banner-section[hidden]{display:none}
+.topup-banner{display:block;position:relative;width:100%;aspect-ratio:16/9;max-height:320px;overflow:hidden;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC}
 .topup-banner.ratio-wide{aspect-ratio:2/1}
-.topup-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:320px;overflow:hidden;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC;touch-action:pan-y}
-.topup-banner-track{display:flex;width:100%;height:100%;min-width:0;transition:transform .38s cubic-bezier(.22,.75,.25,1);will-change:transform}
-.topup-banner-slide{position:relative;display:block;flex:0 0 100%;width:100%;min-width:100%;height:100%;overflow:hidden}
-.topup-banner-slide.ratio-wide{aspect-ratio:2/1}
-.topup-banner-slide img{display:block;width:100%;height:100%;object-fit:cover}
-.topup-banner-controls{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:7px}
-.topup-banner-controls button{width:32px;height:32px;border:1px solid #fff;border-radius:50%;background:#0F172ACC;color:#fff;font-weight:800;cursor:pointer}
-.topup-banner-dots{display:flex;align-items:center;gap:5px;margin-right:4px}
-.topup-banner-dots button{width:8px;height:8px;padding:0;border:0;background:#FFFFFF99}
-.topup-banner-dots button.active{width:22px;border-radius:9px;background:#2563EB}
-@media(max-width:620px){.topup-banner-section{margin:12px 0 18px}.topup-banner{max-height:220px;border-radius:13px}.topup-banner-controls{right:9px;bottom:9px}}
+.topup-banner img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:620px){.topup-banner-section{margin:12px 0 18px}.topup-banner{max-height:220px;border-radius:13px}}

@@ -30,7 +30,7 @@
 })();
 </script>
 <script async src="https://js.sentry-cdn.com/cdb0fa6bc5f30d03bac3c04f41333925.min.js" crossorigin="anonymous" onload="window.__skieestoreSentryLoaderLoaded && window.__skieestoreSentryLoaderLoaded()"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff"><title>Katalog Top Up Game & Voucher Digital | SKIEESTORE</title><meta name="description" content="Pilih top up Mobile Legends, Free Fire, PUBG Mobile, dan voucher digital di katalog SKIEESTORE. Cek nominal serta harga sebelum mengisi data tujuan dan memesan."><link rel="canonical" href="https://skieestore.biz.id/topup"><meta property="og:type" content="website"><meta property="og:site_name" content="SKIEESTORE"><meta property="og:title" content="Katalog Top Up Game & Voucher Digital | SKIEESTORE"><meta property="og:description" content="Pilih top up Mobile Legends, Free Fire, PUBG Mobile, dan voucher digital di katalog SKIEESTORE. Cek nominal serta harga sebelum memesan."><meta property="og:url" content="https://skieestore.biz.id/topup"><meta property="og:image" content="https://skieestore.biz.id/assets/skieestore-logo-asli.png"><meta property="og:image:alt" content="Logo resmi SKIEESTORE"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Katalog Top Up Game & Voucher Digital | SKIEESTORE"><meta name="twitter:description" content="Pilih game, cek nominal dan harga, lalu lanjutkan pemesanan di SKIEESTORE."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/topup-inline-1.css?v=2">
+<link rel="stylesheet" href="/assets/topup-inline-1.css?v=3">
 <link rel="stylesheet" href="/assets/skieestore-global.css?v=20261129-10">
 <link rel="icon" type="image/webp" href="/assets/skieestore-logo-exact.webp?v=3">
 
@@ -108,7 +108,7 @@
 <main class="container main">
 <section class="catalog-page" id="catalogPage">
 
-<section class="topup-banner-section" id="topupBannerSection" hidden aria-label="Banner promosi SKIEESTORE"><div class="topup-banner" id="topupBanner"><div class="topup-banner-track" id="topupBannerTrack"></div><div class="topup-banner-controls"><div class="topup-banner-dots" id="topupBannerDots"></div><button type="button" id="topupBannerPrev" aria-label="Banner sebelumnya">‹</button><button type="button" id="topupBannerNext" aria-label="Banner berikutnya">›</button></div></div></section>
+<section class="topup-banner-section" id="topupBannerSection" hidden aria-label="Banner promosi SKIEESTORE"><a class="topup-banner" id="topupBanner"></a></section>
 
 <section class="panel"><div class="panelhead"><div><div class="kicker">KATALOG GAME</div><h2>Pilih game atau voucher</h2></div></div>
 <div class="filters" id="filters"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="Mobile">Mobile</button><button class="chip" data-filter="PC">PC</button><button class="chip" data-filter="Voucher">Voucher</button><button class="chip" data-filter="Apps">Apps</button><button class="chip" data-filter="Streaming">Streaming</button></div><div class="games" id="games" aria-label="Memuat katalog game"><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div></div></section>
@@ -300,7 +300,7 @@ let topupVisibleCount=Number.MAX_SAFE_INTEGER;
 function renderGames(){
  const list=games.filter(g=>globalQuery?g.name.toLowerCase().includes(globalQuery):(filter==="all"||g.category===filter));
  const shown=list.slice(0,topupVisibleCount);
- $("games").innerHTML=shown.length?shown.map(g=>'<a class="gamecard" data-game="'+safe(g.id)+'" href="/game/'+encodeURIComponent(g.slug||g.id)+'" aria-label="Top up '+safe(g.name)+' di SKIEESTORE"><span class="gameart">'+(g.image_url?'<img loading="lazy" src="'+safe(g.image_url)+'" alt="">':gameArtwork(g))+'</span><span class="gameinfo"><strong>'+safe(g.name)+'</strong><small>'+Number(g.count||0)+' Produk</small></span></a>').join(""):'<div class="empty">Produk tidak ditemukan.</div>';
+ $("games").innerHTML=shown.length?shown.map(g=>'<a class="gamecard" data-game="'+safe(g.id)+'" href="/game/'+encodeURIComponent(g.slug||g.id)+'" aria-label="Top up '+safe(g.name)+' di SKIEESTORE"><span class="gameart">'+(g.image_url?'<img loading="lazy" decoding="async" src="'+safe(g.image_url)+'" alt="">':gameArtwork(g))+'</span><span class="gameinfo"><strong>'+safe(g.name)+'</strong><small>'+Number(g.count||0)+' Produk</small></span></a>').join(""):'<div class="empty">Produk tidak ditemukan.</div>';
  $("games").querySelectorAll(".gameart img").forEach(img=>{img.onerror=()=>{const card=img.closest("[data-game]");const game=games.find(x=>x.id===card?.dataset.game);if(game)img.parentElement.innerHTML=gameArtwork(game)}});
 }
 function productGroup(p,game){const sku=String(p?.provider_sku||"").toUpperCase();const gameName=String(game?.name||"");if(/be the king/i.test(gameName)){if(/^BTK\d+ULT-S48$/.test(sku))return "Be The King · Ult Tokens";if(/^BTK\d+-S48$/.test(sku))return "Be The King · Gold";}if(/castle duels/i.test(gameName)){if(/^CDC/.test(sku))return "Castle Duels · Crystals";if(/^(?:CDEPP|CDHTP|CDLPP|CDP10D|CDP30D)/.test(sku))return "Castle Duels · Pass & Membership";if(/^CDP/.test(sku))return "Castle Duels · Platinum";}if(/^MLAWDP1X-/.test(sku)||/^FF(?:LUP|MM|MB)-S/.test(sku))return "Pass & Membership";if(/^CODM\d+-/.test(sku))return "Top Up / Mata Uang";if(/^MCGGWC-/.test(sku))return "Pass & Membership";if(/^GI(?:WELKIN|USABOTHWM)-/.test(sku))return "Pass & Membership";if(/^BST(?:USLC|EVENT2|SPEP?)-/.test(sku))return "Pass & Membership";if(/^PUBGMINDO/.test(sku))return "Top Up / Mata Uang";if(/^FF(?:MLUP|MAXMINGGUAN|MBPC|MAXBULANAN)/.test(sku))return "Pass & Membership";if(/^AB(?:BS|ABP|BCP|PBP|CCP|QPBP)-S1$/.test(sku))return "Pass & Membership";if(/^AOEMNY(?:GP|HP|RSP)-S19$/.test(sku))return "Pass & Membership";if(/^(?:CDEPP|CDHTP|CDLPP|CDHTP2100|CDP10D|CDP30D)-/.test(sku))return "Pass & Membership";const n=(p.name+" "+(p.description||"")).toLowerCase();if(/weekly|monthly|twilight|starlight|pass|membership|member|subscription|battle pass|elite bundle/.test(n))return "Pass & Membership";if(/voucher|gift card|wallet code|steam wallet|garena shell|roblox credit/.test(n))return "Voucher & Gift Card";return "Top Up / Mata Uang"}
@@ -669,28 +669,19 @@ function applyMemberPrice(product){
  return product;
 }
 async function loadTopupBanners(){
- const section=$("topupBannerSection"),banner=$("topupBanner"),track=$("topupBannerTrack"),dots=$("topupBannerDots");
- if(!section||!banner||!track||!dots)return;
+ const section=$("topupBannerSection"),banner=$("topupBanner");
+ if(!section||!banner)return;
  const safeHref=value=>{try{const url=new URL(String(value||"/topup").trim(),location.origin);if(url.origin===location.origin)return url.pathname+url.search+url.hash;}catch(error){}return "/topup";};
  const safeImage=value=>{const valueText=String(value||"").trim();if(valueText.startsWith("/")&&!valueText.startsWith("//"))return valueText;try{const url=new URL(valueText);if(url.protocol==="https:")return url.href;}catch(error){}return "";};
  try{
   const rows=await api("site_banners?select=id,title,image_url,target_url,placement,aspect_ratio,sort_order&is_active=eq.true&placement=eq.topup&order=sort_order.asc,created_at.desc");
-  const slides=rows.filter(row=>safeImage(row.image_url));
-  if(!slides.length){section.hidden=true;return;}
-  banner.classList.toggle("ratio-wide",slides[0].aspect_ratio==="2:1");
-  let active=0,timer=null,startX=0,startY=0;
-  track.innerHTML=slides.map((row,index)=>'<a class="topup-banner-slide '+(row.aspect_ratio==="2:1"?"ratio-wide":"")+'" href="'+safe(safeHref(row.target_url))+'"><img src="'+safe(safeImage(row.image_url))+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" loading="'+(index===0?"eager":"lazy")+'" fetchpriority="'+(index===0?"high":"auto")+'" decoding="async"></a>').join("");
-  dots.innerHTML=slides.map((row,index)=>'<button type="button" data-topup-dot="'+index+'" aria-label="Banner '+(index+1)+'" class="'+(index===0?"active":"")+'"></button>').join("");
-  const show=index=>{active=(index+slides.length)%slides.length;track.style.transform="translate3d(-"+(active*100)+"%,0,0)";dots.querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===active));};
-  const restart=()=>{if(timer)clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show(active+1),5000);};
-  const multiple=slides.length>1;
-  $("topupBannerPrev").hidden=!multiple;$("topupBannerNext").hidden=!multiple;dots.hidden=!multiple;
-  $("topupBannerPrev").onclick=()=>{show(active-1);restart();};
-  $("topupBannerNext").onclick=()=>{show(active+1);restart();};
-  dots.onclick=event=>{const button=event.target.closest("[data-topup-dot]");if(button){show(Number(button.dataset.topupDot));restart();}};
-  banner.addEventListener("touchstart",event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY;},{passive:true});
-  banner.addEventListener("touchend",event=>{const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart();}},{passive:true});
-  section.hidden=false;show(0);restart();
+  const row=rows.find(item=>safeImage(item.image_url));
+  if(!row){section.hidden=true;return;}
+  const wide=row.aspect_ratio==="2:1";
+  banner.classList.toggle("ratio-wide",wide);
+  banner.href=safe(safeHref(row.target_url));
+  banner.innerHTML='<img src="'+safe(safeImage(row.image_url))+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" width="1600" height="'+(wide?"800":"900")+'" loading="eager" fetchpriority="high" decoding="async">';
+  section.hidden=false;
  }catch(error){console.warn("Banner Top Up gagal dimuat:",error);section.hidden=true;}
 }
 async function loadTopupCatalog(){const params=new URLSearchParams(location.search),requestedGameId=(params.get("game")||window.__SKIEE_GAME_ID__),requestedProductId=params.get("product");const gamesBox=$("games");if(gamesBox)gamesBox.innerHTML='<div class="empty">Menghubungkan katalog…</div>';try{await loadCurrentMemberTier();const g=await api("xpaypoint_games?select=id,slug,name,category,image_url&is_active=eq.true&order=sort_order.asc,name.asc");games=g.map(x=>({...x,count:0}));renderGames();if(requestedGameId){openGameFromHistory(requestedGameId);if(!selected)throw Error("Game pada tautan tidak ditemukan atau sedang tidak aktif.")}try{products=(await api("xpaypoint_products?select=id,game_id,name,description,sell_price,base_price,region,provider,provider_sku,metadata&is_active=eq.true&order=sort_order.asc")).map(applyMemberPrice);const productCounts=new Map();products.forEach(p=>{const id=String(p.game_id||"").toLowerCase();if(id)productCounts.set(id,(productCounts.get(id)||0)+1)});games=games.map(x=>({...x,count:productCounts.get(String(x.id||"").toLowerCase())||0}));document.querySelectorAll(".gamecard[data-game]").forEach(card=>{const game=games.find(x=>String(x.id).toLowerCase()===String(card.dataset.game).toLowerCase());const count=card.querySelector(".gameinfo small");if(game&&count)count.textContent=game.count+" Produk";});if(selected){renderProducts();updateSummary();if(requestedProductId){const flashRows=await api("xpaypoint_flash_sales?select=product_id,promo_price,starts_at,ends_at&product_id=eq."+encodeURIComponent(requestedProductId)+"&is_active=eq.true&starts_at=lte."+encodeURIComponent(new Date().toISOString())+"&ends_at=gt."+encodeURIComponent(new Date().toISOString()));const sale=flashRows[0],promoProduct=products.find(p=>String(p.id)===String(requestedProductId)&&String(p.game_id)===String(selected.id));if(sale&&promoProduct){promoProduct.sell_price=Math.min(Number(promoProduct.sell_price||0),Number(sale.promo_price||0));openProductGroup=productGroup(promoProduct,selected);selectedProduct=promoProduct;applyFormConfig();renderProducts();updateSummary();setActiveFlowStep("account");scrollToFlowStep("account","playerId");}}}}catch(productError){console.error("Produk katalog gagal dimuat/diproses:",productError);if(requestedGameId&&selected)$("productGroups").innerHTML='<div class="empty">Produk belum berhasil dimuat. <button type="button" class="chip" id="retryTopupCatalog">Coba lagi</button></div>';else throw productError}}catch(e){console.error("Katalog SKIEESTORE gagal dimuat:",e);if(gamesBox)gamesBox.innerHTML='<div class="empty">Katalog belum berhasil dimuat. Periksa koneksi lalu coba lagi.<br><button type="button" class="chip" id="retryTopupCatalog">Coba lagi</button><small style="display:block;margin-top:8px">'+safe(e.message||"Kesalahan koneksi")+'</small></div>';if(requestedGameId){document.documentElement.classList.remove("has-game-param");$("catalogPage").classList.remove("hide");$("gameDetailPage").classList.remove("show")}}}document.addEventListener("click",e=>{if(e.target&&e.target.id==="retryTopupCatalog"){e.target.disabled=true;e.target.textContent="Memuat ulang…";loadTopupCatalog()}});loadTopupBanners();loadTopupCatalog();
@@ -729,7 +720,7 @@ async function loadTopupCatalog(){const params=new URLSearchParams(location.sear
 </div>
 
 
-<link rel="stylesheet" href="/assets/topup-inline-5.css?v=2">
+<link rel="stylesheet" href="/assets/topup-inline-5.css?v=3">
 <script id="skiee-production-text-hotfix-v2">
 (function(){
  function clean(root){
@@ -772,6 +763,6 @@ async function loadTopupCatalog(){const params=new URLSearchParams(location.sear
 
 
 
-<link rel="stylesheet" href="/assets/theme-clean.css?v=11">
+<link rel="stylesheet" href="/assets/theme-clean.css?v=12">
 
 <script src="/assets/global-assistant.js?v=5" defer></script><script src="/assets/skieestore-global.js?v=20261128-19" defer></script><script src="/assets/site-nav.js?v=11" defer></script><script src="/assets/global-footer.js?v=9" defer></script></body></html>

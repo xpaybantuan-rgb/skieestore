@@ -611,23 +611,6 @@ html body .xp-footer .chat-fab {
   text-shadow:none!important;
 }
 
-html body .home-banner-controls button,
-html body #homeBannerPrev,
-html body #homeBannerNext {
-  background:rgba(255,255,255,.94)!important;
-  color:#334155!important;
-  border:1px solid rgba(255,255,255,.8)!important;
-  border-radius:50%!important;
-  box-shadow:none!important;
-  text-shadow:none!important;
-  backdrop-filter:blur(8px);
-}
-html body .home-banner-controls button:hover,
-html body #homeBannerPrev:hover,
-html body #homeBannerNext:hover {
-  background:#FFFFFF!important;
-  color:#087BFF!important;
-}
 html body .home-banner-dots button {
   background:rgba(255,255,255,.62)!important;
   border:0!important;
