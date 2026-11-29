@@ -19,7 +19,7 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 
 ## BAGIAN III: KEAMANAN FITUR & RESPONSIVITAS
 13) **ANTI AUTO-ZOOM & ANTI OVERFLOW:** Semua halaman wajib memakai tag `<meta name="viewport">` yang identik dengan Beranda (standar anti-zoom input mobile dengan font input minimal `16px`), serta dilarang ada elemen yang melebar melebihi `100vw`.
-14) **JANGAN SENTUH SKIEESTORE AI:** Dilarang keras mengubah logika, API, riwayat chat, atau skrip internal Asisten Virtual (`SKIEESTORE AI`). Hanya boleh menyeragamkan warna/posisi tombol floating-nya.
+14) **JAGA KEAMANAN & SINKRONISASI SKIEESTORE AI:** Dilarang merusak API key, endpoint, riwayat chat, atau tombol floating Asisten Virtual (SKIEESTORE AI), namun AI wajib memperbarui basis pengetahuan (knowledge/system prompt) SKIEESTORE AI setiap kali ada fitur, halaman, metode pembayaran, atau kebijakan baru yang ditambahkan ke website.
 15) **JANGAN SENTUH BACKEND & TRANSAKSI:** Dilarang mengubah alur checkout, fetch katalog produk, validasi User ID, atau sistem cek invoice kecuali diminta secara spesifik.
 16) **TIDAK ADA TEKS MENTAH BOCOR:** Pastikan tidak ada karakter literal `\n`, `undefined`, atau tag HTML mentah yang muncul ke layar pengguna.
 

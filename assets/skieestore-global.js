@@ -40,8 +40,20 @@ if($("chatPanel") && $("chatToggle")){
 const CHAT_ENDPOINT=SUPABASE_URL+"/functions/v1/ai-chat";
 let chatDeviceId=localStorage.getItem("xp-chat-device");
 if(!chatDeviceId){chatDeviceId=crypto.randomUUID();localStorage.setItem("xp-chat-device",chatDeviceId)}
-let chatMessages=[],chatLoaded=false,chatBusy=false,chatCooldownUntil=0,chatCooldownTimer=0,chatConversationId=localStorage.getItem("xp-chat-conversation")||"";
+let chatMessages=[],chatLoaded=false,chatBusy=false,chatCooldownUntil=0,chatCooldownTimer=0,chatConversationId=localStorage.getItem("xp-chat-conversation")||"",fallbackCount=0;
 const CHAT_GREETING="Halo Gamers! 👋 Ada yang bisa SKIEESTORE AI bantu seputar top up game, voucher, atau cek status invoice kamu? Ketik aja pertanyaanmu di bawah!";
+const CS_WHATSAPP_SHORT_LINK="https://wa.me/message/3N6JKGNV65P2D1";
+function applyFallbackEscalation(userText,assistantText){
+  const issuePattern=/(belum masuk|belum diterima|belum diproses|pesanan gagal|transaksi gagal|pembayaran gagal|pembayaran terpotong|salah (?:input|isi)|user id salah|server id salah|invoice tidak ditemukan|pesanan tidak ditemukan|komplain|keluhan|refund|uang kembali|produk tidak masuk|item belum masuk|status pesanan bermasalah|kendala transaksi|error saat (?:bayar|checkout|transaksi))/i;
+  const unresolvedPattern=/(belum bisa memastikan|tidak bisa memastikan|belum dapat memastikan|tidak dapat membantu|belum bisa membantu|tidak bisa membantu|sedang mengalami gangguan|koneksi (?:sedang )?(?:ai |chat )?(?:terputus|terganggu)|gangguan (?:koneksi|sistem|server)|tidak tersedia|server error|ai belum mengirim jawaban|jawaban belum tersedia|coba lagi sebentar)/i;
+  const needsSupport=issuePattern.test(String(userText||""))||unresolvedPattern.test(String(assistantText||""));
+  fallbackCount=needsSupport?fallbackCount+1:0;
+  if(fallbackCount<2)return String(assistantText||"");
+  fallbackCount=0;
+  const template="Halo CS SKIEESTORE, saya membutuhkan bantuan terkait transaksi. Nomor Invoice: (isi nomor invoice). Kendala: (jelaskan kendala).";
+  const contactUrl=CS_WHATSAPP_SHORT_LINK;
+  return String(assistantText||"").trim()+"\n\nSepertinya kendala ini perlu diperiksa langsung oleh tim Customer Service. Silakan siapkan Nomor Invoice dan jelaskan kendalanya melalui kontak resmi berikut. Jangan kirim password, OTP, atau PIN.\n\nTemplate pesan untuk disalin setelah WhatsApp terbuka:\n"+template+"\n\n[Hubungi CS WhatsApp SKIEESTORE]("+contactUrl+")";
+}
 function scrollChatToLatest(){
   const box=$("chatMessages");
   if(!box||$("chatPanel").hidden)return;
@@ -64,7 +76,8 @@ function chatMessageHtml(value){
   const markdownLinks=[];
   html=html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(_,label,url){
     const token="__SKIEE_CHAT_LINK_"+markdownLinks.length+"__";
-    markdownLinks.push('<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
+    const csLink=label==="Hubungi CS WhatsApp SKIEESTORE";
+    markdownLinks.push(csLink?'<a class="chat-escalation-link" href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:#2563EB;font-weight:700;text-decoration:underline">'+label+'</a>':'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
     return token;
   });
   html=html.replace(/(^|[\s(])([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})(?=$|[\s),!?;:])/gi,function(_,prefix,email){return prefix+'<a href="mailto:'+email+'">'+email+'</a>'});
@@ -147,6 +160,7 @@ function setChatConversation(id){
   else localStorage.removeItem("xp-chat-conversation");
 }
 async function loadConversation(id){
+  fallbackCount=0;
   const data=await chatCall({action:"history",conversationId:id||undefined});
   setChatConversation(data.conversationId);
   chatMessages=(data.messages||[]).map(m=>({role:m.role,content:m.message,provider:m.provider||null}));
@@ -164,6 +178,7 @@ async function loadChat(){
 }
 async function createNewChat(){
   if(chatBusy)return;
+  fallbackCount=0;
   try{
     const data=await chatCall({action:"create_conversation"});
     setChatConversation(data.conversation.id);
@@ -251,8 +266,10 @@ $("chatForm").addEventListener("submit",async e=>{
       if(meta&&meta.conversationId)setChatConversation(meta.conversationId);
     });
     if(!received)chatMessages[assistantIndex].content="Maaf Kak, AI belum mengirim jawaban. Silakan coba lagi.";
+    chatMessages[assistantIndex].content=applyFallbackEscalation(text,chatMessages[assistantIndex].content);
   }catch(err){
     chatMessages[assistantIndex].content=err.message||"Koneksi sedang terganggu. Coba lagi sebentar ya.";
+    chatMessages[assistantIndex].content=applyFallbackEscalation(text,chatMessages[assistantIndex].content);
   }finally{
     chatBusy=false;syncChatSendState();$("chatTyping").hidden=true;
     $("chatInput").focus({preventScroll:true});renderChat();scrollChatToLatest();
