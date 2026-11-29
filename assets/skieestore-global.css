@@ -542,8 +542,6 @@ main input:focus,main select:focus,main textarea:focus{
 main h1,main h2,main h3,main h4,.xp-footer h3,.xp-footer h4{color:#172033!important}
 main .price,main .product-price,main .nominal-price,main .checkout-total{color:#0756B8!important}
 
-.home-banner-copy small,.home-banner-note{color:#7DEBFF!important}
-.home-banner-controls button{border:1px solid #ffffff80!important;box-shadow:none!important}
 .flash-sale-card{border:1px solid #E2E8F0!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important}
 .flash-sale-prices b{color:#0756B8!important}
 .faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,details.faq,details.faq-item{

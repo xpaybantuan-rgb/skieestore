@@ -611,18 +611,7 @@ html body .xp-footer .chat-fab {
   text-shadow:none!important;
 }
 
-html body .home-banner-dots button {
-  background:rgba(255,255,255,.62)!important;
-  border:0!important;
-  border-radius:999px!important;
-  box-shadow:none!important;
-}
-html body .home-banner-dots button.active {
-  background:#38BDF8!important;
-  border:0!important;
-  border-radius:999px!important;
-  box-shadow:none!important;
-}
+
 
 /* Top Up hero/banner: clean light surface instead of dark Neo accents. */
 html body.topup-page .catalog-page>.intro {
