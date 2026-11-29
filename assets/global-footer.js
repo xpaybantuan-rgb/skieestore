@@ -24,8 +24,7 @@ footer.innerHTML=`
     <a href="https://www.instagram.com/skieestore?avpt=MWhlc3VtdHpkOWs1" target="_blank" rel="noopener noreferrer">Instagram · skieestore</a>
     <a href="https://www.facebook.com/share/1D1jEVG6Yx/" target="_blank" rel="noopener noreferrer">Facebook · skieestore</a>
    </div></section>
-   <section class="xp-foot-meta-section"><h3>Jam Operasional CS</h3><p class="xp-foot-meta-value">08.00–22.00 WIB</p></section>
-   <section class="xp-foot-meta-section"><h3>Domisili Usaha</h3><a class="xp-foot-meta-value xp-foot-location" href="https://www.google.com/maps/search/?api=1&amp;query=Lubuklinggau%2C%20Indonesia" target="_blank" rel="noopener noreferrer">Lubuklinggau • Indonesia</a></section>
+   <section class="xp-foot-meta-section"><h3>Informasi Usaha</h3><div class="xp-foot-contact"><p class="xp-foot-meta-value">Jam Operasional CS: 08.00–22.00 WIB</p><a class="xp-foot-meta-value xp-foot-location" href="https://www.google.com/maps/search/?api=1&amp;query=Lubuklinggau%2C%20Indonesia" target="_blank" rel="noopener noreferrer">Lubuklinggau • Indonesia</a></div></section>
   </div>
   <div class="xp-foot-copy"><span>© 2026 SKIEESTORE. All Rights Reserved.</span></div>
  </div>`;
