@@ -1,4 +1,4 @@
-# 25 ATURAN MUTLAK DEVELOPER SKIEESTORE (skieestore.biz.id)
+# 32 ATURAN MUTLAK DEVELOPER SKIEESTORE (skieestore.biz.id)
 Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantuan-rgb/skieestore` pada branch `main`. Baca dokumen ini SEBELUM memeriksa atau mengedit kode pada setiap sesi kerja.
 
 ## BAGIAN I: ATURAN ANTI-TUMPUK & BERSIH-BERSIH KODE (WAJIB EKSEKUSI)
@@ -27,7 +27,7 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 17. KERJAKAN HANYA YANG DIMINTA: Fokus 100% pada target masalah yang diperintahkan. Jangan berinisiatif "merapikan" atau mengubah halaman lain yang tidak disebut dalam prompt.
 18. WAJIB BUKTI AUDIT SEBELUM EDIT: Di awal jawaban sebelum perubahan kode, tuliskan bagian "Hasil Audit" yang menyebutkan: (a) File penyebab bentrok, (b) Baris kode lama yang akan dihapus.
 19. WAJIB BUKTI PENGHAPUSAN SETELAH EDIT: Di akhir jawaban setelah perubahan kode, tuliskan bagian "Laporan Perubahan" yang merinci secara jujur: file apa saja yang diedit, kode lama apa yang sudah dihapus, dan pastikan tidak ada file baru yang dibuat.
-20. BACA ULANG SEBELUM EKSEKUSI: Sebelum membalas perintah apa pun dalam sesi kerja, baca kembali Aturan 1 sampai 26 dan konfirmasi di baris pertama jawaban dengan kalimat: `[PATUH: 26 ATURAN MUTLAK SKIEESTORE]`.
+20. BACA ULANG SEBELUM EKSEKUSI: Sebelum membalas perintah apa pun dalam sesi kerja, baca kembali Aturan 1 sampai 32 dan konfirmasi di baris pertama jawaban dengan kalimat: [PATUH: 32 ATURAN MUTLAK SKIEESTORE].
 
 ## BAGIAN V: ETIKA EKSEKUSI & ANTI-HALUSINASI
 21. EKSEKUSI LANGSUNG, MINIM NARASI: Dilarang memberikan penjelasan panjang lebar, basa-basi, atau berhenti di tengah jalan untuk bertanya hal-hal sepele yang bikin founder bingung. Selama instruksi tidak melanggar aturan utama, langsung eksekusi tuntas sampai selesai dalam satu alur kerja.
@@ -36,3 +36,18 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 24. UTAMAKAN AKURASI & HASIL NYATA: Tidak ada batas waktu terburu-buru; luangkan proses analisis semaksimal mungkin demi hasil kode yang benar-benar bersih, teruji, dan bekerja nyata di produksi—dilarang keras mengarang hasil atau mengandalkan asumsi imajinatif.
 25. VERIFIKASI MANDIRI SEBELUM LAPOR SELESAI (ZERO-REGRESSION): Sebelum menutup tugas dan melapor ke founder, AI wajib melakukan pengecekan ulang menyeluruh (syntax check, cek konsistensi warna `#2563EB`, cek viewport mobile, dan cek tidak ada elemen bentrok) guna memastikan tidak ada bug baru yang muncul akibat perbaikan ini.
 26. WAJIB KAWAL & VERIFIKASI DEPLOYMENT CLOUDFLARE PAGES OTOMATIS: Karena AI memiliki akses integrasi Cloudflare, setelah setiap commit masuk ke branch `main`, AI DILARANG berhenti sebelum mengecek dan memastikan status build/deployment Cloudflare Pages benar-benar sukses (`Success` / `Active`) untuk domain `skieestore.biz.id`. Jangan menunggu founder bertanya "sudah deploy?"—tunggu proses build selesai, verifikasi status deployment Cloudflare Pages, lalu sertakan bukti status deploy tersebut di dalam Laporan Perubahan akhir.
+
+
+## BAGIAN VI: HUKUM REBUILD, KONSISTENSI KOMPONEN & SINGLE-PASS
+
+27. HUKUM BERSIH TOTAL (NUKE & REBUILD) JIKA TERJADI KEBUNTUAN: Jika sebuah komponen masih bermasalah setelah 2 kali revisi, DILARANG memperbaiki atau menambal kode lama. Wajib menghapus total seluruh blok HTML, CSS, dan JS lama komponen tersebut, lalu membangun ulang dari nol dengan struktur yang bersih, ringkas, dan terisolasi.
+
+28. WAJIB INSPEKSI PARENT-CHILD SEBELUM MENULIS KODE: Sebelum membuat atau mengubah komponen, wajib mengecek struktur pembungkus (`container`/`wrapper`) dan aturan global yang memengaruhinya agar ukuran lebar kiri-kanan otomatis sejajar dengan section di bawahnya tanpa kalkulasi `margin`/`width` paksa.
+
+29. ANTI WHITE-FLASH & TRANSISI 60FPS UNTUK CAROUSEL/BANNER: Semua gambar slide wajib dimuat penuh (`eager` / `new Image()` preload sebelum slide berjalan) dan seluruh slide wajib dirender dalam satu track DOM (`display: flex` + `transform: translate3d(...)`) agar transisi geser mulus tanpa jeda layar putih.
+
+30. SINGLE SOURCE OF TRUTH UNTUK TIMER & STATE: Timer auto-slide wajib memakai satu variabel konstanta tunggal dan wajib dibersihkan (`clearInterval`/`clearTimeout`) setiap kali interaksi manual terjadi agar tidak terjadi tabrakan interval ganda.
+
+31. BATAS MAKSIMAL 1X EKSEKUSI UTUH (SINGLE-PASS): Dilarang mencicil perbaikan sebagian-sebagian. Setiap perintah wajib diselesaikan tuntas dalam satu kali commit mencakup struktur, gaya, responsivitas mobile-desktop, dan pembersihan kode mati.
+
+32. LAPORAN AUDIT WAJIB SEBELUM STATUS SELESAI: Dilarang mengklaim selesai sebelum menyertakan bukti nyata: (a) daftar kode lama yang sudah dihapus bersih, (b) konfirmasi tidak ada CSS/JS bentrok tersisa, dan (c) status deploy Cloudflare Pages terkonfirmasi `Success`.
