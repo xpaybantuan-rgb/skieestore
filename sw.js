@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "skieestore-static-v2-20261129";
+const CACHE_NAME = "skieestore-static-v2-20261130-footer-clean-1";
 const STATIC_EXTENSIONS = /\.(?:html?|css|js|mjs|png|jpe?g|webp|svg|ico|woff2?|ttf|otf|webmanifest|xml|txt)$/i;
 const BYPASS_PATH = /^(?:\/api(?:\/|$)|\/functions(?:\/|$)|\/payment(?:\/|$)|\/checkout(?:\/|$)|\/transaksi(?:\/|$)|\/qris(?:\/|$)|\/duitku(?:\/|$))/i;
 const BYPASS_QUERY = /(?:qris|duitku|payment|checkout|transaction|transaksi|invoice|order_id|order_code)/i;
