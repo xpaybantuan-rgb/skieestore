@@ -28,6 +28,9 @@
 .topup-page .product-groups{display:grid;gap:10px;min-width:0}
 .topup-page .product-group{min-width:0;border:1px solid #E2E8F0;border-radius:14px;background:#fff;overflow:hidden}
 .topup-page .product-group-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 14px;border:0;background:#fff;color:#090D16;text-align:left}
+.topup-page .product-group-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:#2563EB}
+.topup-page .product-group-icon svg{display:block;width:22px;height:22px;max-width:100%;max-height:100%}
+.topup-page #gameDetailPage [hidden],#gameDetailPage [hidden]{display:none!important}
 .topup-page .product-group-copy{display:grid;gap:3px;min-width:0;flex:1}
 .topup-page .product-group-copy strong{font:600 13px 'Plus Jakarta Sans',sans-serif}
 .topup-page .product-group-copy small,.topup-page .product-group-count{font:400 11px Inter,sans-serif;color:#64748B}
