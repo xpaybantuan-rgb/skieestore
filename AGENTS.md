@@ -1,4 +1,4 @@
-# 33 ATURAN MUTLAK DEVELOPER SKIEESTORE (skieestore.biz.id)
+# 35 ATURAN MUTLAK DEVELOPER SKIEESTORE (skieestore.biz.id)
 Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantuan-rgb/skieestore` pada branch `main`. Baca dokumen ini SEBELUM memeriksa atau mengedit kode pada setiap sesi kerja.
 
 ## BAGIAN I: ATURAN ANTI-TUMPUK & BERSIH-BERSIH KODE (WAJIB EKSEKUSI)
@@ -27,7 +27,7 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 17. KERJAKAN HANYA YANG DIMINTA: Fokus 100% pada target masalah yang diperintahkan. Jangan berinisiatif "merapikan" atau mengubah halaman lain yang tidak disebut dalam prompt.
 18. WAJIB BUKTI AUDIT SEBELUM EDIT: Di awal jawaban sebelum perubahan kode, tuliskan bagian "Hasil Audit" yang menyebutkan: (a) File penyebab bentrok, (b) Baris kode lama yang akan dihapus.
 19. WAJIB BUKTI PENGHAPUSAN SETELAH EDIT: Di akhir jawaban setelah perubahan kode, tuliskan bagian "Laporan Perubahan" yang merinci secara jujur: file apa saja yang diedit, kode lama apa yang sudah dihapus, dan pastikan tidak ada file baru yang dibuat.
-20. BACA ULANG SEBELUM EKSEKUSI: Sebelum membalas perintah apa pun dalam sesi kerja, baca kembali Aturan 1 sampai 33 dan konfirmasi di baris pertama jawaban dengan kalimat: [PATUH: 33 ATURAN MUTLAK SKIEESTORE].
+20. BACA ULANG SEBELUM EKSEKUSI: Sebelum membalas perintah apa pun dalam sesi kerja, baca kembali Aturan 1 sampai 35 dan konfirmasi di baris pertama jawaban dengan kalimat: [PATUH: 35 ATURAN MUTLAK SKIEESTORE].
 
 ## BAGIAN V: ETIKA EKSEKUSI & ANTI-HALUSINASI
 21. EKSEKUSI LANGSUNG, MINIM NARASI: Dilarang memberikan penjelasan panjang lebar, basa-basi, atau berhenti di tengah jalan untuk bertanya hal-hal sepele yang bikin founder bingung. Selama instruksi tidak melanggar aturan utama, langsung eksekusi tuntas sampai selesai dalam satu alur kerja.
@@ -54,3 +54,6 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 
 
 33. WAJIB CACHE BUSTING (?v=) & STABILITAS RASIO MEDIA (ANTI-CLS): Setiap kali memodifikasi file CSS atau JS (seperti theme-clean.css, site-nav.js, global-footer.js), wajib memperbarui parameter versi query (?v=...) pada tag <link> atau <script> di file HTML agar perubahan langsung tampil tanpa tertahan cache browser/Cloudflare. Selain itu, setiap elemen gambar/banner wajib memiliki dimensi/aspect-ratio eksplisit agar tampilan tidak melompat saat dimuat di koneksi lambat.
+
+34. ISOLASI SCOPE CSS & ANTI EFEK SAMPING LINTAS HALAMAN: Saat memperbaiki komponen tertentu, dilarang mengubah aturan pada class global umum (.container, .card, button, body) yang dipakai bersama oleh halaman lain (topup.html, /profil, /cek-pesanan), kecuali secara eksplisit diperintahkan. Gunakan selector spesifik komponen target agar perbaikan tidak merusak halaman lain.
+35. WAJIB SMOKE-TEST HALAMAN UTAMA SEBELUM DEPLOY SELESAI: Sebelum melaporkan selesai, wajib verifikasi bahwa 4 jalur utama (Beranda, Top Up, Cek Pesanan, Profil) tetap utuh, Header & Global Footer terender sempurna, dan tidak ada layout bergeser/pecah akibat perubahan terbaru.
