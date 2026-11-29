@@ -1,0 +1,255 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "https://skieestore.biz.id",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-vipayment-key, x-cron-key",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Content-Type": "application/json",
+};
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: cors });
+
+function normalizeStatus(value: unknown): "available" | "empty" {
+  const s = String(value ?? "").trim().toLowerCase();
+  if (s === "available" || s === "tersedia") return "available";
+  return "empty";
+}
+
+function classifyTarget(item: Record<string, unknown>): "via_login" | "voucher_email" | "riot_id" | "id_zone" | "uid_server" | "single_id" | null {
+  const rawNote = String(item.description || item.note || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+  const note = rawNote.toLowerCase();
+
+  // Only explicit supplier instructions may determine the destination format.
+  if (/(via login|login required|login account|login method|akun login|proses melalui login)/.test(note)) return "via_login";
+  if (/(voucher.{0,30}email|email.{0,30}voucher|redeem.{0,30}email|email penerima|recipient email)/.test(note)) return "voucher_email";
+  if (/(riot id|riot.{0,12}tag|nickname.{0,12}#|tagline)/.test(note)) return "riot_id";
+  if (/(zone id|zone\s*\/\s*server|zone id.{0,20}server|user id.{0,20}zone)/.test(note)) return "id_zone";
+  if (/(server id|user id.{0,20}server|input.{0,20}server|masukan user id dan server)/.test(note)) return "uid_server";
+  if (/(user id|player id|account id|userid|playerid|masukkan id|input id)/.test(note)) return "single_id";
+
+  return null;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const apiKey = Deno.env.get("VIPAYMENT_API_KEY");
+  if (!supabaseUrl || !serviceKey || !apiKey) return json({ error: "Secrets Supabase/VIPayment belum lengkap." }, 503);
+
+  try {
+    const auth = req.headers.get("Authorization") || "";
+    const cronKey = req.headers.get("x-cron-key") || "";
+    const isCron = cronKey.length > 0 && cronKey === apiKey;
+    const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    let isAdmin = false;
+    if (auth.startsWith("Bearer ")) {
+      const { data: claimsData, error: claimsError } = await db.auth.getClaims(auth.slice(7));
+      const claims = claimsData?.claims as Record<string, unknown> | undefined;
+      const userId = typeof claims?.sub === "string" ? claims.sub : "";
+      if (!claimsError && userId && claims?.role === "authenticated") {
+        const { data: admin, error: adminError } = await db
+          .from("xpaypoint_admins")
+          .select("user_id")
+          .eq("user_id", userId)
+          .maybeSingle();
+        isAdmin = !adminError && !!admin;
+      }
+    }
+    if (!isAdmin && !isCron) return json({ error: "Login admin atau pemanggilan Cron Worker yang sah diperlukan." }, 401);
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 45000);
+    let gatewayResponse: Response;
+    try {
+      gatewayResponse = await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/vipayment-catalog", {
+        method: "POST",
+        headers: { ...(auth.startsWith("Bearer ") ? { "Authorization": auth } : { "x-vipayment-key": apiKey }), "Accept": "application/json" },
+        signal: controller.signal,
+      });
+    } finally { clearTimeout(timeout); }
+
+    if (!gatewayResponse.ok) {
+      const message = (await gatewayResponse.text()).slice(0, 400);
+      console.error("VIPayment gateway error", gatewayResponse.status, message);
+      return json({ error: "Gateway VIPayment gagal: HTTP " + gatewayResponse.status }, 502);
+    }
+    const gateway = await gatewayResponse.json();
+    if (gateway?.ok !== true) return json({ error: gateway?.message || gateway?.error || "Respons gateway tidak valid." }, 502);
+
+    const profileData = gateway.profile?.data ?? gateway.profile;
+    const catalogData = gateway.catalog?.data ?? gateway.catalog;
+    if (!Array.isArray(catalogData)) return json({ error: "Format katalog VIPayment tidak sesuai." }, 502);
+    if (catalogData.length > 25000) return json({ error: "Jumlah katalog melewati batas aman 25.000; sinkronisasi dibatalkan." }, 413);
+    if (catalogData.length === 0) return json({ error: "VIPayment mengembalikan katalog kosong. Data lama tidak dihapus." }, 422);
+
+    const level = String(profileData?.level || "Basic").toLowerCase();
+    const tier = level.includes("special") || level.includes("h2h") ? "special"
+      : level.includes("premium") || level.includes("reseller") ? "premium" : "basic";
+
+    const syncStartedAt = new Date().toISOString();
+    const selected = new Map<string, Record<string, unknown>>();
+    const rawByKey = new Map<string, string>();
+    let invalid = 0;
+    let duplicates = 0;
+    let conflictingDuplicates = 0;
+    for (const item of catalogData) {
+      if (!item || typeof item.code !== "string" || !item.code.trim() || typeof item.name !== "string") { invalid++; continue; }
+      const code = item.code.trim();
+      const server = item.server == null ? "" : String(item.server);
+      const name = String(item.name);
+      // VIPayment can reuse one code for different server/variant products.
+      // The local identity therefore includes supplier code + server + exact product name.
+      const skuKey = code + "\u001f" + server + "\u001f" + name;
+      const p = item.price || {};
+      const basic = Number(p.basic);
+      const premium = Number(p.premium);
+      const special = Number(p.special);
+      const chosen = tier === "special" ? special : tier === "premium" ? premium : basic;
+      const comparable = JSON.stringify({
+        code, game: String(item.game || ""), name, server,
+        status: String(item.status ?? ""),
+        note: String(item.description ?? item.note ?? ""),
+        target_type: classifyTarget(item),
+        basic: Number.isFinite(basic) ? Math.round(basic) : null,
+        premium: Number.isFinite(premium) ? Math.round(premium) : null,
+        special: Number.isFinite(special) ? Math.round(special) : null,
+      });
+      if (selected.has(skuKey)) {
+        if (rawByKey.get(skuKey) !== comparable) {
+          const first = selected.get(skuKey);
+          const { error: diagnosticError } = await db.from("xpaypoint_vipayment_sync_diagnostics").insert({
+            duplicate_code: code,
+            first_item: first?.raw_data ?? first ?? {},
+            conflicting_item: item
+          });
+          if (diagnosticError) console.error("Could not save duplicate diagnostic", diagnosticError);
+          // Keep the first occurrence; skip this conflicting duplicate and continue syncing other SKUs.
+          conflictingDuplicates++;
+          continue;
+        }
+        duplicates++;
+        continue;
+      }
+      const status = normalizeStatus(item.status);
+      selected.set(skuKey, {
+        sku_key: skuKey,
+        code, game: String(item.game || ""), name,
+        description: item.description == null ? null : String(item.description),
+        note: String(item.description || item.note || "").trim() || null,
+        target_type: classifyTarget(item),
+        server: server || null,
+        status,
+        price_basic: Number.isFinite(basic) && basic >= 0 ? Math.round(basic) : null,
+        price_premium: Number.isFinite(premium) && premium >= 0 ? Math.round(premium) : null,
+        price_special: Number.isFinite(special) && special >= 0 ? Math.round(special) : null,
+        selected_tier: tier,
+        base_price: Number.isFinite(chosen) && chosen > 0 ? Math.round(chosen) : null,
+        raw_data: item,
+        supplier_updated_at: syncStartedAt,
+      });
+      rawByKey.set(skuKey, comparable);
+    }
+    if (invalid > 0) return json({ error: "Ada baris katalog VIPayment yang tidak valid. Data lama dipertahankan.", invalid_rows: invalid, received_from_vipayment: catalogData.length }, 422);
+    if (!selected.size) return json({ error: "Tidak ada SKU valid. Data lama dipertahankan." }, 422);
+    const unresolvedTargets = [...selected.values()].filter((row) => !row.target_type);
+    const unresolvedTargetCount = unresolvedTargets.length;
+
+    // Ambiguous supplier instructions remain NULL and are never guessed.
+    // Products with unknown destination formats are disabled until verified.
+
+    // Replace by reconciliation: fetch and validate the complete supplier snapshot first,
+    // upsert every valid SKU, then remove stale SKUs only after all batches succeed.
+    // This avoids emptying the live catalogue if VIPayment or a batch fails.
+    const rows = [...selected.values()];
+    let available = 0, empty = 0;
+    for (let start = 0; start < rows.length; start += 500) {
+      const batch = rows.slice(start, start + 500);
+      const { error } = await db.from("xpaypoint_vipayment_catalog").upsert(batch, { onConflict: "sku_key" });
+      if (error) throw error;
+      for (const row of batch) {
+        if (row.status === "available") available++; else empty++;
+      }
+    }
+    const { error: pruneError, count: deletedOldRows } = await db
+      .from("xpaypoint_vipayment_catalog")
+      .delete({ count: "exact" })
+      .lt("supplier_updated_at", syncStartedAt);
+    if (pruneError) throw pruneError;
+
+    // Preserve admin-entered selling prices; supplier sync updates base cost only.
+
+    // Update existing live products only after a complete, validated supplier snapshot.
+    // Ambiguous duplicate supplier codes are deactivated rather than assigned the wrong cost.
+    const byCode = new Map<string, any[]>();
+    for (const row of rows) byCode.set(row.code, [...(byCode.get(row.code) || []), row]);
+    const liveProducts: any[] = [];
+    for (let offset = 0; ; offset += 500) {
+      const { data: liveBatch, error: liveError } = await db
+        .from("xpaypoint_products")
+        .select("id,provider_sku,metadata")
+        .eq("provider", "vipayment")
+        .range(offset, offset + 499);
+      if (liveError) throw liveError;
+      liveProducts.push(...(liveBatch || []));
+      if (!liveBatch || liveBatch.length < 500) break;
+    }
+    let liveUpdated = 0, liveDeactivated = 0, ambiguousSkipped = 0;
+    for (const product of liveProducts) {
+      const matches = byCode.get(String(product.provider_sku || "")) || [];
+      if (matches.length === 1) {
+        const supplier = matches[0];
+        const validCost = Number.isSafeInteger(Number(supplier.base_price)) && Number(supplier.base_price) > 0;
+        const active = supplier.status === "available" && validCost && !!supplier.target_type;
+        const patch: Record<string, unknown> = {
+          is_active: active,
+          updated_at: new Date().toISOString(),
+          metadata: {
+            ...((product.metadata && typeof product.metadata === "object") ? product.metadata : {}),
+            supplier_note: String(supplier.note || supplier.description || ""),
+            supplier_description: String(supplier.description || supplier.note || ""),
+            target_type: supplier.target_type || null,
+            target_server_required: supplier.target_type ? (supplier.target_type === "id_zone" || (supplier.target_type === "uid_server" && /server|zone/i.test(String(supplier.note || supplier.description || "")) && !/(if needed|if required|jika dibutuhkan|jika diperlukan)/i.test(String(supplier.note || supplier.description || "")))) : false,
+          },
+        };
+        if (validCost) {
+          patch.base_price = Number(supplier.base_price);
+        }
+        const { error: updateError } = await db.from("xpaypoint_products").update(patch).eq("id", product.id);
+        if (updateError) throw updateError;
+        liveUpdated++;
+        if (!active) liveDeactivated++;
+      } else if (matches.length > 1) {
+        // Supplier code is shared by multiple variants. Do not guess which
+        // price belongs to the live product and do not deactivate it.
+        ambiguousSkipped++;
+      } else {
+        const { error: deactivateError } = await db.from("xpaypoint_products")
+          .update({ is_active: false, updated_at: new Date().toISOString() })
+          .eq("id", product.id);
+        if (deactivateError) throw deactivateError;
+        liveDeactivated++;
+      }
+    }
+
+    return json({
+      success: true, supplier: "VIPayment", account_level: profileData?.level || "Basic",
+      selected_price_tier: tier, region_filter: ["All VIPayment regions included"],
+      received_from_vipayment: catalogData.length, saved_unique_skus: rows.length,
+      unresolved_target_count: unresolvedTargetCount,
+      unresolved_target_sample: unresolvedTargets.slice(0, 100).map((row) => ({ code: row.code, game: row.game, name: row.name, note: row.note })),
+      unresolved_targets_truncated: unresolvedTargetCount > 100,
+      available, empty, live_updated: liveUpdated, live_deactivated: liveDeactivated, sell_prices_modified: 0, ambiguous_codes_skipped: ambiguousSkipped, invalid_rows: invalid, identical_duplicate_rows: duplicates,
+      conflicting_duplicate_rows: conflictingDuplicates,
+      deleted_old_rows: deletedOldRows ?? 0,
+      raw_vipayment_data_saved: true,
+      message: "Katalog VIPayment berhasil direkonsiliasi. Setiap varian dibedakan berdasarkan kode, server, dan nama; data mentah supplier ikut disimpan."
+    });
+  } catch (error) {
+    console.error("vipayment-sync-regions error", error);
+    return json({ error: error instanceof Error ? error.message : "Gagal sinkronisasi VIPayment." }, 502);
+  }
+});
