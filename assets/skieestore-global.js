@@ -503,3 +503,33 @@ document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().g
 })();
 
 })();
+
+(function(){
+ const root=document.getElementById("regionCheckPage");
+ if(!root)return;
+ const $=id=>document.getElementById(id);
+ const form=$("regionCheckForm"),game=$("regionGame"),target=$("regionPlayerId"),additional=$("regionAdditionalTarget"),button=$("regionCheckButton"),result=$("regionCheckResult");
+ const gameCodes={"mobile-legends":"mobile-legends","free-fire":"free-fire","free-fire-max":"free-fire","pubg-mobile":"pubgm"};
+ const countryNames={SG:"Singapura",MY:"Malaysia",PH:"Filipina",TH:"Thailand",VN:"Vietnam",BR:"Brasil",US:"Amerika Serikat",JP:"Jepang",KR:"Korea Selatan",TW:"Taiwan",HK:"Hong Kong",MO:"Makau",IN:"India",TR:"Turki",RU:"Rusia"};
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const code=gameCodes[game.value],player=target.value.trim(),extra=additional.value.trim();
+  if(!code||!player){result.hidden=false;result.className="region-check-result error";result.textContent="Pilih game dan masukkan User ID terlebih dahulu.";return;}
+  button.disabled=true;button.textContent="MEMERIKSA…";result.hidden=false;result.className="region-check-result loading";result.textContent="Sedang mengecek nickname dan region akun…";
+  try{
+   const response=await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/api/cek-nickname",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,target:player,additional_target:extra})});
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok||!payload.ok||!payload.nickname)throw new Error(payload.error||"Nickname tidak ditemukan. Periksa kembali User ID.");
+   const country=payload.country||payload.data?.country||null;
+   const countryCode=String((country&&typeof country==="object"?country.code:"")||payload.country_code||payload.region_code||payload.data?.country_code||payload.data?.region_code||"").trim().toUpperCase();
+   const countryName=String((country&&typeof country==="object"?country.name:"")||(typeof country==="string"?country:"")||payload.region||payload.region_name||payload.data?.region||payload.data?.region_name||payload.data?.country_name||payload.data?.server_region||payload.data?.area||"").trim();
+   const upper=countryName.toUpperCase(),indo=countryCode==="ID"||countryCode==="IDN"||/^(ID|IDN|INDONESIA|INDONESIA SERVER|INDONESIAN)$/.test(upper)||/INDONESIA/.test(upper),global=countryCode==="GLOBAL"||/GLOBAL|INTERNATIONAL|WORLDWIDE/.test(upper);
+   const region=countryName||countryCode,regionLabel=indo?"Indonesia 🇮🇩":global?"Global 🌐":(countryNames[countryCode]||region||"Tidak tersedia");
+   result.className="region-check-result success";
+   result.innerHTML='<div class="region-check-success-title">✓ Data akun ditemukan</div><div class="region-check-data"><span>Game</span><strong></strong></div><div class="region-check-data"><span>Nickname</span><strong></strong></div><div class="region-check-data"><span>Region</span><strong></strong></div>';
+   const values=result.querySelectorAll(".region-check-data strong");
+   values[0].textContent=game.options[game.selectedIndex].text;values[1].textContent=String(payload.nickname).trim();values[2].textContent=region?regionLabel:"Informasi region tidak diberikan oleh layanan pengecekan.";
+  }catch(error){result.className="region-check-result error";result.textContent="✕ "+(error.message||"Gagal mengecek region. Coba lagi.");}
+  finally{button.disabled=false;button.textContent="CEK REGION SEKARANG";}
+ });
+})();
