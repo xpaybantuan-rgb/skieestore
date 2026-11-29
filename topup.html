@@ -675,7 +675,7 @@ async function loadTopupBanners(){
  const safeImage=value=>{const valueText=String(value||"").trim();if(valueText.startsWith("/")&&!valueText.startsWith("//"))return valueText;try{const url=new URL(valueText);if(url.protocol==="https:")return url.href;}catch(error){}return "";};
  try{
   const rows=await api("site_banners?select=id,title,image_url,target_url,aspect_ratio,sort_order&is_active=eq.true&order=sort_order.asc,created_at.desc");
-  const slides=rows.filter(row=>{if(!safeImage(row.image_url))return false;try{const target=new URL(String(row.target_url||"/topup"),location.origin);return target.origin===location.origin&&target.pathname.replace(/\\/+$/,"") === "/topup";}catch(error){return false;}});
+  const slides=rows.filter(row=>{if(!safeImage(row.image_url))return false;try{const target=new URL(String(row.target_url||"/topup"),location.origin);return target.origin===location.origin&&(target.pathname==="/topup"||target.pathname==="/topup/");}catch(error){return false;}});
   if(!slides.length){section.hidden=true;return;}
   banner.classList.toggle("ratio-wide",slides[0].aspect_ratio==="2:1");
   let active=0,timer=null,startX=0,startY=0;
