@@ -7,7 +7,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#ffffff;--surface:#fff;--surfac
 .chat-fab svg{width:31px;height:31px;display:block}
 .chat-footer{flex:0 0 auto;text-align:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));font-size:9px}.chat-panel{position:fixed;inset:0;z-index:99999;width:100%;height:100vh;height:100dvh;min-height:0;max-width:none;max-height:none;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 /* Keep the chat chrome pinned when Android opens its keyboard */
-.chat-panel.keyboard-aware{inset:auto 0 auto 0;top:var(--chat-vv-top,0px);height:var(--chat-vv-height,100dvh);}
+.chat-panel.keyboard-aware{inset:auto 0 auto 0;top:var(--chat-vv-top,0px);height:var(--chat-vv-height,100vh);max-height:var(--chat-vv-height,100vh);min-height:0;display:flex;flex-direction:column;}
 .chat-head, .chat-toolbar, .chat-compose{flex:0 0 auto;position:relative;z-index:2}
 .chat-messages{flex:1 1 0;height:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;overflow-anchor:none;scroll-behavior:auto}
 .chat-typing{flex:0 0 auto}
@@ -35,7 +35,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#ffffff;--surface:#fff;--surfac
 .chat-bubble.bot{align-self:flex-start}
 .chat-bubble a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.chat-bubble.user a{text-decoration:underline}.chat-bubble.user{align-self:flex-end}
 .chat-typing{font-size:10px;padding:0 17px 9px}
-.chat-compose{flex:none;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px}
+.chat-compose{flex:0 0 auto;padding:12px 14px max(10px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px}
 .chat-compose textarea{flex:1;min-width:0;resize:none;height:44px;min-height:44px;max-height:132px;overflow-y:auto;padding:12px 14px;font:500 16px/1.5 Inter,sans-serif}
 .chat-compose textarea.expanded{position:fixed;z-index:100002;left:4vw;top:12vh;width:92vw;height:68vh!important;max-height:68vh;min-height:68vh;padding:18px;font-size:16px}
 .chat-compose .chat-compose-btn{width:42px;height:42px;flex:none;font-size:19px;display:grid;place-items:center;cursor:pointer}
@@ -48,7 +48,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#ffffff;--surface:#fff;--surfac
 @media(min-width:1200px){.container{width:min(1220px,calc(100% - 64px))}.hero{padding-top:46px}.section{padding:36px 0}.product-grid{gap:14px}}
 @media(min-width:621px) and (max-width:900px){.headrow{gap:12px}.brand{font-size:19px}.nav{gap:1px;padding:4px}.nav a{padding:9px 10px;font-size:10px}.container{width:calc(100% - 32px)}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.hero-card{min-height:0}.hero h1{font-size:clamp(32px,9vw,42px);letter-spacing:-1.2px}.hero-cta .btn{flex:1;text-align:center;min-height:46px;display:flex;align-items:center;justify-content:center}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product{min-width:0}.bottomnav{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.bottomnav a{min-height:42px}.chat-fab{bottom:calc(78px + env(safe-area-inset-bottom))!important}.chat-panel{height:100dvh!important;max-height:100dvh!important}}
-@media(max-width:620px){.chat-panel.keyboard-aware{top:var(--chat-vv-top,0px)!important;height:var(--chat-vv-height,100dvh)!important;max-height:var(--chat-vv-height,100dvh)!important}}
+@media(max-width:620px){.chat-panel.keyboard-aware{top:var(--chat-vv-top,100vh);height:var(--chat-vv-height,100vh);max-height:var(--chat-vv-height,100vh);min-height:0;display:flex;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*, *::before, *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Lapakgaming-inspired light palette */
