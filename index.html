@@ -135,6 +135,7 @@
 </div></header>
 <div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gameSearch" type="search" placeholder="Cari nama game..." autocomplete="off" aria-label="Cari game" aria-controls="searchSuggestions" aria-expanded="false"></label><div class="search-suggestions" id="searchSuggestions" hidden></div></div></div>
 <main>
+<section class="home-banner-section" id="homeBannerSection" hidden><div class="home-banner-wrap"><div class="home-banner" id="homeBanner"><div class="home-banner-track" id="homeBannerTrack"></div><button class="home-banner-arrow prev" id="homeBannerPrev" type="button" aria-label="Banner sebelumnya">‹</button><button class="home-banner-arrow next" id="homeBannerNext" type="button" aria-label="Banner berikutnya">›</button></div><div class="home-banner-dots" id="homeBannerDots" hidden></div></div></section>
 <section class="section flash-sale-section" id="flashSaleSection" hidden><div class="container"><div class="flash-sale-head"><div><div class="kicker">⚡ PROMO WAKTU TERBATAS</div><h2>FLASH SALE</h2><p class="sub">Harga promo aktif dari Admin SKIEESTORE.</p></div><a class="btn btn-outline" href="/topup">Lihat semua</a></div><div class="flash-sale-grid" id="flashSaleGrid"></div></div></section>
 <section class="section" id="games"><div class="container">
 <div class="section-head"><div><div class="kicker">Pilih permainanmu</div><h2>Jelajahi Games</h2><p class="sub">Katalog game yang tersedia di sistem SKIEESTORE.</p></div>
@@ -358,6 +359,26 @@ function renderProducts(){if(!activeGame)return;const q=$("productSearch").value
 function selectGame(id){const game=games.find(g=>g.id===id);if(!game)return;location.href="/topup?game="+encodeURIComponent(game.id)}
 
 
+async function loadHomeBanners(){
+ const section=$("homeBannerSection"),banner=$("homeBanner"),track=$("homeBannerTrack"),dots=$("homeBannerDots");
+ if(!section||!banner||!track||!dots)return;
+ try{
+  const rows=await api("site_banners?select=id,title,image_url,target_url,aspect_ratio,sort_order&is_active=eq.true&order=sort_order.asc,created_at.desc");
+  const slides=rows.filter(row=>{if(!row.image_url)return false;try{const image=new URL(String(row.image_url),location.origin);if(image.protocol!=="https:"&&image.origin!==location.origin)return false;const target=new URL(String(row.target_url||"/"),location.origin);return target.origin===location.origin&&target.pathname.replace(/\\/+$/,"")==="";}catch(error){return false;}});
+  if(!slides.length){section.hidden=true;return;}
+  let active=0,timer=null,startX=0,startY=0;
+  track.innerHTML=slides.map((row,index)=>'<a class="home-banner-slide '+(row.aspect_ratio==="2:1"?"ratio-wide":"")+'" href="/"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" loading="'+(index===0?"eager":"lazy")+'" decoding="async"></a>').join("");
+  dots.innerHTML=slides.map((row,index)=>'<button type="button" data-home-dot="'+index+'" aria-label="Banner '+(index+1)+'" class="'+(index===0?"active":"")+'"></button>').join("");
+  const show=index=>{active=(index+slides.length)%slides.length;track.style.transform="translate3d(-"+(active*100)+"%,0,0)";dots.querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===active));};
+  const restart=()=>{if(timer)clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show(active+1),5000);};
+  const multiple=slides.length>1;$("homeBannerPrev").hidden=!multiple;$("homeBannerNext").hidden=!multiple;dots.hidden=!multiple;
+  $("homeBannerPrev").onclick=()=>{show(active-1);restart();};$("homeBannerNext").onclick=()=>{show(active+1);restart();};
+  dots.onclick=event=>{const button=event.target.closest("[data-home-dot]");if(button){show(Number(button.dataset.homeDot));restart();}};
+  banner.addEventListener("touchstart",event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY;},{passive:true});
+  banner.addEventListener("touchend",event=>{const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart();}},{passive:true});
+  section.hidden=false;show(0);restart();
+ }catch(error){console.warn("Banner Beranda gagal dimuat:",error);section.hidden=true;}
+}
 async function loadFlashSales(){
  try{
   const now=new Date().toISOString(),sales=await api("xpaypoint_flash_sales?select=id,product_id,promo_price,starts_at,ends_at&is_active=eq.true&starts_at=lte."+encodeURIComponent(now)+"&ends_at=gt."+encodeURIComponent(now)+"&order=ends_at.asc");
@@ -387,7 +408,7 @@ async function init(){
  }
 }
 // Start game catalog before optional chat initialization so chat errors cannot block the catalog.
-init().then(loadFlashSales);
+init().then(loadFlashSales);loadHomeBanners();
 function renderSearchSuggestions(){const q=$("gameSearch").value.trim().toLowerCase(),box=$("searchSuggestions");if(!q){box.hidden=true;box.innerHTML="";$("gameSearch").setAttribute("aria-expanded","false");return}const matches=games.filter(g=>g.name.toLowerCase().includes(q)).slice(0,12);box.innerHTML=matches.length?matches.map(g=>'<button type="button" class="search-suggestion" data-search-game="'+g.id+'">'+(g.image_url?'<img loading="lazy" src="'+safe(g.image_url)+'" alt="">':'<span class="search-suggestion-art"></span>')+'<span class="search-suggestion-copy"><strong>'+safe(g.name)+'</strong><small>'+safe(g.category||"Game")+' · Klik untuk top up</small></span></button>').join(""):'<div class="search-suggestion-empty">Game tidak ditemukan.</div>';box.hidden=false;$("gameSearch").setAttribute("aria-expanded","true");box.querySelectorAll("[data-search-game]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.searchGame;box.hidden=true;$("headerSearchPanel").hidden=true;$("headerSearchToggle").setAttribute("aria-expanded","false");selectGame(id)}))}
 $("gameSearch").addEventListener("input",renderSearchSuggestions);
 $("headerSearchPanel").addEventListener("click",e=>{if(e.target.closest("[data-search-game]"))return});
@@ -404,7 +425,7 @@ document.documentElement.dataset.theme="light";localStorage.removeItem("xp-theme
 </script>
 
 <script>document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().getFullYear());</script>
-<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=4">
+<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=5">
 
 
 <script id="skiee-production-text-hotfix-v2">
