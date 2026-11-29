@@ -12,16 +12,21 @@ alter table public.xpaypoint_vipayment_catalog
 update public.xpaypoint_vipayment_catalog
 set note = coalesce(note, description, raw_data->>'description'),
     target_type = case
-      when lower(coalesce(game,'')) like '%voucher%'
-        or lower(coalesce(description, raw_data->>'description','')) ~ '(voucher.*email|email.*voucher|redeem.*email)' then 'voucher_email'
       when lower(coalesce(game,'')) like '%valorant%'
         or lower(coalesce(game,'')) like '%riot%'
-        or lower(coalesce(description, raw_data->>'description','')) ~ '(riot id|nickname.{0,12}#|tagline)' then 'riot_id'
-      when lower(coalesce(description, raw_data->>'description','')) ~ '(via login|login required|login account|login method|akun login)' then 'via_login'
+        or lower(coalesce(description, raw_data->>'description','')) ~ '(riot id|nickname.{0,12}#|tagline)'
+        then 'riot_id'
       when lower(coalesce(game,'')) like '%magic chess%'
         or lower(coalesce(game,'')) like '%mobile legends%'
-        or lower(coalesce(description, raw_data->>'description','')) ~ '(zone id|zone/server|user id and server|input user id and server)' then 'id_zone'
-      when lower(coalesce(description, raw_data->>'description','')) ~ '(server id|server/region|user id.{0,20}server|input.{0,20}server)' then 'uid_server'
+        or lower(coalesce(description, raw_data->>'description','')) ~ '(zone id|zone/server|user id and server|input user id and server)'
+        then 'id_zone'
+      when lower(coalesce(description, raw_data->>'description','')) ~ '(via login|login required|login account|login method|akun login)'
+        then 'via_login'
+      when lower(coalesce(game,'')) like '%voucher%'
+        or lower(coalesce(description, raw_data->>'description','')) ~ '(voucher.*email|email.*voucher|redeem.*email)'
+        then 'voucher_email'
+      when lower(coalesce(description, raw_data->>'description','')) ~ '(server id|server/region|user id.{0,20}server|input.{0,20}server)'
+        then 'uid_server'
       else 'single_id'
     end;
 
