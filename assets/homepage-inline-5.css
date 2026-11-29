@@ -156,7 +156,7 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 /* Admin-managed Beranda banners: only target_url root banners render here. */
 .home-banner-section{padding:18px 16px 8px;background:transparent}
 .home-banner-wrap{width:min(1120px,100%);margin:0 auto}
-.home-banner{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:16/9;background:#E2E8F0}
+.home-banner{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:16/9;min-height:140px;background:#E2E8F0}
 .home-banner-track{display:flex;width:100%;height:100%;transition:transform .35s ease;will-change:transform}
 .home-banner-slide{display:block;position:relative;flex:0 0 100%;height:100%;overflow:hidden}
 .home-banner-slide img{display:block;width:100%;height:100%;object-fit:cover}
@@ -164,5 +164,5 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 .home-banner-dots{display:flex;justify-content:center;gap:7px;padding:10px 0 0}
 .home-banner-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#CBD5E1}
 .home-banner-dots button.active{width:20px;background:#2563EB}
-@media(min-width:761px){.home-banner{aspect-ratio:2.5/1}.home-banner-slide.ratio-wide{aspect-ratio:2.5/1}}
+@media(min-width:761px){.home-banner{aspect-ratio:2.5/1;min-height:180px}.home-banner-slide.ratio-wide{aspect-ratio:2.5/1}}
 @media(max-width:760px){.home-banner-section{padding:12px 12px 4px}.home-banner{border-radius:12px}}
