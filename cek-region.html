@@ -26,16 +26,16 @@
  <section class="region-check-hero"><div class="region-check-icon" aria-hidden="true">🪩</div><h1>CEK REGION AKUN</h1><p>Cek nickname dan region akun game sebelum melakukan top up.</p></section>
  <section class="region-check-card" aria-label="Form cek region">
   <form id="regionCheckForm">
-   <div class="region-check-field"><label for="regionGame">Pilih Game</label><select id="regionGame" required><option value="">Pilih game yang didukung</option><option value="mobile-legends">Mobile Legends</option><option value="free-fire">Free Fire</option><option value="free-fire-max">Free Fire MAX</option><option value="pubg-mobile">PUBG Mobile</option><option value="valorant">Valorant</option><option value="honor-of-kings">Honor of Kings</option></select></div>
-   <div class="region-check-field"><label for="regionPlayerId">User ID / Player ID / Nickname</label><input id="regionPlayerId" type="text" inputmode="text" autocomplete="off" placeholder="Masukkan ID akun game" required></div>
-   <div class="region-check-field" id="regionAdditionalField" hidden><label for="regionAdditionalTarget">Zone ID</label><input id="regionAdditionalTarget" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan Zone ID Mobile Legends"><span class="region-check-hint">Wajib diisi untuk Mobile Legends.</span></div>
+   <div class="region-check-field"><label for="regionGame">Pilih Game</label><select id="regionGame" required><option value="">Pilih game yang didukung</option><option value="mobile-legends">Mobile Legends</option><option value="free-fire">Free Fire / Free Fire MAX</option><option value="pubg-mobile">PUBG Mobile</option><option value="magic-chess-go-go">Magic Chess: Go Go</option><option value="valorant">Valorant</option></select></div>
+   <div class="region-check-field"><label for="regionPlayerId" id="regionPlayerLabel">User ID / Player ID</label><input id="regionPlayerId" type="text" inputmode="text" autocomplete="off" placeholder="Masukkan ID akun game" required></div>
+   <div class="region-check-field" id="regionAdditionalField" hidden><label for="regionAdditionalTarget">Zone ID</label><input id="regionAdditionalTarget" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan Zone ID Mobile Legends"><span class="region-check-hint" id="regionAdditionalHint">Wajib diisi untuk Mobile Legends.</span></div>
    <button class="region-check-submit" id="regionCheckButton" type="submit">CEK REGION SEKARANG</button>
    <div class="region-check-result" id="regionCheckResult" role="status" aria-live="polite" hidden></div>
-  </form><p class="region-check-supported">Region Free Fire, Free Fire MAX, dan Valorant diperiksa melalui sumber region masing-masing. PUBG Mobile dan Honor of Kings menggunakan region Global.</p>
+  </form><p class="region-check-supported">Nickname Free Fire dan Valorant diperiksa melalui sumber masing-masing. Mobile Legends memiliki pemeriksaan region. PUBG Mobile dan MCGG menampilkan region hanya jika disediakan oleh provider.</p>
  </section>
 </main>
 <script src="/assets/global-assistant.js?v=20261129-vv-fix-2" defer></script>
-<script src="/assets/skieestore-global.js?v=20261129-six-game-2" defer></script>
+<script src="/assets/skieestore-global.js?v=20261130-five-game-1" defer></script>
 <script src="/assets/site-nav.js?v=20261129-region-page-2" defer></script>
 <script src="/assets/global-footer.js?v=20261130-clean-links-2" defer></script>
 </body></html>
