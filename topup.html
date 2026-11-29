@@ -677,6 +677,7 @@ async function loadTopupBanners(){
   const rows=await api("site_banners?select=id,title,image_url,target_url,aspect_ratio,sort_order&is_active=eq.true&order=sort_order.asc,created_at.desc");
   const slides=rows.filter(row=>safeImage(row.image_url));
   if(!slides.length){section.hidden=true;return;}
+  banner.classList.toggle("ratio-wide",slides[0].aspect_ratio==="2:1");
   let active=0,timer=null,startX=0,startY=0;
   track.innerHTML=slides.map((row,index)=>'<a class="topup-banner-slide '+(row.aspect_ratio==="2:1"?"ratio-wide":"")+'" href="'+safe(safeHref(row.target_url))+'"><img src="'+safe(safeImage(row.image_url))+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" loading="'+(index===0?"eager":"lazy")+'" fetchpriority="'+(index===0?"high":"auto")+'" decoding="async"></a>').join("");
   dots.innerHTML=slides.map((row,index)=>'<button type="button" data-topup-dot="'+index+'" aria-label="Banner '+(index+1)+'" class="'+(index===0?"active":"")+'"></button>').join("");
