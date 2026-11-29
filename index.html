@@ -368,16 +368,42 @@ async function loadHomeBanners(){
   const rows=await api("site_banners?select=id,title,image_url,target_url,placement,aspect_ratio,sort_order&is_active=eq.true&placement=eq.home&order=sort_order.asc,created_at.desc");
   const slides=rows.filter(row=>{if(!row.image_url)return false;try{const image=new URL(String(row.image_url),location.origin);return (image.protocol==="https:"||image.origin===location.origin)&&image.username===""&&image.password==="";}catch(error){return false;}});
   if(!slides.length)return;
-  let active=0,timer=null,startX=0,startY=0;
-  track.innerHTML=slides.map((row,index)=>{let href="/";try{const target=new URL(String(row.target_url||"/"),location.origin);if(target.origin===location.origin)href=target.pathname+target.search+target.hash;}catch(error){}const wide=row.aspect_ratio==="2:1";return '<a class="home-banner-slide '+(wide?"ratio-wide":"")+'" href="'+safe(href)+'"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" width="1600" height="'+(wide?"800":"900")+'" loading="'+(index===0?"eager":"lazy")+'" fetchpriority="'+(index===0?"high":"auto")+'" decoding="'+(index===0?"sync":"async")+'"></a>';}).join("");
-  dots.innerHTML=slides.map((row,index)=>'<button type="button" data-home-dot="'+index+'" aria-label="Banner '+(index+1)+'" class="'+(index===0?"active":"")+'"></button>').join("");
-  const show=index=>{active=(index+slides.length)%slides.length;track.style.transform="translate3d(-"+(active*100)+"%,0,0)";dots.querySelectorAll("button").forEach((button,i)=>button.classList.toggle("active",i===active));};
-  const restart=()=>{if(timer)clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show(active+1),4000);};
+  let active=0,timer=null,pointer=null,paused=false,suppressClickUntil=0;
+  const slideWidth=100/slides.length;
+  track.innerHTML=slides.map((row,index)=>{let href="/";try{const target=new URL(String(row.target_url||"/"),location.origin);if(target.origin===location.origin)href=target.pathname+target.search+target.hash;}catch(error){}const wide=row.aspect_ratio==="2:1";return '<a class="home-banner-slide '+(wide?"ratio-wide":"")+'" href="'+safe(href)+'"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" width="1600" height="'+(wide?"800":"900")+'" loading="'+(index===0?"eager":"lazy")+'" fetchpriority="'+(index===0?"high":"auto")+'" decoding="'+(index===0?"sync":"async")+'" draggable="false"></a>';}).join("");
+  track.style.width=(slides.length*100)+"%";
+  track.querySelectorAll(".home-banner-slide").forEach(slide=>{slide.style.flex="0 0 "+slideWidth+"%";});
+  dots.innerHTML=slides.map((row,index)=>'<button type="button" data-home-dot="'+index+'" aria-label="Tampilkan banner '+(index+1)+'" aria-current="'+(index===0?"true":"false")+'" class="'+(index===0?"active":"")+'"></button>').join("");
+  const saveActive=()=>{try{sessionStorage.setItem("skiee-home-banner-index",String(active));}catch(error){}};
+  const show=index=>{
+   active=(index+slides.length)%slides.length;
+   track.style.transform="translate3d(-"+(active*slideWidth)+"%,0,0)";
+   dots.querySelectorAll("button").forEach((button,i)=>{const selected=i===active;button.classList.toggle("active",selected);button.setAttribute("aria-current",selected?"true":"false");});
+   saveActive();
+  };
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  const start=()=>{stop();if(slides.length>1&&!paused&&!document.hidden)timer=setInterval(()=>show(active+1),5000);};
+  const restart=()=>{paused=false;start();};
+  const pause=()=>{paused=true;stop();};
   const multiple=slides.length>1;dots.hidden=!multiple;
   dots.onclick=event=>{const button=event.target.closest("[data-home-dot]");if(button){show(Number(button.dataset.homeDot));restart();}};
-  banner.addEventListener("touchstart",event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY;},{passive:true});
-  banner.addEventListener("touchend",event=>{const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart();}},{passive:true});
-  section.hidden=false;show(0);restart();
+  banner.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};pause();},{passive:true});
+  banner.addEventListener("pointerup",event=>{
+   if(!pointer||pointer.id!==event.pointerId)return;
+   const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
+   pointer=null;
+   if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){show(active+(dx<0?1:-1));suppressClickUntil=Date.now()+350;}
+   restart();
+  },{passive:true});
+  banner.addEventListener("pointercancel",()=>{pointer=null;restart();},{passive:true});
+  banner.addEventListener("click",event=>{if(Date.now()<suppressClickUntil){event.preventDefault();event.stopPropagation();}},true);
+  banner.addEventListener("mouseenter",pause);
+  banner.addEventListener("mouseleave",restart);
+  banner.addEventListener("focusin",pause);
+  banner.addEventListener("focusout",event=>{if(!banner.contains(event.relatedTarget))restart();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
+  let saved=0;try{saved=Number(sessionStorage.getItem("skiee-home-banner-index"))||0;}catch(error){}
+  section.hidden=false;show(saved);start();
  }catch(error){console.warn("Banner Beranda gagal dimuat:",error);}
 }
 async function loadFlashSales(){
