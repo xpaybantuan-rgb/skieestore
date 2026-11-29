@@ -1,12 +1,12 @@
 /* Cek Pesanan — canonical tracker and history presentation */
-.panel{max-width:760px;margin:0 auto;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:none;min-width:0}
+.panel,main .panel{max-width:760px;margin:0 auto;background:#fff!important;border:1px solid #E2E8F0;border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:none;min-width:0}
 .kicker{color:#2563EB;font:700 11px Inter,sans-serif;letter-spacing:.12em}
 .panel h1{font:700 clamp(28px,4vw,36px)/1.15 'Plus Jakarta Sans',sans-serif;color:#090D16;margin:8px 0}
 .panel>.muted{font:400 14px/1.65 Inter,sans-serif;color:#475569}
 .form{display:flex;align-items:stretch;gap:10px;margin:22px 0 0}
 .form input{flex:1;min-width:0;width:100%;height:48px;border:1px solid #E2E8F0;border-radius:12px;padding:0 14px;background:#fff;color:#090D16;font:500 16px Inter,sans-serif;outline:none;text-transform:uppercase}
 .form input:focus,.pay-phone:focus{border-color:#2563EB;box-shadow:0 0 0 3px #2563EB18}
-.form button,.pay-now{min-height:48px;padding:0 20px;border:1px solid #2563EB;border-radius:12px;background:#2563EB;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.form button,.pay-now{min-height:48px;padding:0 20px;border:1px solid #2563EB;border-radius:12px;background:#2563EB!important;color:#fff!important;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .recent-orders{margin-top:28px;padding-top:22px;border-top:1px solid #E2E8F0}
 .recent-orders h2{font:700 18px 'Plus Jakarta Sans',sans-serif;color:#090D16;margin:0 0 6px}
 .recent-orders>.muted{font:400 13px/1.6 Inter,sans-serif}
