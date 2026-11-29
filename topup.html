@@ -108,7 +108,17 @@
 #gameDetailPage .product-group.open .product-group-body{display:block!important}
 #gameDetailPage .product-group-chevron{transition:transform .18s ease}
 #gameDetailPage .product-group.open .product-group-chevron{transform:rotate(180deg)}
-</style></head><body class="topup-page">
+</style>
+<style id="publisher-alignment-fix">
+/* Publisher selalu berada pada baris dan posisi yang sama di setiap kartu game. */
+#gameGrid .game-tile-copy,.game-tile-grid .game-tile-copy{display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important;min-width:0!important;min-height:58px!important;}
+#gameGrid .game-tile-copy strong,.game-tile-grid .game-tile-copy strong{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:2.5em!important;line-height:1.25!important;}
+#gameGrid .game-tile-copy small,.game-tile-grid .game-tile-copy small{display:block!important;flex:0 0 1.25em!important;min-height:1.25em!important;line-height:1.25em!important;margin-top:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+#games .gamecard .gameinfo{display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important;min-width:0!important;min-height:58px!important;}
+#games .gamecard .gameinfo strong{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:2.5em!important;line-height:1.25!important;}
+#games .gamecard .gameinfo small{display:block!important;flex:0 0 1.25em!important;min-height:1.25em!important;line-height:1.25em!important;margin-top:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+</style>
+</head><body class="topup-page">
 <div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalGameSearch" type="search" placeholder="Cari game..." autocomplete="off" aria-label="Cari game"></label><div class="topup-search-results" id="topupSearchResults" hidden></div></div></div>
 <main class="container main">
 <section class="catalog-page" id="catalogPage">
