@@ -509,7 +509,7 @@ document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().g
  if(!root)return;
  const $=id=>document.getElementById(id);
  const form=$("regionCheckForm"),game=$("regionGame"),target=$("regionPlayerId"),additional=$("regionAdditionalTarget"),button=$("regionCheckButton"),result=$("regionCheckResult");
- const gameCodes={"mobile-legends":"mobile-legends","free-fire":"free-fire","free-fire-max":"free-fire","pubg-mobile":"pubgm"};
+ const gameCodes={"mobile-legends":"mobile-legends-region"};
  const countryNames={SG:"Singapura",MY:"Malaysia",PH:"Filipina",TH:"Thailand",VN:"Vietnam",BR:"Brasil",US:"Amerika Serikat",JP:"Jepang",KR:"Korea Selatan",TW:"Taiwan",HK:"Hong Kong",MO:"Makau",IN:"India",TR:"Turki",RU:"Rusia"};
  form.addEventListener("submit",async event=>{
   event.preventDefault();
@@ -525,10 +525,12 @@ document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().g
    const countryName=String((country&&typeof country==="object"?country.name:"")||(typeof country==="string"?country:"")||payload.region||payload.region_name||payload.data?.region||payload.data?.region_name||payload.data?.country_name||payload.data?.server_region||payload.data?.area||"").trim();
    const upper=countryName.toUpperCase(),indo=countryCode==="ID"||countryCode==="IDN"||/^(ID|IDN|INDONESIA|INDONESIA SERVER|INDONESIAN)$/.test(upper)||/INDONESIA/.test(upper),global=countryCode==="GLOBAL"||/GLOBAL|INTERNATIONAL|WORLDWIDE/.test(upper);
    const region=countryName||countryCode,regionLabel=indo?"Indonesia 🇮🇩":global?"Global 🌐":(countryNames[countryCode]||region||"Tidak tersedia");
-   result.className="region-check-result success";
-   result.innerHTML='<div class="region-check-success-title">✓ Data akun ditemukan</div><div class="region-check-data"><span>Game</span><strong></strong></div><div class="region-check-data"><span>Nickname</span><strong></strong></div><div class="region-check-data"><span>Region</span><strong></strong></div>';
+   result.className=region?"region-check-result success":"region-check-result error";
+   result.innerHTML='<div class="region-check-success-title"></div><div class="region-check-data"><span>Game</span><strong></strong></div><div class="region-check-data"><span>Nickname</span><strong></strong></div><div class="region-check-data"><span>Region</span><strong></strong></div><p class="region-check-hint"></p>';
+   result.querySelector(".region-check-success-title").textContent=region?"✓ Nickname dan region berhasil ditemukan":"Nickname ditemukan, tetapi region belum tersedia";
    const values=result.querySelectorAll(".region-check-data strong");
-   values[0].textContent=game.options[game.selectedIndex].text;values[1].textContent=String(payload.nickname).trim();values[2].textContent=region?regionLabel:"Informasi region tidak diberikan oleh layanan pengecekan.";
+   values[0].textContent=game.options[game.selectedIndex].text;values[1].textContent=String(payload.nickname).trim();values[2].textContent=region?regionLabel:"Belum dikembalikan oleh VIPayment.";
+   if(!region)result.querySelector(".region-check-hint").textContent="Pastikan saldo akun VIPayment minimal Rp100.000 dan layanan Mobile Legends Region aktif.";
   }catch(error){result.className="region-check-result error";result.textContent="✕ "+(error.message||"Gagal mengecek region. Coba lagi.");}
   finally{button.disabled=false;button.textContent="CEK REGION SEKARANG";}
  });
