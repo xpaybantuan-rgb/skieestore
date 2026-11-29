@@ -7,6 +7,7 @@
   header.innerHTML='<div class="container headrow"><a class="brand brand-image" href="/" aria-label="SKIEESTORE Beranda"><img src="/assets/skieestore-logo-transparent.png?v=1" alt="SKIEESTORE"></a><nav class="nav" aria-label="Navigasi utama"></nav><div class="actions header-actions"></div></div>';
   document.body.insertBefore(header,document.body.firstChild);
  }
+ header.setAttribute("data-site-nav-ready","true");
  const headrow=header.querySelector(".headrow")||header,oldNav=headrow.querySelector(".nav");if(oldNav)oldNav.setAttribute("aria-hidden","true");
  let actions=headrow.querySelector(".header-actions,.actions");if(!actions){actions=document.createElement("div");actions.className="site-nav-actions";headrow.appendChild(actions)}actions.classList.add("site-nav-actions");
  let search=headrow.querySelector("#headerSearchToggle,#mainHeaderSearchToggle,.header-search-btn,.guide-search")||document.querySelector("#headerSearchToggle,#mainHeaderSearchToggle");

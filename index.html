@@ -121,9 +121,10 @@
 <link rel="stylesheet" href="/assets/homepage-inline-4.css?v=1">
 <link rel="stylesheet" href="/assets/site-nav.css?v=20261129-3">
 <link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261129-4">
-<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261129-5"></head>
+<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261129-6"></head>
 <body>
-<button class="header-search-toggle header-search-btn" id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button class="header-search-toggle header-search-btn" id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<script src="/assets/site-nav.js?v=20261129-13"></script>
 <div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gameSearch" type="search" placeholder="Cari nama game..." autocomplete="off" aria-label="Cari game" aria-controls="searchSuggestions" aria-expanded="false"></label><div class="search-suggestions" id="searchSuggestions" hidden></div></div></div>
 <main>
 <section class="home-banner-section" id="homeBannerSection" aria-label="Promo SKIEESTORE"><div class="container"><div class="home-banner" id="homeBanner"><div class="home-banner-track" id="homeBannerTrack"><a class="home-banner-slide" href="/topup"><img src="https://rjgeitbkpcyymgemcztx.supabase.co/storage/v1/object/public/skieestore-banners/f9f4f7b7-69a5-43eb-82ec-802529a09f18.jpg" alt="Banner SKIEESTORE" width="1600" height="900" fetchpriority="high" loading="eager" decoding="async"></a></div></div><div class="home-banner-dots" id="homeBannerDots" hidden></div></div></section>
@@ -354,50 +355,45 @@ const HOME_BANNER_AUTOPLAY_MS=4500;
 async function loadHomeBanners(){
  const section=$("homeBannerSection"),banner=$("homeBanner"),track=$("homeBannerTrack"),dots=$("homeBannerDots");
  if(!section||!banner||!track||!dots)return;
- let timer=null,active=0,pointer=null,suppressClickUntil=0,paused=false;
- const stop=()=>{if(timer!==null){clearInterval(timer);timer=null;}};
- const show=index=>{
+ let autoplayTimer=null,active=0,pointer=null,suppressClickUntil=0,paused=false;
+ const clearAutoSlide=()=>{if(autoplayTimer!==null){clearInterval(autoplayTimer);autoplayTimer=null;}};
+ const showSlide=index=>{
   const count=track.children.length;if(!count)return;
-  active=(index+count)%count;
-  track.style.transform="translate3d(-"+(active*100)+"%,0,0)";
+  active=(index+count)%count;track.style.transform="translate3d(-"+(active*100)+"%,0,0)";
   dots.querySelectorAll("button").forEach((button,i)=>{const selected=i===active;button.classList.toggle("active",selected);button.setAttribute("aria-current",selected?"true":"false");});
   try{sessionStorage.setItem("skiee-home-banner-index",String(active));}catch(error){}
  };
- const start=()=>{stop();if(!paused&&!document.hidden&&track.children.length>1)timer=setInterval(()=>show(active+1),HOME_BANNER_AUTOPLAY_MS);};
- const pause=()=>{paused=true;stop();};
- const resume=()=>{paused=false;start();};
+ const startAutoSlide=()=>{clearAutoSlide();if(!paused&&!document.hidden&&track.children.length>1)autoplayTimer=setInterval(()=>showSlide(active+1),HOME_BANNER_AUTOPLAY_MS);};
+ const pauseAutoSlide=()=>{paused=true;clearAutoSlide();};
+ const resumeAutoSlide=()=>{paused=false;startAutoSlide();};
+ const preloadBanner=async row=>{
+  const image=new Image();image.decoding="async";image.fetchPriority="high";image.loading="eager";image.src=String(row.image_url||"");
+  try{if(typeof image.decode==="function")await image.decode();else await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;});return row;}catch(error){return null;}
+ };
+ dots.addEventListener("click",event=>{const button=event.target.closest("[data-home-dot]");if(!button)return;clearAutoSlide();showSlide(Number(button.dataset.homeDot));startAutoSlide();});
+ banner.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};pauseAutoSlide();},{passive:true});
+ banner.addEventListener("pointerup",event=>{if(!pointer||pointer.id!==event.pointerId)return;const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;pointer=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){clearAutoSlide();showSlide(active+(dx<0?1:-1));suppressClickUntil=Date.now()+350;}resumeAutoSlide();},{passive:true});
+ banner.addEventListener("pointercancel",()=>{pointer=null;resumeAutoSlide();},{passive:true});
+ banner.addEventListener("click",event=>{if(Date.now()<suppressClickUntil){event.preventDefault();event.stopPropagation();}},true);
+ banner.addEventListener("mouseenter",pauseAutoSlide);banner.addEventListener("mouseleave",resumeAutoSlide);
+ banner.addEventListener("focusin",pauseAutoSlide);banner.addEventListener("focusout",event=>{if(!banner.contains(event.relatedTarget))resumeAutoSlide();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)clearAutoSlide();else startAutoSlide();});
+ section.hidden=false;
  try{
   const rows=await api("site_banners?select=id,title,image_url,target_url,placement,aspect_ratio,sort_order&is_active=eq.true&placement=eq.home&order=sort_order.asc,created_at.desc");
-  const candidates=rows.filter(row=>{if(!row.image_url)return false;try{const url=new URL(String(row.image_url),location.origin);return (url.protocol==="https:"||url.origin===location.origin)&&!url.username&&!url.password;}catch(error){return false;}});
-  if(!candidates.length)return;
-  const prepared=await Promise.all(candidates.map(async row=>{
-   const image=new Image();image.decoding="async";image.fetchPriority="auto";image.src=String(row.image_url);
-   try{if(image.decode)await image.decode();else await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;});return row;}catch(error){return null;}
-  }));
-  const slides=prepared.filter(Boolean);if(!slides.length)return;
+  const candidates=rows.filter(row=>{if(!row||!row.image_url)return false;try{const url=new URL(String(row.image_url),location.origin);return (url.protocol==="https:"||url.origin===location.origin)&&!url.username&&!url.password;}catch(error){return false;}});
+  if(!candidates.length){startAutoSlide();return;}
+  const preloaded=await Promise.all(candidates.map(preloadBanner)),slides=preloaded.filter(Boolean);
+  if(!slides.length){startAutoSlide();return;}
   track.innerHTML=slides.map(row=>{
    let href="/";try{const target=new URL(String(row.target_url||"/"),location.origin);if(target.origin===location.origin)href=target.pathname+target.search+target.hash;}catch(error){}
    const wide=row.aspect_ratio==="2:1";
-   return '<a class="home-banner-slide'+(wide?' ratio-wide':'')+'" href="'+safe(href)+'"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" width="1600" height="'+(wide?"800":"900")+'" loading="eager" fetchpriority="auto" decoding="async" draggable="false"></a>';
+   return '<a class="home-banner-slide" href="'+safe(href)+'"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" width="'+(wide?"2100":"1600")+'" height="'+(wide?"800":"900")+'" loading="eager" fetchpriority="high" decoding="async" draggable="false"></a>';
   }).join("");
   dots.innerHTML=slides.map((row,index)=>'<button type="button" data-home-dot="'+index+'" aria-label="Tampilkan banner '+(index+1)+'" aria-current="'+(index===0?"true":"false")+'" class="'+(index===0?"active":"")+'"></button>').join("");
-  dots.hidden=slides.length<2;
-  let saved=0;try{saved=Number(sessionStorage.getItem("skiee-home-banner-index"))||0;}catch(error){}
-  show(saved);section.hidden=false;start();
- }catch(error){console.warn("Banner Beranda gagal dimuat:",error);}
- dots.onclick=event=>{const button=event.target.closest("[data-home-dot]");if(!button)return;stop();show(Number(button.dataset.homeDot));resume();};
- banner.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};pause();},{passive:true});
- banner.addEventListener("pointerup",event=>{
-  if(!pointer||pointer.id!==event.pointerId)return;
-  const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;pointer=null;
-  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){stop();show(active+(dx<0?1:-1));suppressClickUntil=Date.now()+350;}
-  resume();
- },{passive:true});
- banner.addEventListener("pointercancel",()=>{pointer=null;resume();},{passive:true});
- banner.addEventListener("click",event=>{if(Date.now()<suppressClickUntil){event.preventDefault();event.stopPropagation();}},true);
- banner.addEventListener("mouseenter",pause);banner.addEventListener("mouseleave",resume);
- banner.addEventListener("focusin",pause);banner.addEventListener("focusout",event=>{if(!banner.contains(event.relatedTarget))resume();});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
+  dots.hidden=slides.length<2;let saved=0;try{saved=Number(sessionStorage.getItem("skiee-home-banner-index"))||0;}catch(error){}
+  showSlide(saved);startAutoSlide();
+ }catch(error){console.warn("Banner Beranda gagal dimuat:",error);startAutoSlide();}
 }
 async function loadFlashSales(){
  try{
@@ -488,4 +484,4 @@ document.documentElement.dataset.theme="light";localStorage.removeItem("xp-theme
 
 <link rel="stylesheet" href="/assets/theme-clean.css?v=20261129-15">
 
-<script src="/assets/global-assistant.js?v=5" defer></script><script src="/assets/skieestore-global.js?v=20261129-ai-2" defer></script><script src="/assets/site-nav.js?v=20261129-12" defer></script><script src="/assets/global-footer.js?v=20261129-10" defer></script></body></html>
+<script src="/assets/global-assistant.js?v=5" defer></script><script src="/assets/skieestore-global.js?v=20261129-ai-3" defer></script><script src="/assets/global-footer.js?v=20261129-11" defer></script></body></html>

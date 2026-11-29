@@ -42,7 +42,7 @@ let chatDeviceId=localStorage.getItem("xp-chat-device");
 if(!chatDeviceId){chatDeviceId=crypto.randomUUID();localStorage.setItem("xp-chat-device",chatDeviceId)}
 let chatMessages=[],chatLoaded=false,chatBusy=false,chatCooldownUntil=0,chatCooldownTimer=0,chatConversationId=localStorage.getItem("xp-chat-conversation")||"",fallbackCount=0;
 const CHAT_GREETING="Halo Gamers! 👋 Ada yang bisa SKIEESTORE AI bantu seputar top up game, voucher, atau cek status invoice kamu? Ketik aja pertanyaanmu di bawah!";
-const CS_WHATSAPP_SHORT_LINK="https://wa.me/message/3N6JKGNV65P2D1";
+const CS_WHATSAPP_URL="https://wa.me/6282160778137?text=Halo%20Admin%20SKIEESTORE%2C%20saya%20butuh%20bantuan%20dari%20website%20skieestore.biz.id%3A%0A%0A%E2%80%A2%20Layanan%3A%20%0A%E2%80%A2%20Nomor%20Invoice%3A%20%0A%E2%80%A2%20Kendala%20%2F%20Pertanyaan%3A%20";
 function applyFallbackEscalation(userText,assistantText){
   const issuePattern=/(belum masuk|belum diterima|belum diproses|pesanan gagal|transaksi gagal|pembayaran gagal|pembayaran terpotong|salah (?:input|isi)|user id salah|server id salah|invoice tidak ditemukan|pesanan tidak ditemukan|komplain|keluhan|refund|uang kembali|produk tidak masuk|item belum masuk|status pesanan bermasalah|kendala transaksi|error saat (?:bayar|checkout|transaksi))/i;
   const unresolvedPattern=/(belum bisa memastikan|tidak bisa memastikan|belum dapat memastikan|tidak dapat membantu|belum bisa membantu|tidak bisa membantu|sedang mengalami gangguan|koneksi (?:sedang )?(?:ai |chat )?(?:terputus|terganggu)|gangguan (?:koneksi|sistem|server)|tidak tersedia|server error|ai belum mengirim jawaban|jawaban belum tersedia|coba lagi sebentar)/i;
@@ -51,7 +51,7 @@ function applyFallbackEscalation(userText,assistantText){
   if(fallbackCount<2)return String(assistantText||"");
   fallbackCount=0;
   const template="Halo CS SKIEESTORE, saya membutuhkan bantuan terkait transaksi. Nomor Invoice: (isi nomor invoice). Kendala: (jelaskan kendala).";
-  const contactUrl=CS_WHATSAPP_SHORT_LINK;
+  const contactUrl=CS_WHATSAPP_URL;
   return String(assistantText||"").trim()+"\n\nSepertinya kendala ini perlu diperiksa langsung oleh tim Customer Service. Silakan siapkan Nomor Invoice dan jelaskan kendalanya melalui kontak resmi berikut. Jangan kirim password, OTP, atau PIN.\n\nTemplate pesan untuk disalin setelah WhatsApp terbuka:\n"+template+"\n\n[Hubungi CS WhatsApp SKIEESTORE]("+contactUrl+")";
 }
 function scrollChatToLatest(){
