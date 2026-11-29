@@ -384,7 +384,8 @@ async function loadHomeBanners(){
   bannerSection.hidden=false;active=0;
   banner.style.aspectRatio=(slides[0].ratio==="2:1"?"2 / 1":"16 / 9");
   track.style.transition="transform .38s cubic-bezier(.22,.75,.25,1)";
-  track.innerHTML=slides.map((s,i)=>{const image=safeImage(s.image);return '<a class="home-banner-slide" href="'+safe(safeHref(s.href))+'"><img src="'+safe(image)+'" alt="" loading="eager" fetchpriority="'+(i===0?"high":"auto")+'" decoding="async"></a>';}).join("");
+  track.style.width="100%";
+  track.innerHTML=slides.map((s,i)=>{const image=safeImage(s.image),basis="100%";return '<a class="home-banner-slide" style="flex:0 0 '+basis+';width:'+basis+';min-width:'+basis+'" href="'+safe(safeHref(s.href))+'"><img src="'+safe(image)+'" alt="" loading="eager" fetchpriority="'+(i===0?"high":"auto")+'" decoding="async"></a>';}).join("");
   dots.innerHTML=slides.map((_,i)=>'<button type="button" data-banner-dot="'+i+'" aria-label="Banner '+(i+1)+'" class="'+(i===0?"active":"")+'"></button>').join("");
   track.style.transform="translate3d(0,0,0)";
   if(!handlersReady){
