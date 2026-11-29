@@ -48,7 +48,7 @@ body{font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",s
 ::selection{background:#DBEAFE;color:#1E3A8A}
 
 /* Header and existing navigation: skin only. */
-.topline{background:var(--theme-blue)!important;color:#fff!important}
+.topline{background:#2563EB!important;color:#fff!important}
 body>header,.header,header.header,.header-search-panel,.main-header-search-panel{
   background:rgba(255,255,255,.97)!important;
   border-color:var(--theme-line)!important;
@@ -64,8 +64,8 @@ body>header,.header,header.header,.header-search-panel,.main-header-search-panel
 }
 .nav a:hover,.nav a.active,.nav a[aria-current="page"],
 .skiee-bottom-nav .nav-item.active,.skiee-bottom-nav .nav-item[aria-current="page"]{
-  color:var(--theme-blue)!important;background:var(--theme-blue-soft)!important;
-  border-color:var(--theme-blue-border)!important;box-shadow:none!important;
+   color:#2563EB!important;background:#FFFFFF!important;
+   border-color:#2563EB!important;box-shadow:none!important;
 }
 /* Existing cards, banners and content surfaces. */
 main .hero-card,main .gamecard,main .product,main .feature,main .promobox,
@@ -100,21 +100,20 @@ main button,main .btn,main .primary,main .catalog-more,main .product button,
 main .chip,.header-menu-panel a{
   border-radius:var(--theme-radius-sm)!important;box-shadow:none!important;
 }
-main .primary,main .btn-primary,main .product button:not(:disabled),
-main .catalog-more,.chat-send,.chat-compose .chat-compose-btn{
-  color:#fff!important;background:var(--theme-blue)!important;border-color:var(--theme-blue)!important;
+main .primary,main .btn-primary,main .product button:not(:disabled),main .catalog-more{
+  color:#fff!important;background:#2563EB!important;border-color:#2563EB!important;
 }
-main .primary:hover,main .btn-primary:hover,main .product button:not(:disabled):hover,
-main .catalog-more:hover,.chat-send:hover{
-  background:var(--theme-blue-hover)!important;border-color:var(--theme-blue-hover)!important;
+.chat-send,.chat-compose .chat-compose-btn{color:#fff!important;background:var(--theme-blue)!important;border-color:var(--theme-blue)!important;}
+main .primary:hover,main .btn-primary:hover,main .product button:not(:disabled):hover,main .catalog-more:hover{
+  background:#2563EB!important;border-color:#2563EB!important;
 }
 main .chip{
   color:var(--theme-muted)!important;background:#fff!important;
   border:1px solid var(--theme-line)!important;
 }
 main .chip.active,main .chip.active:hover{
-  color:var(--theme-blue)!important;background:var(--theme-blue-soft)!important;
-  border-color:var(--theme-blue-border)!important;
+   color:#2563EB!important;background:#FFFFFF!important;
+   border-color:#2563EB!important;
 }
 main input:not([type=checkbox]):not([type=radio]):not([type=submit]),
 main select,main textarea,main .searchbox,
@@ -135,7 +134,7 @@ main input:focus,main select:focus,main textarea:focus{
 }
 .xp-footer h3,.xp-footer h4{color:var(--theme-text)!important}
 .xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,
-.xp-footer .xp-foot-meta-row a{color:var(--theme-blue)!important}
+.xp-footer .xp-foot-meta-row a{color:#2563EB!important}
 #chatPanel,.chat-panel{background:#fff!important;color:var(--theme-text)!important}
 #chatPanel .chat-head,#chatPanel .chat-history-head,
 .chat-panel .chat-head,.chat-panel .chat-history-head{
@@ -177,9 +176,9 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 }
 :where(.nav a.active,.nav a[aria-current="page"],.bottomnav a.active,
 .skiee-mobile-nav a.active,.skiee-bottom-nav .nav-item.active) {
-  color:var(--theme-blue)!important;
-  background-color:var(--theme-blue-soft)!important;
-  border-color:var(--theme-blue-border)!important;
+   color:#2563EB!important;
+   background-color:#FFFFFF!important;
+   border-color:#2563EB!important;
 }
 :where(button,.btn,.primary,.chip,input,select,textarea,.searchbox,
 .iconbtn,.ghostbtn,.header-search-toggle,.header-search-btn,#mainHeaderSearchToggle) {
@@ -321,7 +320,7 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 #games.games > .gamecard .gameinfo small,
 #gameGrid .gamecard .gameinfo small,
 .gamegrid .gamecard .gameinfo small {
-  color:#1D4ED8!important;
+  color:#2563EB!important;
   background:#EFF6FF!important;
   border:1px solid #DBEAFE!important;
   border-radius:999px!important;
@@ -562,7 +561,7 @@ html body .label-pill {
 }
 html body .back,
 html body .section a,
-html body .intro a { color:#087BFF!important; }
+html body .intro a { color:#2563EB!important; }
 html body .section h2,
 html body .section h3,
 html body .intro h1 { color:#172033!important; }
@@ -601,12 +600,12 @@ html body #chatPanel .chat-history-delete {
 html body #chatToggle,
 html body .chat-fab,
 html body .xp-footer .chat-fab {
-  background:linear-gradient(135deg,#087BFF 0%,#00CFFF 100%)!important;
-  background-color:#087BFF!important;
+   background:#2563EB!important;
+   background-color:#2563EB!important;
   color:#FFFFFF!important;
   border:0!important;
   border-radius:50%!important;
-  box-shadow:0 6px 18px rgba(8,123,255,.22)!important;
+  box-shadow:0 6px 18px rgba(37,99,235,.22)!important;
   filter:none!important;
   text-shadow:none!important;
 }

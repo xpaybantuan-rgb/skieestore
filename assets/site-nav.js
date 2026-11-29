@@ -9,7 +9,8 @@
  }
  const headrow=header.querySelector(".headrow")||header,oldNav=headrow.querySelector(".nav");if(oldNav)oldNav.setAttribute("aria-hidden","true");
  let actions=headrow.querySelector(".header-actions,.actions");if(!actions){actions=document.createElement("div");actions.className="site-nav-actions";headrow.appendChild(actions)}actions.classList.add("site-nav-actions");
- let search=headrow.querySelector("#headerSearchToggle,#mainHeaderSearchToggle,.header-search-btn,.guide-search");
+ let search=headrow.querySelector("#headerSearchToggle,#mainHeaderSearchToggle,.header-search-btn,.guide-search")||document.querySelector("#headerSearchToggle,#mainHeaderSearchToggle");
+  if(search&&!headrow.contains(search))actions.appendChild(search);
  if(search&&search.classList.contains("guide-search")){search.classList.remove("guide-search");search.classList.add("header-search-btn");actions.appendChild(search);}
  if(!search&&showSearch){search=document.createElement("a");search.href="/topup";search.className="header-search-btn";search.setAttribute("aria-label","Cari game");actions.appendChild(search);}
  if(search){search.hidden=!showSearch;search.setAttribute("aria-label","Cari game");search.setAttribute("title","Cari game");search.classList.remove("brutal-btn");search.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';}
@@ -30,27 +31,4 @@
  function initAuth(){if(!window.supabase||!window.supabase.createClient)return;try{client=window.supabase.createClient("https://rjgeitbkpcyymgemcztx.supabase.co","sb_publishable_1b6C4q5vgbX0XfP_EV5yjQ_Qk9Cq4lR",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.getSession().then(({data})=>renderUser(data.session?.user||null)).catch(()=>{});client.auth.onAuthStateChange((_event,session)=>renderUser(session?.user||null))}catch(e){}}
  if(window.supabase)initAuth();else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=initAuth;document.head.appendChild(s)}
 
- function polishGlobalFooter(){
-  let footer=document.querySelector("footer.footer-simple");
-  if(footer){
-   footer.className="xp-footer";
-   footer.id=footer.id||"footer";
-   footer.innerHTML='<div class="xp-foot-wrap"><a class="xp-foot-brand" href="/" aria-label="SKIEESTORE Beranda"><img class="xp-foot-logo" src="/assets/skieestore-logo-transparent.png?v=1" alt="SKIEESTORE"></a><p class="xp-foot-desc">Top up game dan voucher digital jadi lebih sat-set! Pilih produk, isi data, lalu bayar praktis via QRIS. Pesanan diproses cepat dan otomatis, jadi kamu bisa langsung lanjut mabar.</p><div class="xp-foot-grid"><section><h3>Informasi &amp; Bantuan</h3><div class="xp-foot-links"><a href="/tentang-skieestore">Tentang SKIEESTORE</a><a href="/pusat-bantuan">Pusat Bantuan</a><a href="/cara-top-up">Cara Top Up</a><a href="/kebijakan-privasi">Kebijakan Privasi</a><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a></div></section><section><h3>Hubungi Kami</h3><div class="xp-foot-contact"><a href="https://wa.me/message/3N6JKGNV65P2D1" target="_blank" rel="noopener noreferrer">WhatsApp Customer Service</a><a href="mailto:adminskiee@gmail.com">adminskiee@gmail.com</a></div><div class="xp-foot-meta"><div class="xp-foot-meta-row"><strong>Jam Operasional CS</strong><span>08.00–22.00 WIB</span></div><div class="xp-foot-meta-row"><strong>Domisili Usaha</strong><a href="https://maps.google.com/?q=Lubuk+Linggau,+Sumatera+Selatan,+Indonesia" target="_blank" rel="noopener noreferrer">Lubuk Linggau, Sumatera Selatan, Indonesia</a></div></div></section><section><h3>Media Sosial</h3><div class="xp-foot-contact"><a href="https://www.instagram.com/skieestore?lqvp=MWhlc3VtdHpkOWs1" target="_blank" rel="noopener noreferrer">Instagram · skieestore</a><a href="https://www.facebook.com/profile.php?id=61595844852789" target="_blank" rel="noopener noreferrer">Facebook · skieestore</a></div></section></div><div class="xp-foot-copy">© '+new Date().getFullYear()+' SKIEESTORE. All Rights Reserved.</div></div>';
-  }
-  const grid=document.querySelector(".xp-footer .xp-foot-grid");
-  if(!grid)return;
-  grid.classList.add("xp-foot-grid-global");
-  const info=[...grid.children].find(section=>section.tagName==="SECTION"&&/Informasi\s*&\s*Bantuan/i.test(section.querySelector("h3")?.textContent||""));
-  if(!info)return;
-  const links=info.querySelector(".xp-foot-links");
-  if(links)links.querySelectorAll('a[href="/cek-pesanan"],a[href="/cek-pesanan/"]').forEach(link=>link.remove());
-  if(!grid.querySelector(".xp-foot-features")){
-   const section=document.createElement("section");
-   section.className="xp-foot-features";
-   section.innerHTML='<h3>Fitur &amp; Panduan</h3><div class="xp-foot-links"><a href="/profil">SKIEE Membership</a><a href="/artikel">Artikel / Blog</a><a href="/kalkulator/win-rate">Kalkulator Win Rate</a><a href="/kalkulator/magic-wheel">Kalkulator Magic Wheel</a><a href="/kalkulator/zodiac">Kalkulator Zodiac</a></div>';
-   info.insertAdjacentElement("afterend",section);
-  }
- }
- polishGlobalFooter();
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",polishGlobalFooter,{once:true});
 })();

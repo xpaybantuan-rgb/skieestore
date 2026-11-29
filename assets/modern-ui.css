@@ -1,13 +1,13 @@
 /* SKIEESTORE modern premium UI — visual layer only; no layout logic or data flow changes. */
 :root{
   --ui-bg:#F7F9FC;--ui-surface:#FFFFFF;--ui-text:#172033;--ui-muted:#64748B;
-  --ui-line:#E5EAF1;--ui-blue:#087BFF;--ui-blue-2:#087BFF;--ui-soft:#EFF8FF;
+  --ui-line:#E2E8F0;--ui-blue:#2563EB;--ui-blue-2:#2563EB;--ui-soft:#EFF8FF;
   --ui-shadow:0 8px 26px rgba(15,23,42,.055);
 }
 html,body{background:var(--ui-bg)!important;color:var(--ui-text)!important}
 body{font-family:Manrope,system-ui,sans-serif!important}
 a{ -webkit-tap-highlight-color:transparent }
-.topline{background:#1D4ED8!important;color:#fff!important;border:0!important}
+.topline{background:#2563EB!important;color:#fff!important;border:0!important}
 body>header,.header,header.header{
   background:rgba(255,255,255,.96)!important;border:1px solid var(--ui-line)!important;
   border-radius:16px!important;box-shadow:0 4px 18px rgba(15,23,42,.045)!important;
@@ -23,7 +23,7 @@ body>header{width:calc(100% - 24px)!important;margin:8px auto 12px!important}
 }
 .nav a.active,.nav a[aria-current="page"],.header .nav a.active,
 .header .nav a[aria-current="page"]{
-  color:#1D4ED8!important;background:#EFF6FF!important;border-color:#DBEAFE!important;
+  color:#2563EB!important;background:#FFFFFF!important;border-color:#2563EB!important;
   box-shadow:none!important;
 }
 main{color:var(--ui-text)!important}
@@ -47,7 +47,7 @@ main .pay-now,main .catalog-more,main .links a{
 }
 main .primary,main .account,main .profile,main .pay-now,
 main .btn-primary,main .catalog-more,main .links a:not(.secondary){
-  background:#1D4ED8!important;border:1px solid #1D4ED8!important;color:#fff!important;
+  background:#2563EB!important;border:1px solid #2563EB!important;color:#fff!important;
 }
 main .primary:hover,main .account:hover,main .profile:hover,main .pay-now:hover,
 main .btn-primary:hover,main .catalog-more:hover{
@@ -69,9 +69,9 @@ main .chip,main .filters .chip{
   border-radius:999px!important;box-shadow:none!important;
 }
 main .chip.active,main .filters .chip.active{
-  background:#EFF6FF!important;color:#1D4ED8!important;border-color:#BFDBFE!important;
+  background:#FFFFFF!important;color:#2563EB!important;border-color:#2563EB!important;
 }
-main .kicker,main .eyebrow,main .price{color:#1D4ED8!important}
+main .kicker,main .eyebrow,main .price{color:#2563EB!important}
 .xp-footer,footer.xp-footer{
   background:#fff!important;color:#334155!important;border-top:1px solid var(--ui-line)!important;
   border-radius:20px 20px 0 0!important;box-shadow:none!important;
@@ -79,7 +79,7 @@ main .kicker,main .eyebrow,main .price{color:#1D4ED8!important}
 .xp-footer h3,.xp-footer .xp-foot-brand{color:#172033!important}
 .xp-footer .xp-foot-desc,.xp-footer .xp-foot-security,.xp-footer .xp-foot-copy{color:#64748B!important}
 .xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row a{
-  color:#1D4ED8!important;text-decoration:none!important;
+  color:#2563EB!important;text-decoration:none!important;
 }
 .skiee-bottom-nav{
   background:rgba(255,255,255,.97)!important;border:1px solid var(--ui-line)!important;
@@ -91,11 +91,11 @@ main .kicker,main .eyebrow,main .price{color:#1D4ED8!important}
   border-radius:11px!important;box-shadow:none!important;font-weight:700!important;
 }
 .skiee-bottom-nav .nav-item.active,.skiee-bottom-nav .nav-item[aria-current="page"]{
-  background:#EFF6FF!important;color:#1D4ED8!important;border-color:#DBEAFE!important;
+  background:#FFFFFF!important;color:#2563EB!important;border-color:#2563EB!important;
   box-shadow:none!important;
 }
 #chatToggle,.chat-fab,.xp-footer .chat-fab{
-  background:linear-gradient(135deg,#087BFF,#087BFF)!important;
+  background:linear-gradient(135deg,#2563EB,#2563EB)!important;
   border:0!important;box-shadow:0 8px 22px rgba(37,99,235,.25)!important;
 }
 @media(max-width:767px){

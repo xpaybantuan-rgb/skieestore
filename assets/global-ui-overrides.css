@@ -40,15 +40,15 @@ body.chat-open>header,body.chat-open header.header,body.chat-open .header,body.c
 }
 #chatPanel .chat-tool-btn:focus-visible,.chat-panel .chat-tool-btn:focus-visible{outline:none!important;box-shadow:0 0 0 3px rgba(59,130,246,.12)!important}
 /* Shared footer structure and alignment. */
-.xp-footer{background:#fff!important;color:var(--skiee-ink)!important;border-top:1px solid var(--skiee-line)!important;box-shadow:none!important}
+.xp-footer{background:#fff!important;color:var(--skiee-ink)!important;border-top:1px solid var(--skiee-line)!important;box-shadow:none!important;padding-bottom:72px!important}
 .xp-footer .xp-foot-wrap{width:min(1160px,calc(100% - 36px))!important;margin:0 auto!important}
 .xp-footer .xp-foot-desc{max-width:680px!important;color:var(--skiee-ink)!important;font-size:13px!important;line-height:1.75!important;opacity:1!important}
-.xp-footer .xp-foot-grid{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:28px!important}
+.xp-footer .xp-foot-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:28px!important}
 .xp-footer .xp-foot-nav-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
 .xp-footer .xp-foot-grid section{min-width:0!important}
 .xp-footer h3{color:var(--skiee-ink)!important;font-size:13px!important;font-weight:800!important;line-height:1.45!important;margin:4px 0 13px!important}
 .xp-footer .xp-foot-links,.xp-footer .xp-foot-contact{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;min-width:0!important}
-.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row,.xp-footer .xp-foot-meta-row a{
+.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row a{color:#2563EB!important;
  color:var(--skiee-ink)!important;font-size:12px!important;line-height:1.6!important;text-decoration:none!important;
  overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;opacity:1!important
 }
