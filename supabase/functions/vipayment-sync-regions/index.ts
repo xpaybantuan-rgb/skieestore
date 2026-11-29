@@ -38,12 +38,13 @@ Deno.serve(async (req: Request) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const apiKey = Deno.env.get("VIPAYMENT_API_KEY");
+  const cronSecret = Deno.env.get("VIPAYMENT_CRON_SECRET") || "";
   if (!supabaseUrl || !serviceKey || !apiKey) return json({ error: "Secrets Supabase/VIPayment belum lengkap." }, 503);
 
   try {
     const auth = req.headers.get("Authorization") || "";
     const cronKey = req.headers.get("x-cron-key") || "";
-    const isCron = cronKey.length > 0 && cronKey === apiKey;
+    const isCron = cronSecret.length > 0 && cronKey.length > 0 && cronKey === cronSecret;
     const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
     let isAdmin = false;
     if (auth.startsWith("Bearer ")) {
@@ -67,7 +68,7 @@ Deno.serve(async (req: Request) => {
     try {
       gatewayResponse = await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/vipayment-catalog", {
         method: "POST",
-        headers: { ...(auth.startsWith("Bearer ") ? { "Authorization": auth } : { "x-vipayment-key": apiKey }), "Accept": "application/json" },
+        headers: { ...(auth.startsWith("Bearer ") ? { "Authorization": auth } : { "x-cron-key": cronSecret }), "Accept": "application/json" },
         signal: controller.signal,
       });
     } finally { clearTimeout(timeout); }
