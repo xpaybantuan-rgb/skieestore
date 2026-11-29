@@ -386,6 +386,47 @@ function renderProducts(){
 function getTargetValidationType(form,game){const label=String(form?.playerLabel||"").toLowerCase(),name=String(game?.name||"").toLowerCase();if(/email|gmail/.test(label))return "email";if(/nomor hp|whatsapp|phone|no\. hp/.test(label))return "phone";if(/username|riot id/.test(label)||/valorant|roblox/.test(name))return "username";if(/uid|user id|player id|character id|id akun/.test(label)||form?.uidFormat)return "numeric";return "generic";}
 function isTargetValueValid(value,form){const v=String(value||"").trim(),type=form?.targetValidationType||"generic";if(form?.requiresTarget===false)return true;if(form?.astralGuardiansRoleIdFormat)return /^\d{6,}$/.test(v);if(form?.aovOpenIdFormat)return /^\d{6,}$/.test(v);if(form?.openIdFormat)return /^\d{18,20}$/.test(v);if(form?.aoemIdFormat)return /^\d{6,}$/.test(v);if(form?.afkJourneyIdFormat)return /^\d{8,10}$/.test(v);if(form?.arenaBreakoutIdFormat)return /^\d{9,11}$/.test(v);if(type==="numeric")return form?.uidFormat?/^\d{9,10}$/.test(v):/^\d{6,}$/.test(v);if(type==="username")return /^[A-Za-z0-9#]{3,}$/.test(v);if(type==="email")return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v);if(type==="phone")return /^(?:08|62)\d{8,12}$/.test(v);return !!v;}
 function isAdditionalTargetValid(value,form){if(form?.showPlatform)return ["Android","iOS"].includes(String(value||"").trim());if(!form?.serverRequired)return true;const v=String(value||"").trim();if(form?.beTheKingServerFormat)return /^Asia-S(?:[1-9]|[1-9]\d|1[01]\d|12[0-7])$/.test(v);if(form?.zoneIdFormat)return /^\d{4,5}$/.test(v);return !!v;}
+function applyVipaymentTargetConfig(cfg,product,game){
+ const meta=product?.metadata||{};
+ const type=String(meta.target_type||"").toLowerCase();
+ if(!["id_zone","uid_server","single_id","riot_id","via_login","voucher_email"].includes(type))return cfg;
+ const raw=String(meta.supplier_note||meta.supplier_description||product?.description||"");
+ const note=raw.replace(/<br\s*\/?\s*>/gi," ").replace(/<\/(li|p|div|h[1-6])\s*>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/\s+/g," ").trim();
+ cfg.target_type=type;
+ cfg.supplierNote=note;
+ cfg.help=note?("Syarat layanan VIPayment: "+note):cfg.help;
+ cfg.requiresTarget=true;
+ cfg.requiresManual=type==="via_login";
+ cfg.nicknameSupported=type==="id_zone"&&/mobile legends/i.test(String(game?.name||""));
+ cfg.hideNicknameSummary=!cfg.nicknameSupported;
+ cfg.showPlatform=false;
+ cfg.zoneIdFormat=type==="id_zone";
+ cfg.uidFormat=false;
+ if(type==="id_zone"){
+  cfg.playerLabel="User ID";cfg.playerPlaceholder="Masukkan User ID akun";
+  cfg.serverLabel="Zone ID";cfg.serverPlaceholder="Masukkan Zone ID akun";
+  cfg.showServer=true;cfg.serverRequired=true;cfg.playerRequired=true;
+ }else if(type==="uid_server"){
+  cfg.playerLabel="User ID";cfg.playerPlaceholder="Masukkan User ID akun";
+  cfg.serverLabel="Server ID";cfg.serverPlaceholder="Masukkan Server ID sesuai layanan";
+  cfg.showServer=true;cfg.serverRequired=meta.target_server_required===true;cfg.playerRequired=true;cfg.zoneIdFormat=false;
+ }else if(type==="riot_id"){
+  cfg.playerLabel="Riot ID";cfg.playerPlaceholder="Masukkan Riot ID (Nama#Tag)";
+  cfg.showServer=false;cfg.serverRequired=false;cfg.playerRequired=true;cfg.targetValidationType="username";
+ }else if(type==="voucher_email"){
+  cfg.playerLabel="Email Tujuan";cfg.playerPlaceholder="Masukkan alamat email penerima voucher";
+  cfg.showServer=false;cfg.serverRequired=false;cfg.playerRequired=true;cfg.nicknameSupported=false;cfg.hideNicknameSummary=true;cfg.targetValidationType="email";
+ }else if(type==="via_login"){
+  cfg.playerLabel="Login ID";cfg.playerPlaceholder="Produk ini memerlukan proses manual";
+  cfg.showServer=false;cfg.serverRequired=false;cfg.playerRequired=false;cfg.requiresManual=true;
+  cfg.nicknameSupported=false;cfg.hideNicknameSummary=true;
+  cfg.help=(note?("Syarat layanan VIPayment: "+note+" "):"")+"Produk memerlukan proses manual. Jangan masukkan password atau kode OTP di halaman ini; hubungi Customer Service.";
+ }else{
+  cfg.playerLabel="User ID";cfg.playerPlaceholder="Masukkan User ID sesuai instruksi produk";
+  cfg.showServer=false;cfg.serverRequired=false;cfg.playerRequired=true;cfg.nicknameSupported=false;cfg.hideNicknameSummary=true;
+ }
+ return cfg;
+}
 function getFormConfig(product,game){
  const raw=String(product?.metadata?.supplier_description||product?.description||"").trim();
  const category=String(game?.category||"").toLowerCase();
@@ -485,7 +526,7 @@ function accountHelpText(form,game){
  const guide=guides.find(([re])=>re.test(n))?.[1];
  return guide?guide+(form?.help?" "+form.help:""):(form?.help||"Buka profil akun game dan salin User ID sesuai petunjuk di dalam game.");
 }
-function applyFormConfig(){if(nicknameCheckTimer)clearTimeout(nicknameCheckTimer);nicknameCheckTimer=null;nicknameCheckRequest++;verifiedNickname="";$("summaryNickname").textContent=activeForm.nicknameSupported===false?"Tidak tersedia":"Belum dicek";$("universalTargetWarning").textContent="⚠️ Pastikan data tujuan yang kamu masukkan sudah benar. Kesalahan input oleh pembeli bukan tanggung jawab SKIEESTORE dan transaksi yang sudah diproses tidak dapat dibatalkan atau di-refund.";
+function applyFormConfig(){const previousType=String(activeForm?.target_type||""),previousGameId=String(selected?.id||""),previousServerValue=$("serverSelect").value||$("serverId").value.trim(),preserveTarget=!!(previousType&&selectedProduct&&previousType===String(selectedProduct?.metadata?.target_type||"")&&previousGameId===String(selected?.id||""));if(nicknameCheckTimer)clearTimeout(nicknameCheckTimer);nicknameCheckTimer=null;nicknameCheckRequest++;if(!preserveTarget)verifiedNickname="";$("summaryNickname").textContent=activeForm.nicknameSupported===false?"Tidak tersedia":(verifiedNickname||"Belum dicek");$("universalTargetWarning").textContent="⚠️ Pastikan data tujuan yang kamu masukkan sudah benar. Kesalahan input oleh pembeli bukan tanggung jawab SKIEESTORE dan transaksi yang sudah diproses tidak dapat dibatalkan atau di-refund.";
  const hasProduct=!!selectedProduct;
  $("playerId").readOnly=false;
  if(hasProduct && selectedProduct.provider_sku==="SKIEE_QRIS_TEST_50"){
@@ -515,14 +556,14 @@ function applyFormConfig(){if(nicknameCheckTimer)clearTimeout(nicknameCheckTimer
   return;
  }
  $("accountPanel").classList.remove("is-locked");$("accountLockedMessage").hidden=true;
- activeForm=getFormConfig(selectedProduct,selected);activeForm.help=accountHelpText(activeForm,selected);if(!/mobile legends|free fire|pubg mobile/i.test(String(selected?.name||"").toLowerCase())){activeForm.nicknameSupported=false;activeForm.hideNicknameSummary=true;}activeForm.targetValidationType=getTargetValidationType(activeForm,selected);$("accountHelpAccordion").hidden=false;
+ activeForm=applyVipaymentTargetConfig(getFormConfig(selectedProduct,selected),selectedProduct,selected);activeForm.help=accountHelpText(activeForm,selected);if(!activeForm.target_type&&!/mobile legends|free fire|pubg mobile/i.test(String(selected?.name||"").toLowerCase())){activeForm.nicknameSupported=false;activeForm.hideNicknameSummary=true;}activeForm.targetValidationType=activeForm.targetValidationType||getTargetValidationType(activeForm,selected);$("accountHelpAccordion").hidden=false;
  $("accountTitle").textContent=/email|gmail/.test(activeForm.playerLabel)?"Data Penerima":"Data Tujuan";
  $("playerLabel").textContent=activeForm.playerLabel;$("playerId").placeholder=activeForm.playerPlaceholder;
  $("serverLabel").textContent=activeForm.serverLabel;$("serverId").placeholder=activeForm.serverPlaceholder;
  const showPlayer=activeForm.requiresTarget!==false,showServer=showPlayer&&activeForm.showServer;
  const useServerSelect=/genshin impact|ace racer|be the king/i.test(selected?.name||"")&&showServer;
  if(/ace racer/i.test(selected?.name||"")){$("serverSelect").setAttribute("aria-label","Pilih Server Ace Racer");$("serverSelect").innerHTML='<option value="">Pilih Server</option>'+(activeForm.serverOptions||[]).map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join("");}else if(/genshin impact/i.test(selected?.name||"")){$("serverSelect").setAttribute("aria-label","Pilih Server Genshin Impact");$("serverSelect").innerHTML='<option value="">Pilih Server</option><option value="Asia">Asia</option><option value="America">America</option><option value="Europe">Europe</option><option value="TW/HK/MO">TW/HK/MO</option>';}else if(/be the king/i.test(selected?.name||"")){$("serverSelect").setAttribute("aria-label","Pilih Server Be The King");$("serverSelect").innerHTML='<option value="">Pilih Server</option>'+Array.from({length:127},(_,i)=>{const v="Asia-S"+(i+1);return '<option value="'+v+'">'+v+'</option>';}).join("");}
- $("serverSelect").hidden=!useServerSelect;$("serverId").hidden=useServerSelect;$("serverId").value="";$("serverSelect").value="";$("platformField").hidden=!activeForm.showPlatform;$("platformSelect").value="";if(activeForm.aoemIdFormat){$("serverId").value=String(selectedProduct?.metadata?.server||"19");}if(activeForm.arenaBreakoutIdFormat){$("serverId").value=String(selectedProduct?.metadata?.server||"1").replace(/^S/,"");}
+ $("serverSelect").hidden=!useServerSelect;$("serverId").hidden=useServerSelect;if(!preserveTarget){$("serverId").value="";$("serverSelect").value="";$("platformSelect").value="";}else if(useServerSelect){$("serverSelect").value=previousServerValue;}else if(showServer){$("serverId").value=previousServerValue;}$("platformField").hidden=!activeForm.showPlatform;if(activeForm.aoemIdFormat){$("serverId").value=String(selectedProduct?.metadata?.server||"19");}if(activeForm.arenaBreakoutIdFormat){$("serverId").value=String(selectedProduct?.metadata?.server||"1").replace(/^S/,"");}
  $("playerId").setAttribute("inputmode",activeForm.aovOpenIdFormat||activeForm.targetValidationType==="numeric"||activeForm.targetValidationType==="phone"?"numeric":"text");if(activeForm.astralGuardiansRoleIdFormat){$("playerId").removeAttribute("maxlength");$("playerId").setAttribute("minlength","6");$("playerId").setAttribute("pattern","\\d{6,}");}else if(activeForm.aovOpenIdFormat){$("playerId").removeAttribute("maxlength");$("playerId").setAttribute("minlength","6");$("playerId").setAttribute("pattern","\\d{6,}");}else if(activeForm.openIdFormat){$("playerId").setAttribute("maxlength","20");$("playerId").setAttribute("minlength","18");$("playerId").setAttribute("pattern","\\d{18,20}");}else if(activeForm.aoemIdFormat){$("playerId").removeAttribute("maxlength");$("playerId").setAttribute("minlength","6");$("playerId").setAttribute("pattern","\\d{6,}");}else if(activeForm.afkJourneyIdFormat){$("playerId").setAttribute("maxlength","10");$("playerId").setAttribute("minlength","8");$("playerId").setAttribute("pattern","\\d{8,10}");}else if(activeForm.arenaBreakoutIdFormat){$("playerId").setAttribute("maxlength","11");$("playerId").setAttribute("minlength","9");$("playerId").setAttribute("pattern","\\d{9,11}");}else if(activeForm.uidFormat){$("playerId").setAttribute("maxlength","10");$("playerId").setAttribute("minlength","9");$("playerId").setAttribute("pattern","\\d{9,10}");}else if(activeForm.targetValidationType==="numeric"){$("playerId").removeAttribute("maxlength");$("playerId").setAttribute("minlength","6");$("playerId").setAttribute("pattern","\\d{6,}");}else if(activeForm.targetValidationType==="phone"){$("playerId").setAttribute("minlength","10");$("playerId").setAttribute("maxlength","14");$("playerId").setAttribute("pattern","(?:08|62)\\d{8,12}");}else if(activeForm.targetValidationType==="username"){$("playerId").removeAttribute("maxlength");$("playerId").setAttribute("minlength","3");$("playerId").setAttribute("pattern","[A-Za-z0-9#]{3,}");}else if(activeForm.targetValidationType==="email"){$("playerId").removeAttribute("maxlength");$("playerId").removeAttribute("minlength");$("playerId").setAttribute("pattern","[^\\s@]+@[^\\s@]+\\.[A-Za-z]{2,}");}else{$("playerId").removeAttribute("maxlength");$("playerId").removeAttribute("minlength");$("playerId").removeAttribute("pattern");}
  if(activeForm.zoneIdFormat){$("serverId").setAttribute("inputmode","numeric");$("serverId").setAttribute("minlength","4");$("serverId").setAttribute("maxlength","5");$("serverId").setAttribute("pattern","\\d{4,5}");}else{$("serverId").removeAttribute("inputmode");$("serverId").removeAttribute("minlength");$("serverId").removeAttribute("maxlength");$("serverId").removeAttribute("pattern");}
  $("summaryServerLabel").textContent=activeForm.showPlatform?"Platform":activeForm.zoneIdFormat?"Zone ID":activeForm.serverLabel||"Server / Region";
@@ -534,7 +575,7 @@ function applyFormConfig(){if(nicknameCheckTimer)clearTimeout(nicknameCheckTimer
  $("summaryPlayerLabel").textContent=activeForm.playerLabel;
  $("playerId").required=showPlayer&&activeForm.playerRequired;$("serverId").required=showServer&&activeForm.serverRequired;$("serverSelect").required=useServerSelect&&activeForm.serverRequired;
  const nicknameEligible=showPlayer&&activeForm.nicknameSupported!==false&&activeForm.playerLabel!=="Email Tujuan"&&activeForm.playerLabel!=="Nomor HP"&&!activeForm.requiresManual;
- $("nicknameCheckWrap").hidden=!nicknameEligible;$("nicknameCheckResult").hidden=true;
+ $("nicknameCheckWrap").hidden=!nicknameEligible;if(!preserveTarget||!verifiedNickname)$("nicknameCheckResult").hidden=true;
 }
 async function checkGameNickname(){
  const result=$("nicknameCheckResult"),target=$("playerId").value.trim(),additionalTarget=$("serverSelect").value||$("serverId").value.trim();
