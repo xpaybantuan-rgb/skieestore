@@ -397,8 +397,6 @@ function applyVipaymentTargetConfig(cfg,product,game){
  cfg.help=note?("Syarat layanan VIPayment: "+note):cfg.help;
  cfg.requiresTarget=true;
  cfg.requiresManual=type==="via_login";
- cfg.nicknameSupported=type==="id_zone"&&/mobile legends/i.test(String(game?.name||""));
- cfg.hideNicknameSummary=!cfg.nicknameSupported;
  cfg.showPlatform=false;
  cfg.zoneIdFormat=type==="id_zone";
  cfg.uidFormat=false;
@@ -423,7 +421,7 @@ function applyVipaymentTargetConfig(cfg,product,game){
   cfg.help=(note?("Syarat layanan VIPayment: "+note+" "):"")+"Produk memerlukan proses manual. Jangan masukkan password atau kode OTP di halaman ini; hubungi Customer Service.";
  }else{
   cfg.playerLabel="User ID";cfg.playerPlaceholder="Masukkan User ID sesuai instruksi produk";
-  cfg.showServer=false;cfg.serverRequired=false;cfg.playerRequired=true;cfg.nicknameSupported=false;cfg.hideNicknameSummary=true;
+  cfg.showServer=false;cfg.serverRequired=false;cfg.playerRequired=true;
  }
  return cfg;
 }
