@@ -102,11 +102,11 @@ Deno.serve(async(req:Request)=>{
    return reply({ok:true,banners:data||[]},200,origin);
   }
   if(b.action==="banner_save"){
-   const id=String(b.id||"").trim(),title=String(b.title||"").slice(0,120),imagePath=String(b.image_path||"").trim(),target=String(b.target_url||"").trim(),ratio=String(b.aspect_ratio||"16:9");
+   const id=String(b.id||"").trim(),title=String(b.title||"").slice(0,120),imagePath=String(b.image_path||"").trim(),target=String(b.target_url||"/").trim(),placement=String(b.placement||"home"),ratio=String(b.aspect_ratio||"16:9");
    const sort=Number(b.sort_order??100);
-   if(!imagePath||imagePath.length>500||!Number.isInteger(sort)||!["16:9","2:1"].includes(ratio))return reply({ok:false,error:"Data banner tidak valid."},400,origin);
-   if(target&&!/^(https:\/\/|\/)/i.test(target))return reply({ok:false,error:"Link tujuan harus URL HTTPS atau path internal."},400,origin);
-   const row={title,image_path:imagePath,image_url:String(b.image_url||"").slice(0,1000)||null,target_url:target||null,sort_order:sort,is_active:b.is_active!==false,aspect_ratio:ratio,updated_at:new Date().toISOString(),created_by:user.id};
+   if(!imagePath||imagePath.length>500||!Number.isInteger(sort)||!["16:9","2:1"].includes(ratio)||!["home","topup"].includes(placement))return reply({ok:false,error:"Data banner tidak valid."},400,origin);
+   let internalTarget="/";try{const parsedTarget=new URL(target,"https://skieestore.biz.id");if(parsedTarget.origin!=="https://skieestore.biz.id")throw new Error("external");internalTarget=parsedTarget.pathname+parsedTarget.search+parsedTarget.hash;}catch(error){return reply({ok:false,error:"Tujuan klik wajib halaman internal SKIEESTORE."},400,origin);}
+   const row={title,image_path:imagePath,image_url:String(b.image_url||"").slice(0,1000)||null,placement,target_url:internalTarget,sort_order:sort,is_active:b.is_active!==false,aspect_ratio:ratio,updated_at:new Date().toISOString(),created_by:user.id};
    const q=id?db.from("site_banners").update(row).eq("id",id):db.from("site_banners").insert(row);
    const {data,error}=await q.select("*").single();if(error)throw error;return reply({ok:true,banner:data},200,origin);
   }

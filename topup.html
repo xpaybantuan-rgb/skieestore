@@ -109,7 +109,7 @@
 <section class="catalog-page" id="catalogPage">
 
 <section class="topup-banner-section" id="topupBannerSection" hidden aria-label="Banner promosi SKIEESTORE"><div class="topup-banner" id="topupBanner"><div class="topup-banner-track" id="topupBannerTrack"></div><div class="topup-banner-controls"><div class="topup-banner-dots" id="topupBannerDots"></div><button type="button" id="topupBannerPrev" aria-label="Banner sebelumnya">‹</button><button type="button" id="topupBannerNext" aria-label="Banner berikutnya">›</button></div></div></section>
-<section class="intro"><div class="eyebrow">KATALOG RESMI SKIEESTORE</div><h1>TOP UP GAME &amp; VOUCHER</h1><p>Pilih game favoritmu dan temukan nominal top up dengan harga yang jelas.</p></section>
+
 <section class="panel"><div class="panelhead"><div><div class="kicker">KATALOG GAME</div><h2>Pilih game atau voucher</h2></div></div>
 <div class="filters" id="filters"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="Mobile">Mobile</button><button class="chip" data-filter="PC">PC</button><button class="chip" data-filter="Voucher">Voucher</button><button class="chip" data-filter="Apps">Apps</button><button class="chip" data-filter="Streaming">Streaming</button></div><div class="games" id="games" aria-label="Memuat katalog game"><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div><div class="catalog-skeleton" aria-hidden="true"><span class="skeleton-art"></span><span class="skeleton-copy"><i></i><i></i></span></div></div></section>
 <section class="seo-game-directory" aria-labelledby="seo-game-directory-title">
@@ -671,11 +671,11 @@ function applyMemberPrice(product){
 async function loadTopupBanners(){
  const section=$("topupBannerSection"),banner=$("topupBanner"),track=$("topupBannerTrack"),dots=$("topupBannerDots");
  if(!section||!banner||!track||!dots)return;
- const safeHref=value=>{const valueText=String(value||"/topup").trim();if(valueText.startsWith("/")&&!valueText.startsWith("//"))return valueText;try{const url=new URL(valueText);if(url.protocol==="https:")return url.href;}catch(error){}return "/topup";};
+ const safeHref=value=>{try{const url=new URL(String(value||"/topup").trim(),location.origin);if(url.origin===location.origin)return url.pathname+url.search+url.hash;}catch(error){}return "/topup";};
  const safeImage=value=>{const valueText=String(value||"").trim();if(valueText.startsWith("/")&&!valueText.startsWith("//"))return valueText;try{const url=new URL(valueText);if(url.protocol==="https:")return url.href;}catch(error){}return "";};
  try{
-  const rows=await api("site_banners?select=id,title,image_url,target_url,aspect_ratio,sort_order&is_active=eq.true&order=sort_order.asc,created_at.desc");
-  const slides=rows.filter(row=>{if(!safeImage(row.image_url))return false;try{const target=new URL(String(row.target_url||"/topup"),location.origin);return target.origin===location.origin&&(target.pathname==="/topup"||target.pathname==="/topup/");}catch(error){return false;}});
+  const rows=await api("site_banners?select=id,title,image_url,target_url,placement,aspect_ratio,sort_order&is_active=eq.true&placement=eq.topup&order=sort_order.asc,created_at.desc");
+  const slides=rows.filter(row=>safeImage(row.image_url));
   if(!slides.length){section.hidden=true;return;}
   banner.classList.toggle("ratio-wide",slides[0].aspect_ratio==="2:1");
   let active=0,timer=null,startX=0,startY=0;
