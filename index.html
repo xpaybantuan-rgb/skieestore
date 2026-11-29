@@ -364,7 +364,7 @@ async function loadHomeBanners(){
  if(!section||!banner||!track||!dots)return;
  try{
   const rows=await api("site_banners?select=id,title,image_url,target_url,aspect_ratio,sort_order&is_active=eq.true&order=sort_order.asc,created_at.desc");
-  const slides=rows.filter(row=>{if(!row.image_url)return false;try{const image=new URL(String(row.image_url),location.origin);if(image.protocol!=="https:"&&image.origin!==location.origin)return false;const target=new URL(String(row.target_url||"/"),location.origin);return target.origin===location.origin&&target.pathname.replace(/\\/+$/,"")==="";}catch(error){return false;}});
+  const slides=rows.filter(row=>{if(!row.image_url)return false;try{const image=new URL(String(row.image_url),location.origin);if(image.protocol!=="https:"&&image.origin!==location.origin)return false;const target=new URL(String(row.target_url||"/"),location.origin);return target.origin===location.origin&&(target.pathname==="/"||target.pathname==="");}catch(error){return false;}});
   if(!slides.length){section.hidden=true;return;}
   let active=0,timer=null,startX=0,startY=0;
   track.innerHTML=slides.map((row,index)=>'<a class="home-banner-slide '+(row.aspect_ratio==="2:1"?"ratio-wide":"")+'" href="/"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" loading="'+(index===0?"eager":"lazy")+'" decoding="async"></a>').join("");
