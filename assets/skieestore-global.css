@@ -8,8 +8,8 @@
 .xp-footer .xp-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
 .xp-footer h3{font-size:14px;letter-spacing:.02em;margin:4px 0 14px;color:#090D16}
 .xp-footer .xp-foot-links{display:grid;gap:11px}
-.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a{font-size:13px;color:#2563EB!important;text-decoration:none;text-decoration-color:#2563EB;text-underline-offset:3px;line-height:1.45}
-.xp-footer .xp-foot-links a:hover,.xp-footer .xp-foot-contact a:hover{color:#2563EB}
+.xp-footer .xp-foot-links a, .xp-footer .xp-foot-contact a{font-size:13px;color:#2563EB!important;text-decoration:none;text-decoration-color:#2563EB;text-underline-offset:3px;line-height:1.45}
+.xp-footer .xp-foot-links a:hover, .xp-footer .xp-foot-contact a:hover{color:#2563EB}
 .xp-footer .xp-foot-contact{display:grid;gap:12px}
 .xp-footer .xp-foot-contact a{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
 .xp-footer .xp-foot-icon{width:20px;height:20px;display:inline-grid;place-items:center;color:#2563EB;font-weight:800;flex:0 0 20px}
@@ -20,56 +20,53 @@
 .xp-footer .xp-foot-copy{border-top:1px solid #eee;padding:15px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#090D16;font-size:12px;line-height:1.45}.xp-footer .xp-foot-copy>span{min-width:0}
 @media(max-width:760px){.xp-footer{padding:30px 0 calc(100px + env(safe-area-inset-bottom));margin-top:28px}.xp-footer .xp-foot-wrap{width:calc(100% - 36px)}.xp-footer .xp-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.xp-footer .xp-foot-desc{margin-bottom:28px}.xp-footer h3{margin:4px 0 14px}.xp-footer .xp-foot-links{gap:12px}.xp-footer .xp-foot-contact{gap:12px}.xp-footer .xp-foot-copy{padding:16px 68px 0 0;font-size:11px;gap:10px}.xp-footer .chat-fab{position:fixed;right:20px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:65;width:54px;height:54px;flex:none}.xp-footer .chat-fab svg{width:30px;height:30px}}
 
-.chat-fab{position:static;flex:0 0 54px;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:linear-gradient(145deg,#00CFFF,#087BFF);color:#fff;box-shadow:0 5px 16px #087BFF44;cursor:pointer;display:grid;place-items:center}
+.chat-fab{position:static;flex:0 0 54px;width:54px;height:54px;padding:0;cursor:pointer;display:grid;place-items:center}
 .chat-fab svg{width:31px;height:31px;display:block}
-.chat-footer{flex:0 0 auto;text-align:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:9px}.chat-panel{position:fixed;inset:0;z-index:99999;width:100%;height:100vh;height:100dvh;min-height:0;max-width:none;max-height:none;background:var(--surface);border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.chat-footer{flex:0 0 auto;text-align:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));font-size:9px}.chat-panel{position:fixed;inset:0;z-index:99999;width:100%;height:100vh;height:100dvh;min-height:0;max-width:none;max-height:none;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 /* Keep the chat chrome pinned when Android opens its keyboard */
 .chat-panel.keyboard-aware{inset:auto 0 auto 0;top:var(--chat-vv-top,0px);height:var(--chat-vv-height,100dvh);}
-.chat-head,.chat-toolbar,.chat-compose{flex:0 0 auto;position:relative;z-index:2}
+.chat-head, .chat-toolbar, .chat-compose{flex:0 0 auto;position:relative;z-index:2}
 .chat-messages{flex:1 1 0;min-height:0;overscroll-behavior:contain}
 .chat-typing{flex:0 0 auto}
 .chat-panel[hidden]{display:none}
 
-.chat-toolbar{flex:none;display:flex;gap:8px;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
-.chat-tool-btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:9px 12px;font:700 11px Inter,sans-serif;cursor:pointer}
-.chat-tool-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.chat-toolbar{flex:none;display:flex;gap:8px;padding:9px 12px}
+.chat-tool-btn{padding:9px 12px;font:700 11px Inter,sans-serif;cursor:pointer}
 .chat-history-panel{position:absolute;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .chat-history-panel[hidden]{display:none}
-.chat-history-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:17px;border-bottom:1px solid #edf0f5;font-weight:800;color:#202536;background:linear-gradient(115deg,#fff,#EAFBFF)}
+.chat-history-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:17px;font-weight:800}
 .chat-history-list{overflow:auto;min-height:0;flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
-.chat-history-item{display:flex;align-items:center;gap:8px;border:1px solid #e8ebf2;background:#fafbfe;border-radius:14px;padding:11px}
+.chat-history-item{display:flex;align-items:center;gap:8px;padding:11px}
 .chat-history-open{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--text);font:700 11px Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere}
 .chat-history-open small{display:block;color:var(--muted);font-weight:500;margin-top:5px}
-.chat-history-delete{flex:none;border:1px solid #CDEEFF;background:#EAFBFF;color:#087BFF;border-radius:9px;padding:8px;font-size:11px;cursor:pointer}
+.chat-history-delete{flex:none;padding:8px;font-size:11px;cursor:pointer}
 .chat-history-empty{padding:24px 12px;color:var(--muted);font-size:12px;text-align:center}
-.chat-head{flex:none;padding:17px 18px;background:linear-gradient(115deg,#fff,#EAFBFF);color:#202536;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #CDEEFF}
-.chat-brand{display:flex;align-items:center;gap:11px}.chat-avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#00CFFF,#0756D8);display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 7px 18px #087BFF35}
-.chat-brand strong{display:block;font-size:13px;letter-spacing:.01em}.chat-brand small{display:block;color:#7b8495;font-size:10px;margin-top:3px}
-.chat-close{border:1px solid #e5e7ed;background:#fff;color:#525b6b;border-radius:11px;width:36px;height:36px;font-size:20px;cursor:pointer;box-shadow:0 3px 10px #26324a0b}
-.chat-toolbar{padding:11px 14px;background:#fff;border-bottom:1px solid #edf0f5}
-.chat-tool-btn{border:1px solid #e5e8ef;background:#f7f8fb;color:#515b6d;border-radius:11px;padding:10px 14px;font:800 11px Inter,sans-serif;cursor:pointer;transition:.18s}
-.chat-tool-btn.primary{background:#EAFBFF;border-color:#CDEEFF;color:#0756D8;box-shadow:none}
-.chat-messages{min-height:0;padding:18px 16px;display:flex;flex-direction:column;gap:13px;overflow:auto;flex:1;background:radial-gradient(ellipse at 12% 0%,#EAFBFF 0,transparent 34%),#ffffff}
-.chat-bubble{max-width:88%;padding:12px 15px;border-radius:17px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 4px 14px #27334b0a}
-.chat-bubble.bot{align-self:flex-start;background:#fff;color:#303849;border:1px solid #edf0f5;border-bottom-left-radius:6px}
-.chat-bubble.user{align-self:flex-end;background:linear-gradient(135deg,#087BFF,#00CFFF);color:#fff;border-bottom-right-radius:6px;box-shadow:0 6px 16px #087BFF26}
-.chat-typing{color:#7b8495;font-size:10px;padding:0 17px 9px;background:#ffffff}
-.chat-compose{flex:none;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e9ecf2;display:flex;align-items:flex-end;gap:8px;background:#fff}
-.chat-compose textarea{flex:1;min-width:0;resize:none;height:44px;min-height:44px;max-height:132px;overflow-y:auto;border:1px solid #e2e6ee;border-radius:15px;background:#f8f9fc;color:#252d3d;padding:12px 14px;font:500 16px/1.5 Inter,sans-serif;outline:none;box-shadow:inset 0 1px 2px #202a3a08}
-.chat-compose textarea:focus{border-color:#00CFFF;background:#fff;box-shadow:0 0 0 3px #087BFF12}
-.chat-compose textarea.expanded{position:fixed;z-index:100002;left:4vw;top:12vh;width:92vw;height:68vh!important;max-height:68vh;min-height:68vh;background:#fff;box-shadow:0 18px 60px #11182735;border:1px solid #00CFFF;border-radius:18px;padding:18px;font-size:16px}
-.chat-compose .chat-compose-btn{width:42px;height:42px;flex:none;border:1px solid #e5e7eb;border-radius:13px;background:#fff;color:#596273;font-size:19px;display:grid;place-items:center;cursor:pointer}
+.chat-head{flex:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-brand{display:flex;align-items:center;gap:11px}.chat-avatar{width:42px;height:42px;display:grid;place-items:center;font-weight:900}
+.chat-brand strong{display:block;font-size:13px;letter-spacing:.01em}.chat-brand small{display:block;font-size:10px;margin-top:3px}
+.chat-close{width:36px;height:36px;font-size:20px;cursor:pointer}
+.chat-toolbar{padding:11px 14px}
+.chat-tool-btn{padding:10px 14px;font:800 11px Inter,sans-serif;cursor:pointer;transition:.18s}
+.chat-messages{min-height:0;padding:18px 16px;display:flex;flex-direction:column;gap:13px;overflow:auto;flex:1}
+.chat-bubble{max-width:88%;padding:12px 15px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble.bot{align-self:flex-start}
+.chat-bubble.user{align-self:flex-end}
+.chat-typing{font-size:10px;padding:0 17px 9px}
+.chat-compose{flex:none;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px}
+.chat-compose textarea{flex:1;min-width:0;resize:none;height:44px;min-height:44px;max-height:132px;overflow-y:auto;padding:12px 14px;font:500 16px/1.5 Inter,sans-serif}
+.chat-compose textarea.expanded{position:fixed;z-index:100002;left:4vw;top:12vh;width:92vw;height:68vh!important;max-height:68vh;min-height:68vh;padding:18px;font-size:16px}
+.chat-compose .chat-compose-btn{width:42px;height:42px;flex:none;font-size:19px;display:grid;place-items:center;cursor:pointer}
 .chat-compose .chat-clear[hidden]{display:none}
-.chat-send{width:46px;height:46px;flex:none;border:0;border-radius:14px;background:linear-gradient(135deg,#087BFF,#00CFFF);color:white;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 6px 15px #087BFF30}
+.chat-send{width:46px;height:46px;flex:none;font-size:18px;font-weight:900;cursor:pointer}
 .chat-send:disabled{opacity:.45;cursor:not-allowed}
 .chat-compose.expanded{position:relative;z-index:100001}
-@media(max-width:620px){.chat-fab{right:14px;bottom:78px;padding:11px 13px}.chat-panel{inset:0;width:100%;height:100vh;height:100dvh;border-radius:0}}
+@media(max-width:620px){.chat-fab{right:14px;bottom:78px;padding:11px 13px}.chat-panel{inset:0;width:100%;height:100vh;height:100dvh}}
 
 /* Shared footer/chat across every SKIEESTORE customer page */
 .xp-footer{display:block}
 .xp-footer .xp-foot-copy{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .xp-footer .xp-foot-copy>span{min-width:0}
-.xp-footer .chat-fab{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:65;width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:linear-gradient(145deg,#087BFF,#087BFF);color:#fff;box-shadow:0 7px 20px #087BFF55}
+.xp-footer .chat-fab{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:65;width:56px;height:56px;flex:0 0 56px}
 .xp-footer .chat-fab svg{width:31px;height:31px}
 @media(max-width:760px){
  .xp-footer{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
@@ -81,8 +78,8 @@
 /* SKIEESTORE responsive hardening — layout-only, all customer pages */
 html{width:100%;max-width:100%;overflow-x:clip}
 body{width:100%;max-width:100%;overflow-x:clip}
-img,svg,video,canvas,iframe{max-width:100%}
-button,input,select,textarea{max-width:100%;min-width:0}
+img, svg, video, canvas, iframe{max-width:100%}
+button, input, select, textarea{max-width:100%;min-width:0}
 :where(main,section,article,aside,header,footer,nav,form,fieldset){min-width:0}
 :where(h1,h2,h3,h4,p,a,button,label,small,strong,span){overflow-wrap:anywhere}
 :where(.container,.wrap,.main,.content,.page,.panel,.card,.section,.intro,.form,.form-row,.row,.grid,.games,.products,.detail-layout,.detail-main,.summary-card){min-width:0;max-width:100%}
@@ -106,7 +103,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
   :where(.form input,.form select,.form textarea){width:100%}
   :where(.btn,.button,.primary,.submit-btn){min-height:44px}
   :where(.section-head,.panel-head,.panelhead){flex-wrap:wrap;align-items:stretch}
-  :where(.section-head)>*,:where(.panel-head)>*,:where(.panelhead)>*{min-width:0}
+  :where(.section-head)>*, :where(.panel-head)>*, :where(.panelhead)>*{min-width:0}
   :where(.content-grid,.two-column,.detail-layout){grid-template-columns:minmax(0,1fr)}
   :where(.gamegrid,.games,.products,.product-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
   :where(.bottomnav){padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -142,17 +139,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 
 /* Exact user-supplied SKIEESTORE logo */
 .brand-image{display:flex;align-items:center;flex:0 1 220px;min-width:0}.brand-image img{display:block;width:220px;height:auto;max-height:64px;object-fit:contain;object-position:left center;background:transparent}.xp-foot-brand{display:inline-flex;align-items:center;justify-content:flex-start;background:transparent}.xp-foot-logo{display:block;width:240px;height:auto;max-height:90px;max-width:100%;object-fit:contain;background:transparent}@media(max-width:620px){.brand-image{flex-basis:170px}.brand-image img{width:170px;max-height:52px}.xp-foot-logo{width:200px;max-height:76px}}
-
-/* FINAL CHATBOT BRAND: blue/cyan only */
-#chatToggle,.chat-fab,.xp-footer .chat-fab{background:linear-gradient(135deg,#087BFF 0%,#00CFFF 100%)!important;color:#fff!important;border:0!important;box-shadow:0 7px 22px rgba(8,123,255,.28)!important;filter:none!important;text-shadow:none!important}
-#chatPanel,.chat-panel{background:#fff!important;box-shadow:none!important;filter:none!important}
-#chatPanel .chat-avatar,.chat-panel .chat-avatar,.chat-avatar{background:linear-gradient(135deg,#00CFFF 0%,#0756D8 100%)!important;box-shadow:0 6px 18px rgba(8,123,255,.22)!important}
-#chatPanel .chat-send,#chatPanel button.chat-send,.chat-panel .chat-send,.chat-send,button.chat-send{background:linear-gradient(135deg,#087BFF 0%,#00CFFF 100%)!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(8,123,255,.25)!important;filter:none!important}
-#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user,.chat-bubble.user{background:#2563EB!important;color:#fff!important;box-shadow:none!important}
-#chatPanel .chat-messages,.chat-panel .chat-messages,.chat-messages{background:radial-gradient(ellipse at 12% 0%,rgba(0,207,255,.10) 0%,transparent 36%),#fff!important}
-#chatPanel .chat-head,#chatPanel .chat-history-head,.chat-panel .chat-head,.chat-panel .chat-history-head{background:linear-gradient(115deg,#fff,#EAFBFF)!important;border-color:#CDEEFF!important}
-#chatPanel .chat-compose textarea:focus,.chat-panel .chat-compose textarea:focus{border-color:#00CFFF!important;box-shadow:0 0 0 3px rgba(8,123,255,.12)!important}
-#chatPanel .chat-tool-btn.primary,.chat-panel .chat-tool-btn.primary,.chat-tool-btn.primary{background:#EAFBFF!important;border-color:#BFEFFF!important;color:#0756D8!important;box-shadow:none!important}
+#chatPanel .chat-compose textarea:focus{border-color:#00CFFF!important;box-shadow:0 0 0 3px rgba(8,123,255,.12)!important}
 
 /* Shared header navigation SVGs: one consistent icon system across customer pages. */
 .header .nav a{display:inline-flex;align-items:center;gap:8px}
@@ -160,12 +147,10 @@ button,input,select,textarea{max-width:100%;min-width:0}
 .header .nav .skiee-svg-box svg{display:block!important;width:24px!important;height:24px!important;visibility:visible!important;opacity:1!important}
 
 
-.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"],
-.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] *{
+.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"], .xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] *{
   color:#087BFF!important
 }
-.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] svg,
-.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] svg *{
+.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] svg, .xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] svg *{
   fill:#087BFF!important;stroke:#087BFF!important
 }
 
@@ -219,27 +204,17 @@ body:not(.chat-open) main {
   padding-bottom: 0 !important;
   margin-bottom: 0 !important;
 }
-body:not(.chat-open) footer.xp-footer#footer,
-body:not(.chat-open) #footer.xp-footer,
-body:not(.chat-open) footer.xp-footer {
+body:not(.chat-open) footer.xp-footer#footer, body:not(.chat-open) #footer.xp-footer, body:not(.chat-open) footer.xp-footer {
   padding-bottom: 82px !important;
   margin-bottom: 0 !important;
 }
 
 
 /* XP-SAFE-001: single clean header search bar and page-specific visibility. */
-body.skiee-search-hidden #headerSearchToggle,
-body.skiee-search-hidden #mainHeaderSearchToggle,
-body.skiee-search-hidden .header-search-btn,
-body.skiee-search-hidden .header-search-toggle,
-body.skiee-search-hidden .guide-search,
-body.skiee-search-hidden #headerSearchPanel,
-body.skiee-search-hidden #mainHeaderSearchPanel{
+body.skiee-search-hidden #headerSearchToggle, body.skiee-search-hidden #mainHeaderSearchToggle, body.skiee-search-hidden .header-search-btn, body.skiee-search-hidden .header-search-toggle, body.skiee-search-hidden .guide-search, body.skiee-search-hidden #headerSearchPanel, body.skiee-search-hidden #mainHeaderSearchPanel{
   display:none!important;
 }
-.header-search-toggle,
-.header-search-btn,
-#mainHeaderSearchToggle{
+.header-search-toggle, .header-search-btn, #mainHeaderSearchToggle{
   display:grid!important;
   place-items:center!important;
   width:40px!important;
@@ -253,22 +228,16 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   color:#0F172A!important;
   cursor:pointer!important;
 }
-.header-search-toggle svg,
-.header-search-btn svg,
-#mainHeaderSearchToggle svg{
+.header-search-toggle svg, .header-search-btn svg, #mainHeaderSearchToggle svg{
   display:block!important;
   width:21px!important;
   height:21px!important;
 }
-.header-search-toggle.is-search-open,
-.header-search-btn.is-search-open,
-#mainHeaderSearchToggle.is-search-open{
+.header-search-toggle.is-search-open, .header-search-btn.is-search-open, #mainHeaderSearchToggle.is-search-open{
   background:#FFE4E6!important;
 }
-.header-search-panel[hidden],
-.main-header-search-panel[hidden]{display:none!important}
-.header-search-panel,
-.main-header-search-panel{
+.header-search-panel[hidden], .main-header-search-panel[hidden]{display:none!important}
+.header-search-panel, .main-header-search-panel{
   position:relative!important;
   z-index:60!important;
   padding:10px 0!important;
@@ -276,12 +245,10 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   border:0!important;
   box-shadow:none!important;
 }
-.header-search-panel>.container,
-.main-header-search-panel>.container{
+.header-search-panel>.container, .main-header-search-panel>.container{
   position:relative!important;
 }
-.header-search-panel .searchbox,
-.main-header-search-panel .searchbox{
+.header-search-panel .searchbox, .main-header-search-panel .searchbox{
   display:flex!important;
   align-items:center!important;
   gap:10px!important;
@@ -296,8 +263,7 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   border-radius:10px!important;
   box-shadow:none!important;
 }
-.header-search-panel .searchbox>svg,
-.main-header-search-panel .searchbox>svg{
+.header-search-panel .searchbox>svg, .main-header-search-panel .searchbox>svg{
   display:block!important;
   width:19px!important;
   height:19px!important;
@@ -306,8 +272,7 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   color:#0F172A!important;
   opacity:1!important;
 }
-.header-search-panel .searchbox input,
-.main-header-search-panel .searchbox input{
+.header-search-panel .searchbox input, .main-header-search-panel .searchbox input{
   display:block!important;
   flex:1 1 auto!important;
   width:100%!important;
@@ -322,14 +287,12 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
   color:#0F172A!important;
   font:600 14px Inter,system-ui,sans-serif!important;
 }
-.header-search-panel .searchbox input:focus,
-.main-header-search-panel .searchbox input:focus{
+.header-search-panel .searchbox input:focus, .main-header-search-panel .searchbox input:focus{
   border:0!important;
   outline:none!important;
   box-shadow:none!important;
 }
-#searchSuggestions,
-#topupSearchResults{
+#searchSuggestions, #topupSearchResults{
   position:absolute!important;
   top:calc(100% + 8px)!important;
   left:0!important;
@@ -349,19 +312,7 @@ body.skiee-search-hidden #mainHeaderSearchPanel{
 *, *::before, *::after {
   -webkit-tap-highlight-color: transparent !important;
 }
-*:focus,
-*:focus-visible,
-*:active,
-summary:focus,
-summary:focus-visible,
-details:focus,
-details:focus-visible,
-button:focus,
-button:focus-visible,
-a:focus,
-a:focus-visible,
-[tabindex]:focus,
-[tabindex]:focus-visible {
+*:focus, *:focus-visible, *:active, summary:focus, summary:focus-visible, details:focus, details:focus-visible, button:focus, button:focus-visible, a:focus, a:focus-visible, [tabindex]:focus, [tabindex]:focus-visible {
   outline: none !important;
   outline-width: 0 !important;
   outline-offset: 0 !important;
@@ -369,42 +320,25 @@ a:focus-visible,
 
 
 /* GLOBAL COMPACT HEADER — consistent height across all customer pages */
-header.header,
-header.site-header,
-header.top {
+header.header, header.site-header, header.top {
   box-sizing: border-box !important;
   height: auto !important;
   min-height: auto !important;
   padding: 6px 12px !important;
 }
-header.header > .headrow,
-header.header > .container.headrow,
-header.site-header > .headrow,
-header.site-header > .container.headrow,
-header.top > .headrow,
-header.top > .container.headrow {
+header.header > .headrow, header.header > .container.headrow, header.site-header > .headrow, header.site-header > .container.headrow, header.top > .headrow, header.top > .container.headrow {
   height: auto !important;
   min-height: auto !important;
   padding: 0 !important;
 }
 @media (max-width: 620px) {
-  header.header,
-  header.site-header,
-  header.top { padding: 6px 12px !important; }
-  header.header > .headrow,
-  header.header > .container.headrow,
-  header.site-header > .headrow,
-  header.site-header > .container.headrow,
-  header.top > .headrow,
-  header.top > .container.headrow { height: auto !important; min-height: auto !important; }
+  header.header, header.site-header, header.top { padding: 6px 12px !important; }
+  header.header > .headrow, header.header > .container.headrow, header.site-header > .headrow, header.site-header > .container.headrow, header.top > .headrow, header.top > .container.headrow { height: auto !important; min-height: auto !important; }
 }
 
 
 /* FINAL COMPACT FLOATING HEADER — all customer HTML pages */
-body > header.header,
-body > header.site-header,
-body > header.top,
-body > header.auth-header {
+body > header.header, body > header.site-header, body > header.top, body > header.auth-header {
   position: sticky !important;
   top: 8px !important;
   z-index: 100010 !important;
@@ -414,19 +348,12 @@ body > header.auth-header {
   min-height: unset !important;
   height: auto !important;
 }
-body > header.header > .container.headrow,
-body > header.site-header > .container.headrow,
-body > header.top > .container.headrow,
-body > header.header > .headrow,
-body > header.site-header > .headrow,
-body > header.top > .headrow {
+body > header.header > .container.headrow, body > header.site-header > .container.headrow, body > header.top > .container.headrow, body > header.header > .headrow, body > header.site-header > .headrow, body > header.top > .headrow {
   height: auto !important;
   min-height: unset !important;
   padding: 0 !important;
 }
-body > header.header .brand-image img,
-body > header.site-header .brand-image img,
-body > header.top .brand-image img {
+body > header.header .brand-image img, body > header.site-header .brand-image img, body > header.top .brand-image img {
   display: block !important;
   width: auto !important;
   height: 32px !important;
@@ -435,15 +362,7 @@ body > header.top .brand-image img {
   max-width: min(48vw, 190px) !important;
   object-fit: contain !important;
 }
-body > header.header .header-search-toggle:not([hidden]),
-body > header.header .header-search-btn:not([hidden]),
-body > header.header #mainHeaderSearchToggle:not([hidden]),
-body > header.site-header .header-search-toggle:not([hidden]),
-body > header.site-header .header-search-btn:not([hidden]),
-body > header.site-header #mainHeaderSearchToggle:not([hidden]),
-body > header.top .header-search-toggle:not([hidden]),
-body > header.top .header-search-btn:not([hidden]),
-body > header.top #mainHeaderSearchToggle:not([hidden]) {
+body > header.header .header-search-toggle:not([hidden]), body > header.header .header-search-btn:not([hidden]), body > header.header #mainHeaderSearchToggle:not([hidden]), body > header.site-header .header-search-toggle:not([hidden]), body > header.site-header .header-search-btn:not([hidden]), body > header.site-header #mainHeaderSearchToggle:not([hidden]), body > header.top .header-search-toggle:not([hidden]), body > header.top .header-search-btn:not([hidden]), body > header.top #mainHeaderSearchToggle:not([hidden]) {
   display: grid !important;
   place-items: center !important;
   box-sizing: border-box !important;
@@ -456,15 +375,7 @@ body > header.top #mainHeaderSearchToggle:not([hidden]) {
   padding: 0 !important;
   border-radius: 10px !important;
 }
-body > header.header .header-search-toggle svg,
-body > header.header .header-search-btn svg,
-body > header.header #mainHeaderSearchToggle svg,
-body > header.site-header .header-search-toggle svg,
-body > header.site-header .header-search-btn svg,
-body > header.site-header #mainHeaderSearchToggle svg,
-body > header.top .header-search-toggle svg,
-body > header.top .header-search-btn svg,
-body > header.top #mainHeaderSearchToggle svg {
+body > header.header .header-search-toggle svg, body > header.header .header-search-btn svg, body > header.header #mainHeaderSearchToggle svg, body > header.site-header .header-search-toggle svg, body > header.site-header .header-search-btn svg, body > header.site-header #mainHeaderSearchToggle svg, body > header.top .header-search-toggle svg, body > header.top .header-search-btn svg, body > header.top #mainHeaderSearchToggle svg {
   width: 20px !important;
   height: 20px !important;
 }
@@ -477,99 +388,70 @@ body > header.top #mainHeaderSearchToggle svg {
  --line:#E2E8F0;--accent:#087BFF;--accent2:#087BFF;--soft:#EFF8FF;
  --shadow:0 8px 24px rgba(15,23,42,.055);
 }
-html[data-theme="light"],html,body{color-scheme:light;background:#F8FAFC;color:#172033}
-body,main{color:#172033}
+html[data-theme="light"], html, body{color-scheme:light;background:#F8FAFC;color:#172033}
+body, main{color:#172033}
 .topline{background:#087BFF!important;color:#fff!important}
-.header,body>header,.header-search-panel,.main-header-search-panel{
+.header, body>header, .header-search-panel, .main-header-search-panel{
  background:#fff!important;border-color:#E2E8F0!important;box-shadow:0 2px 12px rgba(15,23,42,.035)!important;
 }
-.nav,.header .nav,.nav.skiee-global-nav{
+.nav, .header .nav, .nav.skiee-global-nav{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:12px!important;box-shadow:none!important;
 }
-.nav a,.header .nav a,.nav.skiee-global-nav a{
+.nav a, .header .nav a, .nav.skiee-global-nav a{
  background:#fff!important;color:#475569!important;border:1px solid transparent!important;border-radius:9px!important;box-shadow:none!important;
 }
-.nav a.active,.nav a[aria-current="page"],.header .nav a.active,
-nav.skiee-mobile-nav a.active,nav.skiee-mobile-nav a[aria-current="page"],
-.bottomnav a.active,.bottomnav a[aria-current="page"],.skiee-bottom-nav .nav-item.active{
+.nav a.active, .nav a[aria-current="page"], .header .nav a.active, nav.skiee-mobile-nav a.active, nav.skiee-mobile-nav a[aria-current="page"], .bottomnav a.active, .bottomnav a[aria-current="page"], .skiee-bottom-nav .nav-item.active{
  background:#EFF8FF!important;background-color:#EFF8FF!important;color:#087BFF!important;
  border-color:#C7E2FF!important;box-shadow:none!important;
 }
-.header-search-btn,.header-search-toggle,#mainHeaderSearchToggle{
+.header-search-btn, .header-search-toggle, #mainHeaderSearchToggle{
  background:#EFF8FF!important;color:#087BFF!important;border:1px solid #D7E9FA!important;border-radius:10px!important;box-shadow:none!important;
 }
-.skiee-icon-box,.feature .ficon{
+.skiee-icon-box, .feature .ficon{
  background:#EFF8FF!important;border:1px solid #DCEAF7!important;border-radius:12px!important;box-shadow:none!important;
 }
-main .hero-card,main .gamecard,main .product,main .feature,main .promoboxmain .faq-home-item,main .faq-item,main .faq-card,
-main .faq-question,main .accordion-item,main details.faq,main details.faq-item,
-main .state,main .notice,main .info-card,.product-choice,.shortcut-card,.payment-option{
+main .hero-card, main .gamecard, main .product, main .feature, main .promoboxmain .faq-home-item, main .faq-item, main .faq-card, main .faq-question, main .accordion-item, main details.faq, main details.faq-item, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;
  box-shadow:0 4px 16px rgba(15,23,42,.045)!important;color:#172033!important;
 }
-main .gamecard:hover,main .product:hover,main .feature:hover,
-main .faq-home-item:hover,main .faq-item:hover,.product-choice:hover,
-.shortcut-card:hover,.payment-option:hover{
+main .gamecard:hover, main .product:hover, main .feature:hover, main .faq-home-item:hover, main .faq-item:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
  border-color:#B9D9FF!important;box-shadow:0 8px 22px rgba(8,123,255,.08)!important;
 }
-main button,main .btn,main .primary,main .catalog-more,main .product button,
-main .chip,.header-menu-panel a{
+main button, main .btn, main .primary, main .catalog-more, main .product button, main .chip, .header-menu-panel a{
  border-radius:10px!important;box-shadow:none!important;
  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease!important;
 }
-main .primary,main .btn-primary,main .product button:not(:disabled),main .catalog-more,
-.chat-send,.chat-compose .chat-compose-btn{
+main .primary, main .btn-primary, main .product button:not(:disabled), main .catalog-more{
  background:#087BFF!important;color:#fff!important;border:1px solid #087BFF!important;
 }
-main .primary:hover,main .btn-primary:hover,main .product button:not(:disabled):hover,
-main .catalog-more:hover,.chat-send:hover{
+main .primary:hover, main .btn-primary:hover, main .product button:not(:disabled):hover, main .catalog-more:hover{
  background:#0669DC!important;border-color:#0669DC!important;box-shadow:0 5px 14px rgba(8,123,255,.16)!important;
 }
 main .chip{background:#fff!important;color:#64748B!important;border:1px solid #E2E8F0!important}
-main .chip.active,main .chip.active:hover{
+main .chip.active, main .chip.active:hover{
  background:#EFF8FF!important;color:#087BFF!important;border-color:#9CCBFF!important;box-shadow:none!important;
 }
-main input:not([type=checkbox]):not([type=radio]):not([type=submit]),
-main select,main textarea,main .searchbox,.header-search-panel .searchbox,
-.main-header-search-panel .searchbox{
+main input:not([type=checkbox]):not([type=radio]):not([type=submit]), main select, main textarea, main .searchbox, .header-search-panel .searchbox, .main-header-search-panel .searchbox{
  background:#fff!important;color:#172033!important;border:1px solid #DCE5EF!important;
  border-radius:10px!important;box-shadow:none!important;
 }
-main input:focus,main select:focus,main textarea:focus{
+main input:focus, main select:focus, main textarea:focus{
  border-color:#087BFF!important;outline:3px solid rgba(8,123,255,.12)!important;outline-offset:1px!important;
 }
-main h1,main h2,main h3,main h4{color:#172033!important}.xp-footer h3,.xp-footer h4{color:#090D16!important}
-main .price,main .product-price,main .nominal-price,main .checkout-total{color:#0756B8!important}
+main h1, main h2, main h3, main h4{color:#172033!important}.xp-footer h3, .xp-footer h4{color:#090D16!important}
+main .price, main .product-price, main .nominal-price, main .checkout-total{color:#0756B8!important}
 
-.faq-home-item,.faq-item,.faq-card,.faq-question,.accordion-item,.help-faq-item,details.faq,details.faq-item{
+.faq-home-item, .faq-item, .faq-card, .faq-question, .accordion-item, .help-faq-item, details.faq, details.faq-item{
  background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(15,23,42,.045)!important;
 }
-.xp-footer#footer,footer.xp-footer,#footer.xp-footer{
+.xp-footer#footer, footer.xp-footer, #footer.xp-footer{
  background:#fff!important;border-top:1px solid #E2E8F0!important;border-radius:0!important;box-shadow:none!important;
 }
-.xp-footer h3,.xp-footer .xp-foot-meta-row strong{color:#090D16!important}
-.xp-footer .xp-foot-desc,.xp-footer .xp-foot-meta-row>span:last-child{color:#090D16!important}
-.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row a{color:#2563EB!important}
-#chatToggle,.chat-fab,.xp-footer .chat-fab{
- background:linear-gradient(135deg,#087BFF,#22C7E8)!important;color:#fff!important;
- border:0!important;border-radius:50%!important;box-shadow:0 6px 18px rgba(8,123,255,.24)!important;
-}
-#chatPanel,.chat-panel{background:#fff!important;color:#172033!important;border:0!important;box-shadow:none!important}
-#chatPanel .chat-head,#chatPanel .chat-history-head,.chat-panel .chat-head,.chat-panel .chat-history-head{
- background:#fff!important;color:#172033!important;border-bottom:1px solid #E2E8F0!important;
-}
-#chatPanel .chat-toolbar,.chat-panel .chat-toolbar{background:#fff!important;border-bottom:1px solid #E2E8F0!important}
-#chatPanel .chat-messages,.chat-panel .chat-messages,.chat-messages{background:#F8FAFC!important;background-image:none!important}
-#chatPanel .chat-bubble,.chat-panel .chat-bubble,.chat-bubble{border:1px solid #E2E8F0!important;border-radius:14px!important;box-shadow:none!important}
-#chatPanel .chat-bubble.bot,.chat-panel .chat-bubble.bot{background:#fff!important;color:#172033!important}
-#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user{background:#2563EB!important;color:#fff!important;border-color:#2563EB!important}
-#chatPanel .chat-compose,.chat-panel .chat-compose{background:#fff!important;border-top:1px solid #E2E8F0!important}
-#chatPanel .chat-tool-btn,#chatPanel .chat-close,.chat-panel .chat-tool-btn,.chat-panel .chat-close{
- background:#fff!important;color:#172033!important;border:1px solid #E2E8F0!important;border-radius:10px!important;box-shadow:none!important;
-}
-#chatPanel .chat-tool-btn.primary,.chat-panel .chat-tool-btn.primary{background:#EFF8FF!important;color:#0756B8!important;border-color:#C7E2FF!important}
-[fill="#FFD600"],[fill="#FACC15"]{fill:#087BFF!important}
-[stroke="#0F172A"],[stroke="#0f172a"],[stroke="#191b22"]{stroke:#334155!important}
+.xp-footer h3, .xp-footer .xp-foot-meta-row strong{color:#090D16!important}
+.xp-footer .xp-foot-desc, .xp-footer .xp-foot-meta-row>span:last-child{color:#090D16!important}
+.xp-footer .xp-foot-links a, .xp-footer .xp-foot-contact a, .xp-footer .xp-foot-meta-row a{color:#2563EB!important}
+[fill="#FFD600"], [fill="#FACC15"]{fill:#087BFF!important}
+[stroke="#0F172A"], [stroke="#0f172a"], [stroke="#191b22"]{stroke:#334155!important}
 
 
 
@@ -621,6 +503,6 @@ main .price,main .product-price,main .nominal-price,main .checkout-total{color:#
 .chat-bubble.bot a.chat-escalation-link{font-weight:700}
 
 /* AI SKIEE text-selection isolation. */
-#chatPanel,#chatToggle{-webkit-user-select:none;user-select:none}
-#chatPanel .chat-messages,#chatPanel .chat-messages *{-webkit-user-select:text;user-select:text}
+#chatPanel, #chatToggle{-webkit-user-select:none;user-select:none}
+#chatPanel .chat-messages, #chatPanel .chat-messages *{-webkit-user-select:text;user-select:text}
 #chatPanel .chat-compose textarea{-webkit-user-select:text;user-select:text}

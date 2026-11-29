@@ -2,8 +2,7 @@
    Visual-only overrides. Preserve the existing HTML structure, layout,
    responsive geometry, navigation, IDs, data attributes and JavaScript. */
 
-:root,
-html[data-theme="light"]{
+:root, html[data-theme="light"]{
   color-scheme:light;
   --theme-bg:#FFFFFF;
   --theme-surface:#F8FAFC;
@@ -46,48 +45,43 @@ html[data-theme="light"]{
 body{background:var(--theme-bg)!important;color:var(--theme-text)!important}
 body{font-family:Inter,sans-serif}
 :where(h1,h2,h3,.section-title){font-family:"Plus Jakarta Sans",sans-serif}
-h1{font-weight:800}h2{font-weight:700}h3,.section-title{font-weight:600}
+h1{font-weight:800}h2{font-weight:700}h3, .section-title{font-weight:600}
 :where(button,input,select,textarea,label){font-family:Inter,sans-serif}
-input,select,textarea{font-size:16px}
+input, select, textarea{font-size:16px}
 :where(.price,.product-price,.nominal-price,[class*="price"],[class*="nominal"]){font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
 ::selection{background:#DBEAFE;color:#1E3A8A}
 
 /* Header and existing navigation: skin only. */
 .topline{background:#2563EB!important;color:#fff!important}
-body>header,.header,header.header,.header-search-panel,.main-header-search-panel{
+body>header, .header, header.header, .header-search-panel, .main-header-search-panel{
   background:rgba(255,255,255,.97)!important;
   border-color:var(--theme-line)!important;
   box-shadow:0 2px 12px rgba(15,23,42,.035)!important;
 }
-.nav,.header .nav,.nav.skiee-global-nav{
+.nav, .header .nav, .nav.skiee-global-nav{
   background:#fff!important;border:1px solid var(--theme-line)!important;
   border-radius:var(--theme-radius-md)!important;box-shadow:none!important;
 }
-.nav a,.header .nav a,.nav.skiee-global-nav a{
+.nav a, .header .nav a, .nav.skiee-global-nav a{
   color:var(--theme-muted)!important;border-color:transparent!important;
   border-radius:var(--theme-radius-sm)!important;background:transparent!important;
 }
-.nav a:hover,.nav a.active,.nav a[aria-current="page"],
-.skiee-bottom-nav .nav-item.active,.skiee-bottom-nav .nav-item[aria-current="page"]{
+.nav a:hover, .nav a.active, .nav a[aria-current="page"], .skiee-bottom-nav .nav-item.active, .skiee-bottom-nav .nav-item[aria-current="page"]{
    color:#2563EB!important;background:#FFFFFF!important;
    border-color:#2563EB!important;box-shadow:none!important;
 }
 /* Existing cards, banners and content surfaces. */
-main .hero-card,main .gamecard,main .product,main .feature,main .promoboxmain .faq-home-item,main .faq-item,main .faq-card,
-main .faq-question,main .accordion-item,main details.faq,main details.faq-item,
-main .state,main .notice,main .info-card,.product-choice,.shortcut-card,.payment-option{
+main .hero-card, main .gamecard, main .product, main .feature, main .promoboxmain .faq-home-item, main .faq-item, main .faq-card, main .faq-question, main .accordion-item, main details.faq, main details.faq-item, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
   color:var(--theme-text)!important;background:var(--theme-surface-raised)!important;
   border:1px solid var(--theme-line)!important;border-radius:var(--theme-radius-lg)!important;
   box-shadow:var(--theme-shadow)!important;
 }
-main .gamecard:hover,main .product:hover,main .feature:hover,
-main .faq-home-item:hover,main .faq-item:hover,.product-choice:hover,
-.shortcut-card:hover,.payment-option:hover{
+main .gamecard:hover, main .product:hover, main .feature:hover, main .faq-home-item:hover, main .faq-item:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
   border-color:var(--theme-blue-border)!important;box-shadow:var(--theme-shadow-hover)!important;
 }
 
-main h1,main h2,main h3,main h4,.xp-footer h3,.xp-footer h4{color:var(--theme-text)}
-main .kicker,main .eyebrow,main .price,main .product-price,main .nominal-price{
+main h1, main h2, main h3, main h4, .xp-footer h3, .xp-footer h4{color:var(--theme-text)}
+main .kicker, main .eyebrow, main .price, main .product-price, main .nominal-price{
   color:var(--theme-blue)!important;
 }
 .gamecard{
@@ -100,60 +94,41 @@ main .kicker,main .eyebrow,main .price,main .product-price,main .nominal-price{
 .gameinfo small{color:var(--theme-muted)!important}
 
 /* Existing buttons, filters and fields: no sizing or positioning overrides. */
-main main .btn,main .primary,main .catalog-more,main .product 
-main .chip,.header-menu-panel a{
+main main .btn, main .primary, main .catalog-more, main .product 
+main .chip, .header-menu-panel a{
   border-radius:var(--theme-radius-sm)!important;box-shadow:none!important;
 }
-main .primary,main .btn-primary,main .product button:not(:disabled),main .catalog-more{
+main .primary, main .btn-primary, main .product button:not(:disabled), main .catalog-more{
   color:#fff!important;background:#2563EB!important;border-color:#2563EB!important;
 }
-.chat-send,.chat-compose .chat-compose-btn{color:#fff!important;background:var(--theme-blue)!important;border-color:var(--theme-blue)!important;}
-main .primary:hover,main .btn-primary:hover,main .product button:not(:disabled):hover,main .catalog-more:hover{
+main .primary:hover, main .btn-primary:hover, main .product button:not(:disabled):hover, main .catalog-more:hover{
   background:#2563EB!important;border-color:#2563EB!important;
 }
 main .chip{
   color:var(--theme-muted)!important;background:#fff!important;
   border:1px solid var(--theme-line)!important;
 }
-main .chip.active,main .chip.active:hover{
+main .chip.active, main .chip.active:hover{
    color:#2563EB!important;background:#FFFFFF!important;
    border-color:#2563EB!important;
 }
-main input:not([type=checkbox]):not([type=radio]):not([type=submit]),
-main select,main textarea,main .searchbox,
-.header-search-panel .searchbox,.main-header-search-panel .searchbox{
+main input:not([type=checkbox]):not([type=radio]):not([type=submit]), main select, main textarea, main .searchbox, .header-search-panel .searchbox, .main-header-search-panel .searchbox{
   color:var(--theme-text)!important;background:#fff!important;
   border:1px solid var(--theme-line)!important;border-radius:var(--theme-radius-sm)!important;
   box-shadow:none!important;
 }
-main input:focus,main select:focus,main textarea:focus{
+main input:focus, main select:focus, main textarea:focus{
   border-color:var(--theme-blue)!important;outline:3px solid rgba(29,78,216,.11)!important;
   outline-offset:1px!important;
 }
 
 /* Footer and chat: preserve their existing geometry and behavior. */
-.xp-footer#footer,footer.xp-footer,#footer.xp-footer{
+.xp-footer#footer, footer.xp-footer, #footer.xp-footer{
   background:#fff!important;color:#090D16!important;
   border-top:1px solid var(--theme-line)!important;box-shadow:none!important;
 }
-.xp-footer h3,.xp-footer h4{color:#090D16!important}
-.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,
-.xp-footer .xp-foot-meta-row a{color:#2563EB!important}
-#chatPanel,.chat-panel{background:#fff!important;color:var(--theme-text)!important}
-#chatPanel .chat-head,#chatPanel .chat-history-head,
-.chat-panel .chat-head,.chat-panel .chat-history-head{
-  background:#fff!important;color:var(--theme-text)!important;border-bottom:1px solid var(--theme-line)!important;
-}
-#chatPanel .chat-messages,.chat-panel .chat-messages,.chat-messages{background:var(--theme-surface)!important}
-#chatPanel .chat-bubble,.chat-panel .chat-bubble,.chat-bubble{
-  border:1px solid var(--theme-line)!important;border-radius:14px!important;box-shadow:none!important;
-}
-#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user{
-  color:#fff!important;background:var(--theme-blue)!important;border-color:var(--theme-blue)!important;
-}
-#chatPanel .chat-compose,.chat-panel .chat-compose{
-  background:#fff!important;border-top:1px solid var(--theme-line)!important;
-}
+.xp-footer h3, .xp-footer h4{color:#090D16!important}
+.xp-footer .xp-foot-links a, .xp-footer .xp-foot-contact a, .xp-footer .xp-foot-meta-row a{color:#2563EB!important}
 
 
 /* Final visual-skin pass: neutralize remaining hard-edged legacy surfaces.
@@ -188,47 +163,8 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 .iconbtn,.ghostbtn,.header-search-toggle,.header-search-btn,#mainHeaderSearchToggle) {
   border-radius:var(--theme-radius-sm)!important;
 }
-:where(.primary,.btn-primary,.catalog-more,.product button:not(:disabled),
-.chat-send,.chat-compose .chat-compose-btn) {
-  background:var(--theme-blue)!important;
-  border-color:var(--theme-blue)!important;
-  color:#fff!important;
-}
-
-
-/* Page-specific minimalism skin. Paint-only overrides for legacy Neo classes. */
-:where(.neo-card,.guide-step,.guide-reminder,.intro,.member-plan,.help-card,
-.product-group-icon,.nickname-check-button,.nickname-check-result,
-.chat-history-item,.chat-avatar,.chat-close,.chat-tool-btn,.chat-compose-btn,
-.chat-history-delete,.chat-compose textarea,.chat-send) {
-  color:var(--theme-text)!important;
-  border-color:var(--theme-line)!important;
-  box-shadow:none!important;
-}
-:where(.neo-card,.guide-step,.guide-reminder,.intro,.member-plan,.help-card,
-.chat-history-item) {
-  background:var(--theme-surface-raised)!important;
-  border-radius:var(--theme-radius-lg)!important;
-}
 :where(.guide-kicker,.guide-number,.member-plan .price,.member-plan strong) {
   color:var(--theme-blue)!important;
-}
-:where(.guide-search,.nickname-check-button,.chat-tool-btn,.chat-close,
-.chat-history-delete,.chat-compose-btn) {
-  background:var(--theme-blue-soft)!important;
-  color:var(--theme-blue)!important;
-  border-radius:var(--theme-radius-sm)!important;
-}
-:where(.chat-panel,#chatPanel) {
-  background:#fff!important;color:var(--theme-text)!important;
-  border:1px solid var(--theme-line)!important;border-radius:var(--theme-radius-lg)!important;
-  box-shadow:var(--theme-shadow)!important;
-}
-:where(#chatPanel .chat-bubble,.chat-panel .chat-bubble,.chat-bubble) {
-  border:1px solid var(--theme-line)!important;border-radius:14px!important;box-shadow:none!important;
-}
-:where(#chatPanel .chat-bubble.user,.chat-panel .chat-bubble.user,.chat-bubble.user) {
-  color:#fff!important;background:var(--theme-blue)!important;border-color:var(--theme-blue)!important;
 }
 :where(#chatPanel .chat-compose textarea,.chat-panel .chat-compose textarea) {
   background:#fff!important;color:var(--theme-text)!important;
@@ -238,91 +174,30 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 
 
 /* Specificity-safe overrides for legacy page-level !important declarations. */
-.neo-card,.guide-step,.guide-reminder,.intro,.member-plan,.help-card,
-.product-group-icon,.nickname-check-button,.nickname-check-result,
-.chat-history-item,.chat-avatar,.chat-close,.chat-tool-btn,
-.chat-compose-btn,.chat-history-delete,.chat-compose textarea,.chat-send {
+.neo-card, .guide-step, .guide-reminder, .intro, .member-plan, .help-card, .product-group-icon, .nickname-check-button, .nickname-check-result {
   border:1px solid var(--theme-line)!important;
   border-radius:var(--theme-radius-md)!important;
   box-shadow:none!important;
   color:var(--theme-text)!important;
 }
-.neo-card,.guide-step,.guide-reminder,.intro,.member-plan,.help-card,
-.chat-history-item {
+.neo-card, .guide-step, .guide-reminder, .intro, .member-plan, .help-card {
   background:#fff!important;
 }
-.guide-kicker,.guide-number,.member-plan .price,.member-plan strong {
+.guide-kicker, .guide-number, .member-plan .price, .member-plan strong {
   color:var(--theme-blue)!important;
 }
-.guide-search,.nickname-check-button,.chat-tool-btn,.chat-close,
-.chat-history-delete,.chat-compose-btn {
+.guide-search, .nickname-check-button {
   background:var(--theme-blue-soft)!important;
   color:var(--theme-blue)!important;
-}
-#chatPanel,.chat-panel {
-  background:#fff!important;color:var(--theme-text)!important;
-  border:1px solid var(--theme-line)!important;
-  border-radius:var(--theme-radius-lg)!important;
-  box-shadow:var(--theme-shadow)!important;
-}
-#chatPanel .chat-avatar,#chatPanel .chat-close,#chatPanel .chat-compose-btn,
-#chatPanel .chat-tool-btn,#chatPanel .chat-history-delete,
-#chatPanel .chat-history-item {
-  border:1px solid var(--theme-line)!important;
-  border-radius:var(--theme-radius-sm)!important;
-  box-shadow:none!important;
-}
-#chatPanel .chat-tool-btn.primary {
-  background:var(--theme-blue-soft)!important;color:var(--theme-blue)!important;
-  border-color:var(--theme-blue-border)!important;
-}
-#chatPanel .chat-bubble {
-  border:1px solid var(--theme-line)!important;border-radius:14px!important;
-  box-shadow:none!important;
-}
-#chatPanel .chat-bubble.bot {background:#fff!important;color:var(--theme-text)!important}
-#chatPanel .chat-bubble.user {
-  background:var(--theme-blue)!important;color:#fff!important;
-  border-color:var(--theme-blue)!important;
 }
 #chatPanel .chat-compose textarea {
   background:#fff!important;color:var(--theme-text)!important;
   border:1px solid var(--theme-line)!important;border-radius:var(--theme-radius-sm)!important;
   box-shadow:none!important;
 }
-#chatPanel .chat-send {
-  background:var(--theme-blue)!important;color:#fff!important;
-  border:1px solid var(--theme-blue)!important;border-radius:var(--theme-radius-sm)!important;
-  box-shadow:none!important;
-}
-#chatPanel .chat-compose-btn:active,#chatPanel .chat-send:active,
-#chatPanel .chat-tool-btn:active,#chatPanel .chat-close:active,
-.chat-fab:active {
-  transform:none!important;box-shadow:none!important;
-}
-
-
-/* 2026-11-28: final clean-UI cleanup for catalog, profile and help pages.
-   These rules override legacy inline/page-level Neo-Brutalism declarations.
-   Paint only: no layout, sizing, spacing, position or responsive changes. */
-
-/* Top Up catalog game cards and product-count badges */
-#games.games > .gamecard,
-#games.games > .gamecard:hover,
-#games.games > .gamecard:active {
-  background:#fff!important;
-  color:var(--theme-text)!important;
-  border:1px solid #E5E7EB!important;
-  border-radius:16px!important;
-  box-shadow:0 2px 10px rgba(15,23,42,.045)!important;
+#chatPanel .chat-compose-btn:active, #chatPanel .chat-send:active, #chatPanel .chat-tool-btn:active, #chatPanel .chat-close:active, .chat-fab:active {
   transform:none!important;
 }
-#games.games > .gamecard .gameart,
-#games.games > .gamecard .gameart img {
-  border-radius:12px!important;
-}
-#games.games > .gamecard .gameinfo small,
-#gameGrid .gamecard .gameinfo small,
 .gamegrid .gamecard .gameinfo small {
   color:#2563EB!important;
   background:#EFF6FF!important;
@@ -330,20 +205,19 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
   border-radius:999px!important;
   box-shadow:none!important;
 }
-.product-group,.product-group.open {
+.product-group, .product-group.open {
   background:#fff!important;
   border:1px solid #E5E7EB!important;
   border-radius:14px!important;
   box-shadow:0 2px 10px rgba(15,23,42,.035)!important;
 }
-.product-group-icon,.store-logo-box {
+.product-group-icon, .store-logo-box {
   border:1px solid #E5E7EB!important;
   border-radius:12px!important;
   box-shadow:none!important;
   background:#F8FAFC!important;
 }
-#productSearch,.receiver-box input,.voucher-box input,.field input,
-.payment-option-choice,.payment-option-choice.selected {
+#productSearch, .receiver-box input, .voucher-box input, .field input, .payment-option-choice, .payment-option-choice.selected {
   border:1px solid #E5E7EB!important;
   border-radius:11px!important;
   box-shadow:none!important;
@@ -361,16 +235,14 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 }
 
 /* Profile: login notices, QRIS information, membership cards and help panel */
-.member-alert,.member-notification,
-.member-notification.unread,.profile-bottom,.profile-bottom>a,
-.member-plan,.member-plan.featured {
+.member-alert, .member-notification, .member-notification.unread, .profile-bottom, .profile-bottom>a, .member-plan, .member-plan.featured {
   color:var(--theme-text)!important;
   background:#fff!important;
   border:1px solid #E5E7EB!important;
   border-radius:14px!important;
   box-shadow:0 2px 10px rgba(15,23,42,.035)!important;
 }
-.member-notification.unread,.member-plan.featured {
+.member-notification.unread, .member-plan.featured {
   background:#F8FAFC!important;
 }
 .member-auth-actions .member-plan 
@@ -406,8 +278,7 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 }
 
 /* Help center FAQ and assistance cards */
-.faq-home-item,.faq-item,.faq-card,.faq-question,
-.accordion-item,.help-faq-item,details.faq,details.faq-item {
+.faq-home-item, .faq-item, .faq-card, .faq-question, .accordion-item, .help-faq-item, details.faq, details.faq-item {
   background:#fff!important;
   color:var(--theme-text)!important;
   border:1px solid #E5E7EB!important;
@@ -416,16 +287,7 @@ details.faq,details.faq-item,.state,.notice,.info-card,.product-choice,
 }
 
 
-/* 2026-11-28: hard override for the remaining catalog/profile/help Neo styles.
-   Loaded last on affected pages; paint-only, preserves all layout and behavior. */
-body #gameGrid .gamecard,
-body .gamegrid .gamecard,
-body #games .gamecard,
-body #games.games > .gamecard,
-body #gameGrid .gamecard:hover,
-body .gamegrid .gamecard:hover,
-body #games .gamecard:hover,
-body #games.games > .gamecard:active {
+body .gamegrid .gamecard, body .gamegrid .gamecard:hover {
   background:#FFFFFF!important;
   background-color:#FFFFFF!important;
   color:#172033!important;
@@ -435,21 +297,12 @@ body #games.games > .gamecard:active {
   outline:0!important;
   transform:none!important;
 }
-body #gameGrid .gamecard .gameart,
-body .gamegrid .gamecard .gameart,
-body #games .gamecard .gameart {
+body .gamegrid .gamecard .gameart {
   border:0!important;
   border-radius:11px!important;
   box-shadow:none!important;
 }
-body #gameGrid .gamecard .gameinfo small,
-body .gamegrid .gamecard .gameinfo small,
-body #games .gamecard .gameinfo small,
-body .game-count-badge,
-body .game-badge,
-body .catalog-count,
-body .product-count,
-body .badge-count {
+body .gamegrid .gamecard .gameinfo small, body .game-count-badge, body .game-badge, body .catalog-count, body .product-count, body .badge-count {
   color:#64748B!important;
   background:#F1F5F9!important;
   border:0!important;
@@ -458,15 +311,13 @@ body .badge-count {
   outline:0!important;
   font-weight:600!important;
 }
-body .catalog-skeleton,
-body .catalog-skeleton .skeleton-art {
+body .catalog-skeleton, body .catalog-skeleton .skeleton-art {
   border:1px solid #E5E7EB!important;
   border-radius:12px!important;
   background:#F8FAFC!important;
   box-shadow:none!important;
 }
-body #qrisPanel [role="status"],
-body #qrisPanel [role="status"][style] {
+body #qrisPanel [role="status"], body #qrisPanel [role="status"][style] {
   background:#F8FAFC!important;
   background-color:#F8FAFC!important;
   color:#475569!important;
@@ -475,20 +326,7 @@ body #qrisPanel [role="status"][style] {
   box-shadow:none!important;
   outline:0!important;
 }
-body .member-alert,
-body .member-notification,
-body .member-notification.unread,
-body .profile-bottom,
-body .profile-bottom>a,
-body .help-card,
-body .faq-home-item,
-body .faq-item,
-body .faq-card,
-body .faq-question,
-body .accordion-item,
-body .help-faq-item,
-body details.faq,
-body details.faq-item {
+body .member-alert, body .member-notification, body .member-notification.unread, body .profile-bottom, body .profile-bottom>a, body .help-card, body .faq-home-item, body .faq-item, body .faq-card, body .faq-question, body .accordion-item, body .help-faq-item, body details.faq, body details.faq-item {
   color:#172033!important;
   background:#FFFFFF!important;
   background-color:#FFFFFF!important;
@@ -507,8 +345,7 @@ body .profile-bottom>a {
   border-color:#DBEAFE!important;
   box-shadow:none!important;
 }
-body .member-avatar,
-body .member-auth-actions 
+body .member-avatar, body .member-auth-actions 
 body .member-plan button {
   border:1px solid #E5E7EB!important;
   box-shadow:none!important;
@@ -517,22 +354,12 @@ body .member-plan button {
 
 /* 2026-11-28: consistent minimalism for secondary customer pages.
    Visual-only overrides. Preserve existing DOM, dimensions, spacing and behavior. */
-body .top,
-body header.top,
-body .site-header {
+body .top, body header.top, body .site-header {
   background:#FFFFFF!important;
   border-bottom:1px solid #E5E7EB!important;
   box-shadow:0 1px 3px rgba(15,23,42,.025)!important;
 }
-body .intro,
-body .section:not(#games),
-body .guide-card,
-body .step-card,
-body .info-card,
-body .content-card,
-body .help-card,
-body .contact-card,
-body .support-card {
+body .intro, body .guide-card, body .step-card, body .info-card, body .content-card, body .help-card, body .contact-card, body .support-card {
   color:#172033!important;
   background:#FFFFFF!important;
   border:1px solid #E5E7EB!important;
@@ -540,12 +367,7 @@ body .support-card {
   box-shadow:0 2px 12px rgba(15,23,42,.035)!important;
   outline:0!important;
 }
-body .notice,
-body .alert,
-body .info-box,
-body .callout,
-body .payment-info,
-body .qris-info {
+body .notice, body .alert, body .info-box, body .callout, body .payment-info, body .qris-info {
   color:#475569!important;
   background:#F8FAFC!important;
   border:1px solid #E5E7EB!important;
@@ -553,65 +375,19 @@ body .qris-info {
   border-radius:12px!important;
   box-shadow:none!important;
 }
-body .step-number,
-body .badge,
-body .tag,
-body .label-pill {
+body .step-number, body .badge, body .tag, body .label-pill {
   color:#64748B!important;
   background:#F1F5F9!important;
   border:0!important;
   border-radius:999px!important;
   box-shadow:none!important;
 }
-body .back,
-body .section a,
-body .intro a { color:#2563EB!important; }
-body .section h2,
-body .section h3,
-body .intro h1 { color:#172033!important; }
+body .back, body .section a, body .intro a { color:#2563EB!important; }
+body .section h2, body .section h3, body .intro h1 { color:#172033!important; }
 body .xp-footer {
   background:#FFFFFF!important;
   border-top:1px solid #E5E7EB!important;
   box-shadow:none!important;
-}
-/* Remove leftover offset/sharp Neo shadows from shared chat controls. */
-body #chatPanel .chat-window,
-body #chatPanel .chat-card,
-body #chatPanel .chat-history,
-body #chatPanel .chat-messages,
-body #chatPanel .chat-compose,
-body #chatPanel .chat-toolbar,
-body #chatPanel .chat-typing,
-body #chatPanel .chat-close,
-body #chatPanel .chat-compose-btn,
-body #chatPanel .chat-tool-btn,
-body #chatPanel .chat-history-delete,
-body #chatPanel .chat-send {
-  box-shadow:0 2px 10px rgba(15,23,42,.045)!important;
-  border-color:#E5E7EB!important;
-}
-body #chatPanel .chat-close,
-body #chatPanel .chat-compose-btn,
-body #chatPanel .chat-tool-btn,
-body #chatPanel .chat-history-delete {
-  border:1px solid #E5E7EB!important;
-  border-radius:10px!important;
-}
-
- 
-/* 2026-11-28: global sky-cyan chat and banner minimalism.
-   Shared visual-only polish; preserves existing content, layout and slider behavior. */
-body #chatToggle,
-body .chat-fab,
-body .xp-footer .chat-fab {
-   background:#2563EB!important;
-   background-color:#2563EB!important;
-  color:#FFFFFF!important;
-  border:0!important;
-  border-radius:50%!important;
-  box-shadow:0 6px 18px rgba(37,99,235,.22)!important;
-  filter:none!important;
-  text-shadow:none!important;
 }
 
 
