@@ -225,7 +225,7 @@ body.skiee-search-hidden #headerSearchToggle, body.skiee-search-hidden #mainHead
   box-shadow:none!important;
   background:transparent!important;
   color:#0F172A!important;
-  font:600 14px Inter,system-ui,sans-serif!important;
+  font:600 16px Inter,system-ui,sans-serif!important;
 }
 .header-search-panel .searchbox input:focus, .main-header-search-panel .searchbox input:focus{
   border:0!important;
