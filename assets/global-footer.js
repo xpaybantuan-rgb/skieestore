@@ -1,7 +1,8 @@
 (()=>{"use strict";
 if(document.querySelector(".profile-shell"))document.body.classList.add("skiee-profile-page");
-const existing=document.querySelector("footer.xp-footer,footer.footer-simple,footer.auth-foot,footer.site-footer,footer.footer");
-const footer=existing||document.createElement("footer");
+const existingFooters=Array.from(document.querySelectorAll("footer.xp-footer,footer.footer-simple,footer.auth-foot,footer.site-footer,footer.footer"));
+const footer=existingFooters.shift()||document.createElement("footer");
+existingFooters.forEach(node=>{if(node!==footer)node.remove()});
 footer.className="xp-footer";footer.id="footer";
 footer.innerHTML=`
  <div class="xp-foot-wrap">
@@ -16,11 +17,11 @@ footer.innerHTML=`
    </div></section>
    <section class="xp-foot-contact-section"><h3>Hubungi Kami</h3><div class="xp-foot-contact">
     <a href="https://wa.me/6282160778137?text=Halo%20Admin%20SKIEESTORE%2C%20saya%20butuh%20bantuan%20dari%20website%20skieestore.biz.id%3A%0A%0A%E2%80%A2%20Layanan%3A%20%0A%E2%80%A2%20Nomor%20Invoice%3A%20%0A%E2%80%A2%20Kendala%20%2F%20Pertanyaan%3A%20" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Customer Service SKIEESTORE"><span>WhatsApp Customer Service</span></a>
-    <a class="xp-foot-email" href="mailto:adminskiee@gmail.com">adminskiee@gmail.com</a>
+    <span class="xp-foot-email">adminskiee@gmail.com</span>
    </div></section>
    <section class="xp-foot-social-section"><h3>Media Sosial</h3><div class="xp-foot-contact">
-    <a href="https://www.instagram.com/skieestore?lqvp=MWhlc3VtdHpkOWs1" target="_blank" rel="noopener noreferrer">Instagram · skieestore</a>
-    <a href="https://www.facebook.com/profile.php?id=61595844852789" target="_blank" rel="noopener noreferrer">Facebook · skieestore</a>
+    <span>Instagram · skieestore</span>
+    <span>Facebook · skieestore</span>
    </div></section>
    <section class="xp-foot-meta-section"><h3>Jam Operasional CS</h3><p class="xp-foot-meta-value">08.00–22.00 WIB</p></section>
    <section class="xp-foot-meta-section"><h3>Domisili Usaha</h3><a class="xp-foot-meta-value xp-foot-location" href="https://www.google.com/maps/search/?api=1&amp;query=Lubuklinggau%2C%20Indonesia" target="_blank" rel="noopener noreferrer">Lubuklinggau • Indonesia</a></section>

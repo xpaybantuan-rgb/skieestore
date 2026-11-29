@@ -4,7 +4,7 @@
   --ui-line:#E2E8F0;--ui-blue:#2563EB;--ui-blue-2:#2563EB;--ui-soft:#EFF8FF;
   --ui-shadow:0 8px 26px rgba(15,23,42,.055);
 }
-html,body{background:var(--ui-bg)!important;color:var(--ui-text)!important}
+body{background:var(--ui-bg)!important;color:var(--ui-text)!important}
 body{font-family:Inter,sans-serif}
 :where(h1,h2,h3,.section-title){font-family:"Plus Jakarta Sans",sans-serif}
 h1{font-weight:800}h2{font-weight:700}h3,.section-title{font-weight:600}
@@ -13,11 +13,11 @@ input,select,textarea{font-size:16px}
 :where(.price,.product-price,.nominal-price,[class*="price"],[class*="nominal"]){font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
 a{ -webkit-tap-highlight-color:transparent }
 .topline{background:#2563EB!important;color:#fff!important;border:0!important}
-body>header,.header,header.header{
+body>header.header,.header,header.header{
   background:rgba(255,255,255,.96)!important;border:1px solid var(--ui-line)!important;
   border-radius:16px!important;box-shadow:0 4px 18px rgba(15,23,42,.045)!important;
 }
-body>header{width:calc(100% - 24px)!important;margin:8px auto 12px!important}
+body>header.header{width:calc(100% - 24px)!important;margin:8px auto 12px!important}
 .nav,.header .nav{
   background:#fff!important;border:1px solid var(--ui-line)!important;border-radius:13px!important;
   box-shadow:none!important;
@@ -41,7 +41,7 @@ main .gamecard:hover,main .game:hover,main .product:hover,main .feature:hover,
 main .payment-option:hover,main .product-choice:hover{
   border-color:#BFDBFE!important;box-shadow:0 10px 28px rgba(37,99,235,.09)!important;
 }
-main button,main .btn,main .primary,main .account,main .profile,
+main .btn,main .btn,main .primary,main .account,main .profile,
 main .pay-now,main .catalog-more,main .links a{
   border-radius:11px!important;box-shadow:none!important;font-weight:800!important;
 }
@@ -51,7 +51,7 @@ main .btn-primary,main .catalog-more,main .links a:not(.secondary){
 }
 main .primary:hover,main .account:hover,main .profile:hover,main .pay-now:hover,
 main .btn-primary:hover,main .catalog-more:hover{
-  background:#1E40AF!important;border-color:#1E40AF!important;
+  background:#2563EB!important;border-color:#2563EB!important;
 }
 main .secondary,main .ghostbtn,main .close,main .btn-outline{
   background:#fff!important;color:#334155!important;border:1px solid var(--ui-line)!important;
@@ -76,8 +76,8 @@ main .kicker,main .eyebrow,main .price{color:#2563EB!important}
   background:#fff!important;color:#334155!important;border-top:1px solid var(--ui-line)!important;
   border-radius:20px 20px 0 0!important;box-shadow:none!important;
 }
-.xp-footer h3,.xp-footer .xp-foot-brand{color:#172033!important}
-.xp-footer .xp-foot-desc,.xp-footer .xp-foot-security,.xp-footer .xp-foot-copy{color:#64748B!important}
+.xp-footer h3,.xp-footer .xp-foot-brand{color:#090D16!important}
+.xp-footer .xp-foot-desc,.xp-footer .xp-foot-security,.xp-footer .xp-foot-copy{color:#090D16!important}
 .xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row a{
   color:#2563EB!important;text-decoration:none!important;
 }
@@ -99,7 +99,7 @@ main .kicker,main .eyebrow,main .price{color:#2563EB!important}
   border:0!important;box-shadow:0 8px 22px rgba(37,99,235,.25)!important;
 }
 @media(max-width:767px){
- body>header{width:calc(100% - 20px)!important;margin:7px auto 10px!important;border-radius:16px!important}
+ body>header.header{width:calc(100% - 20px)!important;margin:7px auto 10px!important;border-radius:16px!important}
  .xp-footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
  .skiee-bottom-nav{left:10px!important;right:10px!important;bottom:7px!important}
 }

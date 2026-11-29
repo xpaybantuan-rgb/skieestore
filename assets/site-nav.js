@@ -1,12 +1,11 @@
 (function(){
  const path=location.pathname.length>1&&location.pathname.endsWith("/")?location.pathname.slice(0,-1):location.pathname,showSearch=path!=="/profil";
- let header=document.querySelector("header.header,body>header");
- if(!header){
-  header=document.createElement("header");
-  header.className="header";
-  header.innerHTML='<div class="container headrow"><a class="brand brand-image" href="/" aria-label="SKIEESTORE Beranda"><img src="/assets/skieestore-logo-transparent.png?v=1" alt="SKIEESTORE"></a><nav class="nav" aria-label="Navigasi utama"></nav><div class="actions header-actions"></div></div>';
-  document.body.insertBefore(header,document.body.firstChild);
- }
+ const candidates=Array.from(document.querySelectorAll("header.header,body>header"));
+ let header=candidates.shift()||document.createElement("header");
+ candidates.forEach(node=>{if(node!==header)node.remove()});
+ header.className="header";
+ header.innerHTML='<div class="container headrow"><a class="brand brand-image" href="/" aria-label="SKIEESTORE Beranda"><img src="/assets/skieestore-logo-transparent.png?v=1" alt="SKIEESTORE"></a><nav class="nav" aria-label="Navigasi utama"></nav><div class="actions header-actions"><button type="button" id="mainHeaderSearchToggle" class="header-search-btn" aria-label="Cari game" aria-expanded="false"></button></div></div>';
+ if(!header.isConnected)document.body.insertBefore(header,document.body.firstChild);
  header.setAttribute("data-site-nav-ready","true");
  const headrow=header.querySelector(".headrow")||header,oldNav=headrow.querySelector(".nav");if(oldNav)oldNav.setAttribute("aria-hidden","true");
  let actions=headrow.querySelector(".header-actions,.actions");if(!actions){actions=document.createElement("div");actions.className="site-nav-actions";headrow.appendChild(actions)}actions.classList.add("site-nav-actions");
@@ -15,6 +14,17 @@
  if(search&&search.classList.contains("guide-search")){search.classList.remove("guide-search");search.classList.add("header-search-btn");actions.appendChild(search);}
  if(!search&&showSearch){search=document.createElement("a");search.href="/topup";search.className="header-search-btn";search.setAttribute("aria-label","Cari game");actions.appendChild(search);}
  if(search){search.hidden=!showSearch;search.setAttribute("aria-label","Cari game");search.setAttribute("title","Cari game");search.classList.remove("brutal-btn");search.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';}
+ if(search&&!search.dataset.siteSearchBound){
+  search.dataset.siteSearchBound="true";
+  const panel=document.getElementById("mainHeaderSearchPanel");
+  search.addEventListener("click",event=>{
+   if(!panel){location.href="/topup";return;}
+   event.preventDefault();const open=panel.hidden;panel.hidden=!open;search.setAttribute("aria-expanded",String(open));
+   if(open){const input=panel.querySelector("input");if(input)input.focus();}
+  });
+  document.addEventListener("click",event=>{if(panel&&!panel.hidden&&!event.target.closest("#mainHeaderSearchPanel")&&!event.target.closest("#mainHeaderSearchToggle")){panel.hidden=true;search.setAttribute("aria-expanded","false");}});
+  document.addEventListener("keydown",event=>{if(panel&&event.key==="Escape"){panel.hidden=true;search.setAttribute("aria-expanded","false");}});
+ }
  let toggle=headrow.querySelector("#siteMenuToggle");if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.id="siteMenuToggle";toggle.className="site-nav-menu-toggle";toggle.setAttribute("aria-label","Buka menu");toggle.setAttribute("aria-expanded","false");actions.appendChild(toggle)}
  let backdrop=document.querySelector(".site-menu-backdrop");if(!backdrop){backdrop=document.createElement("div");backdrop.className="site-menu-backdrop";backdrop.setAttribute("aria-hidden","true");document.body.appendChild(backdrop)}
  let card=document.querySelector(".site-menu-card");if(!card){card=document.createElement("aside");card.className="site-menu-card";card.id="siteMenuCard";card.setAttribute("aria-label","Menu utama");card.innerHTML=

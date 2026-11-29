@@ -81,23 +81,43 @@ function maskAiVendorNames(value){
   return String(value??"").replace(/\b(?:gemini|llama|gpt|gemma|mixtral|deepseek|mistral|qwen)(?:[-\s][a-z0-9._/-]+)+\b|@cf\/[a-z0-9/_-]+/gi,"AI SKIEE").replace(/\b(?:groq|gemini|google|cloudflare|workers\s*ai|llama|meta|openai|mistral|qwen)\b/gi,"AI SKIEE");
 }
 function safeChatHref(value){
-  try{const url=new URL(String(value||"").replace(/&amp;/g,"&"));if(url.protocol!=="https:"&&url.protocol!=="http:")return "";return url.href;}catch(error){return "";}
+  try{
+    const url=new URL(String(value||"").replace(/&amp;/g,"&"));
+    const allowedHosts=["skieestore.biz.id","wa.me","api.whatsapp.com"];
+    if((url.protocol!=="https:"&&url.protocol!=="http:")||!allowedHosts.includes(url.hostname.toLowerCase())||url.username||url.password)return "";
+    return url.href;
+  }catch(error){return ""}
+}
+function chatLinkLabel(value,fallback){
+  let url;
+  try{url=new URL(value)}catch(error){return "Buka Halaman"}
+  const host=url.hostname.toLowerCase(),path=url.pathname.toLowerCase();
+  if(host==="wa.me"||host==="api.whatsapp.com")return "Hubungi CS WhatsApp";
+  if(path.includes("topup")||path.includes("produk"))return "Cek Produk";
+  if(path.includes("cek-pesanan"))return "Cek Pesanan";
+  if(path.includes("pusat-bantuan"))return "Pusat Bantuan";
+  if(path.includes("profil"))return "Buka Profil";
+  const label=String(fallback||"").trim();
+  return label&&!/^https?:\/\//i.test(label)&&label.length<=28?label:"Buka Halaman";
 }
 function chatMessageHtml(value,isAssistant=false){
   const source=isAssistant?maskAiVendorNames(value):String(value??"");
   let html=safe(source);
   const markdownLinks=[];
   html=html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,function(_,label,url){
-    const href=safeChatHref(url);if(!href)return safe(label)+" ("+safe(url)+")";
+    const href=safeChatHref(url);if(!href)return safe(label);
     const token="__SKIEE_CHAT_LINK_"+markdownLinks.length+"__";
-    const escalation=label==="Hubungi CS WhatsApp SKIEESTORE";
-    markdownLinks.push('<a class="chat-link'+(escalation?" chat-escalation-link":"")+'" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+'</a>');
+    const shortLabel=chatLinkLabel(href,label);
+    const escalation=shortLabel==="Hubungi CS WhatsApp";
+    markdownLinks.push('<a class="chat-link'+(escalation?" chat-escalation-link":"")+'" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(shortLabel)+'</a>');
     return token;
   });
   html=html.replace(/(^|[\s(])(https?:\/\/[^\s<]+)/gi,function(_,prefix,url){
     const clean=url.replace(/[.,!?;:]+$/,""),tail=url.slice(clean.length),href=safeChatHref(clean);
-    if(!href)return prefix+url;
-    return prefix+'<a class="chat-link" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(clean)+'</a>'+tail;
+    if(!href)return prefix+"tautan tidak tersedia"+tail;
+    const label=chatLinkLabel(href,"");
+    const escalation=label==="Hubungi CS WhatsApp";
+    return prefix+'<a class="chat-link'+(escalation?" chat-escalation-link":"")+'" href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+'</a>'+tail;
   });
   markdownLinks.forEach((link,index)=>{html=html.replace("__SKIEE_CHAT_LINK_"+index+"__",link)});
   return html;

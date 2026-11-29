@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#ffffff"><title>Cek Pesanan — SKIEESTORE</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cek-pesanan-inline-1.css?v=2">
-<link rel="stylesheet" href="/assets/skieestore-global.css?v=20261129-flash-1">
+<link rel="stylesheet" href="/assets/skieestore-global.css?v=20261129-audit-1">
 <link rel="icon" type="image/webp" href="/assets/skieestore-logo-exact.webp?v=3">
 <link rel="stylesheet" href="/assets/cek-pesanan-inline-2.css?v=2">
 
@@ -40,9 +40,9 @@
 </script>
 
 
-<link rel="stylesheet" href="/assets/modern-ui.css?v=20261129-flash-1">
-<link rel="stylesheet" href="/assets/site-nav.css?v=20261129-3">
-<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261129-4"></head><body><button class="iconbtn header-search-toggle header-search-btn " id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false"><svg viewBox="0 0 24 24" fill="#38BDF8" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<link rel="stylesheet" href="/assets/modern-ui.css?v=20261129-audit-1">
+<link rel="stylesheet" href="/assets/site-nav.css?v=20261129-audit-1">
+<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261129-audit-1"></head><body><button class="iconbtn header-search-toggle header-search-btn " id="headerSearchToggle" type="button" aria-label="Cari game" aria-expanded="false"><svg viewBox="0 0 24 24" fill="#38BDF8" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 <div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalGameSearch" type="search" placeholder="Cari game..." autocomplete="off" aria-label="Cari game"></label></div></div><main class="container main"><section class="panel"><div class="kicker">ORDER TRACKING</div><h1>Cek Pesanan</h1><p class="muted">Masukkan Nomor Invoice untuk melihat status transaksi SKIEESTORE kamu.</p><form class="form" id="lookup"><input id="code" placeholder="Contoh: SS-1DB190F7BB2341B7" autocomplete="off" required minlength="8" maxlength="40"><button id="submit" type="submit">Lacak Pesanan</button></form><section class="recent-orders" id="recentOrders" aria-label="Riwayat Pesanan Terakhir di Perangkat Ini"><h2>Riwayat Pesanan Terakhir di Perangkat Ini</h2><p class="muted">Maksimal 5 invoice yang tersimpan di browser perangkat ini.</p><div class="recent-orders-list" id="recentOrdersList"></div></section><div class="result" id="result" aria-live="polite"></div><div class="steps">Nomor Invoice dapat ditemukan pada bukti atau detail pesanan. Masukkan kode invoice persis seperti yang tertera.</div></section></main><script>
 const yearEls=document.querySelectorAll(".footer-year");yearEls.forEach(e=>e.textContent=new Date().getFullYear());
 const URL="https://rjgeitbkpcyymgemcztx.supabase.co",KEY="sb_publishable_1b6C4q5vgbX0XfP_EV5yjQ_Qk9Cq4lR",el=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),labels={pending_payment:"Menunggu Pembayaran",paid:"Sudah Dibayar",processing:"Sedang Diproses",success:"Berhasil",failed:"Gagal",cancelled:"Dibatalkan",refunded:"Dana Dikembalikan"};
@@ -125,6 +125,6 @@ const initialOrderCode=new URLSearchParams(location.search).get("order_code");if
 
 
 
-<link rel="stylesheet" href="/assets/theme-clean.css?v=20261129-flash-1">
+<link rel="stylesheet" href="/assets/theme-clean.css?v=20261129-audit-1">
 
-<script src="/assets/global-assistant.js?v=20261129-ai-4" defer></script><script src="/assets/skieestore-global.js?v=20261129-ai-4" defer></script><script src="/assets/site-nav.js?v=20261129-13" defer></script><script src="/assets/global-footer.js?v=20261129-11" defer></script></body></html>
+<script src="/assets/global-assistant.js?v=20261129-ai-4" defer></script><script src="/assets/skieestore-global.js?v=20261129-audit-1" defer></script><script src="/assets/site-nav.js?v=20261129-audit-1" defer></script><script src="/assets/global-footer.js?v=20261129-audit-1" defer></script></body></html>
