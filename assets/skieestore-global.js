@@ -508,7 +508,7 @@ document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().g
  const root=document.getElementById("regionCheckPage");if(!root)return;
  const $=id=>document.getElementById(id),form=$("regionCheckForm"),game=$("regionGame"),target=$("regionPlayerId"),additional=$("regionAdditionalTarget"),additionalField=$("regionAdditionalField"),button=$("regionCheckButton"),result=$("regionCheckResult");
  const worker="https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev",games={"mobile-legends":"Mobile Legends","free-fire":"Free Fire","free-fire-max":"Free Fire MAX","pubg-mobile":"PUBG Mobile","valorant":"Valorant","honor-of-kings":"Honor of Kings"};
- function sync(){const ml=game.value==="mobile-legends",val=game.value==="valorant";additionalField.hidden=!ml;additional.required=ml;target.placeholder=val?"Contoh: Nickname#TAG":"Masukkan ID akun game";target.inputMode=val?"text":"numeric";if(!ml)additional.value=""}
+ function sync(){const ml=game.value==="mobile-legends",val=game.value==="valorant";additionalField.hidden=!ml;additionalField.style.display=ml?"":"none";additional.required=ml;target.placeholder=val?"Contoh: Nickname#TAG":"Masukkan ID akun game";target.inputMode=val?"text":"numeric";if(!ml)additional.value=""}
  game.addEventListener("change",sync);sync();
  form.addEventListener("submit",async e=>{e.preventDefault();const g=game.value,p=target.value.trim(),z=additional.value.trim();
  if(!games[g]||!p||(g==="mobile-legends"&&!z)){result.hidden=false;result.className="region-check-result error";result.textContent=g==="mobile-legends"&&!z?"Masukkan User ID dan Zone ID Mobile Legends.":"Pilih game dan masukkan ID akun terlebih dahulu.";return}
