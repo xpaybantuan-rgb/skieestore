@@ -15,6 +15,36 @@ async function sha256(value: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+function isValidEmvQris(value: unknown): boolean {
+  const raw = String(value ?? "");
+  if (!raw.startsWith("000201") || !/^[\x20-\x7E]+$/.test(raw)) return false;
+  let offset = 0;
+  let crcTag = "";
+  while (offset < raw.length) {
+    if (offset + 4 > raw.length) return false;
+    const tag = raw.slice(offset, offset + 2);
+    const lengthText = raw.slice(offset + 2, offset + 4);
+    if (!/^\d{2}$/.test(lengthText)) return false;
+    const length = Number(lengthText);
+    const end = offset + 4 + length;
+    if (end > raw.length) return false;
+    if (tag === "63") {
+      if (length !== 4 || end !== raw.length) return false;
+      crcTag = raw.slice(offset + 4, end);
+      break;
+    }
+    offset = end;
+  }
+  if (!/^[0-9A-Fa-f]{4}$/.test(crcTag)) return false;
+  let crc = 0xFFFF;
+  for (let i = 0; i < raw.length - 4; i++) {
+    crc ^= raw.charCodeAt(i) << 8;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0") === crcTag.toUpperCase();
+}
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -22,7 +52,7 @@ Deno.serve(async (req: Request) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const kaseraKey = Deno.env.get("KASERA_PAY_KEY");
   if (!supabaseUrl || !serviceKey || !kaseraKey) return json({ error: "Konfigurasi pembayaran server belum lengkap." }, 503);
-  if (!kaseraKey.startsWith("kp_test_") && !kaseraKey.startsWith("kp_live_")) return json({ error: "Konfigurasi Kasera tidak valid." }, 503);
+  if (!kaseraKey.startsWith("kp_live_")) return json({ error: "KaseraPay Live belum dikonfigurasi. Gunakan key Live pada secret KASERA_PAY_KEY." }, 503);
   try {
     const body = await req.json();
     const productId = String(body?.product_id || "");
@@ -153,17 +183,35 @@ Deno.serve(async (req: Request) => {
       signal: AbortSignal.timeout(20000),
     });
     const result = await kasera.json().catch(() => ({}));
-    if (!kasera.ok || !result?.id || !result?.checkout_url) {
+    const liveMode = result?.livemode === true;
+    const qrString = result?.payment?.qr_string;
+    const validQr = isValidEmvQris(qrString);
+    if (!kasera.ok || !result?.id || !result?.checkout_url || !liveMode || !validQr) {
       await db.from("xpaypoint_payments").update({
-        status: "failed", raw_callback: { kasera_error: result, http_status: kasera.status, system: "skieestore" },
+        status: "failed",
+        raw_callback: {
+          kasera_error: clip(result?.message || result?.error || "Kasera response is not a valid Live QRIS"),
+          http_status: kasera.status, livemode: liveMode,
+          qr_format_valid: validQr, system: "skieestore",
+        },
       }).eq("id", payment.id);
-      await db.from("xpaypoint_orders").update({ status: "cancelled", failure_reason: "Kasera invoice creation failed" }).eq("id", order.id);
-      return json({ error: clip(result?.message || result?.error || "Kasera gagal membuat invoice.") }, 502);
+      await db.from("xpaypoint_orders").update({
+        status: "cancelled",
+        failure_reason: !liveMode ? "Kasera did not confirm Live mode" : "Kasera did not return a valid EMVCo QRIS",
+      }).eq("id", order.id);
+      return json({
+        error: !liveMode ? "KaseraPay belum mengonfirmasi mode Live. Invoice dibatalkan; jangan bayar." :
+          !validQr ? "KaseraPay tidak mengembalikan QRIS EMVCo yang valid. Invoice dibatalkan; jangan bayar." :
+          clip(result?.message || result?.error || "Kasera gagal membuat invoice."),
+      }, 502);
     }
     const { error: updateError } = await db.from("xpaypoint_payments").update({
       gateway_reference: result.id, checkout_url: result.checkout_url,
-      qr_string: result.payment?.qr_string || null, expires_at: result.expires_at || null,
-      raw_callback: { kasera_status: result.status, external_id: externalId, system: "skieestore" },
+      qr_string: qrString, expires_at: result.expires_at || null,
+      raw_callback: {
+        kasera_status: result.status, external_id: externalId,
+        livemode: liveMode, qr_format_valid: validQr, system: "skieestore",
+      },
       updated_at: new Date().toISOString(),
     }).eq("id", payment.id);
     if (updateError) {
@@ -172,7 +220,7 @@ Deno.serve(async (req: Request) => {
     }
     return json({ ok: true, order_code: order.order_code, guest_token: guestToken, payment: {
       id: payment.id, amount, payment_url: result.checkout_url,
-      qr_string: result.payment?.qr_string || null, expires_at: result.expires_at || null,
+      qr_string: qrString, expires_at: result.expires_at || null,
     } }, 201);
   } catch (error) {
     console.error("skieestore-kasera-create:", error);
