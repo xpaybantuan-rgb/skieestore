@@ -13,6 +13,23 @@
 <div class="tablewrap"><table><thead><tr><th>Pilih</th><th>Region</th><th>Game</th><th>Produk / Nominal</th><th>Kode VIPayment</th><th>Modal Member</th><th>Harga jual otomatis</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span id="pageInfo">Halaman 1</span><div class="actions"><button id="prev" class="btn dark">Sebelumnya</button><button id="next" class="btn dark">Berikutnya</button></div></div>
 <p class="muted">Centang produk untuk menyimpannya ke tab “Menu yang Mau Dijual”. Harga jual otomatis memakai margin bertahap sesuai harga modal. Produk yang sudah live tidak berubah sampai dipilih dan diterbitkan.</p>
+
+<section class="panel" id="gameFormConfigPanel">
+<h2 class="title">Konfigurasi Form Tujuan per Game</h2>
+<p class="muted">Atur format data_no / User ID, data_zone / Server, pilihan server, nickname_code, dan panduan. Perubahan disimpan ke xpaypoint_games, tidak mengubah SKU atau harga.</p>
+<label for="gameConfigSelect" class="muted">Pilih game</label><select id="gameConfigSelect" class="field"><option value="">Memuat daftar game…</option></select>
+<label for="nicknameCode" class="muted">Kode cek nickname VIPayment (opsional)</label><input id="nicknameCode" class="field" placeholder="Contoh: mobile-legends">
+<h3>Input utama — data_no</h3><input id="formNoLabel" class="field" placeholder="Label, contoh: User ID"><input id="formNoPlaceholder" class="field" placeholder="Placeholder">
+<select id="formNoType" class="field"><option value="text">Text</option><option value="number">Number</option><option value="select">Select</option></select>
+<label class="muted"><input id="formNoRequired" type="checkbox" checked> Wajib diisi</label><textarea id="formNoOptions" class="field" rows="3" placeholder="Opsi data_no (satu opsi per baris; hanya untuk tipe select)"></textarea>
+<h3>Input tambahan — data_zone</h3><label class="muted"><input id="formZoneEnabled" type="checkbox"> Game ini membutuhkan data_zone / Server</label>
+<input id="formZoneLabel" class="field" placeholder="Label, contoh: Server"><input id="formZonePlaceholder" class="field" placeholder="Placeholder, contoh: Pilih Server">
+<select id="formZoneType" class="field"><option value="text">Text</option><option value="number">Number</option><option value="select" selected>Select</option></select>
+<label class="muted"><input id="formZoneRequired" type="checkbox" checked> Wajib diisi</label><textarea id="formZoneOptions" class="field" rows="5" placeholder="Daftar server / opsi (satu opsi per baris)"></textarea>
+<h3>Panduan untuk pembeli</h3><textarea id="formGuide" class="field" rows="4" placeholder="Panduan menemukan User ID dan memilih server"></textarea>
+<div class="actions"><button id="loadGameConfigBtn" class="btn dark" type="button">Muat Ulang Game</button><button id="saveGameConfigBtn" class="btn" type="button">Simpan Konfigurasi</button><button id="clearGameConfigBtn" class="btn dark" type="button">Hapus Konfigurasi</button></div>
+<div id="gameConfigStatus" class="status" role="status" aria-live="polite">Pilih game untuk melihat konfigurasi yang tersimpan.</div>
+</section>
 </section></section></main>
 <script>
 (async()=>{
@@ -66,7 +83,7 @@ async function loadCatalog(){say("Memuat semua katalog staging...");let all=[];f
 function filtered(){let q=$("search").value.trim().toLowerCase(),g=$("gameFilter").value,r=$("regionFilter").value,st=$("statusFilter").value;return catalog.filter(x=>(!g||(x.game||"Lainnya")===g)&&(!r||region(x.game)===r)&&(!st||status(x.status)===st)&&(!q||[x.game,x.name,x.code].some(v=>String(v||"").toLowerCase().includes(q))))}
 function render(){let arr=filtered();if(mode==="sale")arr=arr.filter(x=>selected.has(x.sku_key));$("shown").textContent=arr.length;$("chosen").textContent=selected.size;let pages=Math.max(1,Math.ceil(arr.length/PAGE));page=Math.min(page,pages-1);let chunk=arr.slice(page*PAGE,(page+1)*PAGE);$("rows").innerHTML=chunk.map(x=>{let regionName=region(x.game),checked=selected.has(x.sku_key),base=Number(x.price_basic??x.base_price??0),sell=selected.has(x.sku_key)?Number(selected.get(x.sku_key)):base+marginFor(base);return '<tr><td><input class="check pick" type="checkbox" data-sku-key="'+esc(x.sku_key)+'" '+(checked?'checked':'')+'></td><td><span class="pill">'+regionName+'</span></td><td>'+esc(x.game||"Lainnya")+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+money(base)+'</td><td>'+money(sell)+'</td><td>'+esc(x.status)+'</td></tr>'}).join("")||'<tr><td colspan="8">Tidak ada produk yang cocok.</td></tr>';$("pageInfo").textContent="Halaman "+(page+1)+" / "+pages+" · "+arr.length+" produk";$("prev").disabled=page===0;$("next").disabled=page>=pages-1}
 async function setPick(skuKey,on){let row=catalog.find(x=>x.sku_key===skuKey);if(!row)return;if(on){const base=Number(row.price_basic??row.base_price);const sell=Number.isFinite(base)?base+marginFor(base):null;const {error}=await db.from("xpaypoint_vipayment_sale_selection").upsert({sku_key:skuKey,code:row.code,selected_for_sale:true,sell_price:sell,updated_at:new Date().toISOString()},{onConflict:"sku_key"});if(error)throw error;selected.set(skuKey,sell)}else{const {error}=await db.from("xpaypoint_vipayment_sale_selection").delete().eq("sku_key",skuKey);if(error)throw error;selected.delete(skuKey)}$("chosen").textContent=selected.size}
-function sayLogin(s){$("loginStatus").textContent=s} $("loginBtn").onclick=async()=>{const b=$("loginBtn");b.disabled=true;sayLogin("Menghubungkan ke Supabase...");try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await checkAdmin(data.user);sessionUI(data.session);sayLogin("Login berhasil. Memuat katalog...");try{await loadSelections();await loadCatalog();say("Login berhasil. Katalog siap dipilih.")}catch(e){say("Login berhasil, tetapi gagal memuat data: "+e.message)}}catch(e){await db.auth.signOut();sessionUI(null);sayLogin("Login gagal: "+(e?.message||"Kesalahan tidak diketahui")+". Periksa akun admin dan koneksi internet.")}finally{b.disabled=false}};
+function sayLogin(s){$("loginStatus").textContent=s} $("loginBtn").onclick=async()=>{const b=$("loginBtn");b.disabled=true;sayLogin("Menghubungkan ke Supabase...");try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await checkAdmin(data.user);sessionUI(data.session);sayLogin("Login berhasil. Memuat katalog...");try{await loadGameConfigs();await loadSelections();await loadCatalog();say("Login berhasil. Katalog dan konfigurasi game siap.")}catch(e){say("Login berhasil, tetapi gagal memuat data: "+e.message)}}catch(e){await db.auth.signOut();sessionUI(null);sayLogin("Login gagal: "+(e?.message||"Kesalahan tidak diketahui")+". Periksa akun admin dan koneksi internet.")}finally{b.disabled=false}};
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();sessionUI(null)};
 $("syncBtn").onclick=async()=>{if(busy)return;busy=true;$("syncBtn").disabled=true;say("Mengambil seluruh daftar harga dari VIPayment...");try{const {data,error}=await db.functions.invoke("vipayment-sync-regions");if(error)throw error;if(!data?.success)throw new Error(data?.error||"Sinkronisasi gagal");await loadCatalog();say("Berhasil: "+data.saved_unique_skus+" varian tersimpan dari "+data.received_from_vipayment+" data VIPayment, "+data.available+" tersedia, "+data.empty+" kosong, "+data.deleted_old_rows+" data lama dibersihkan. Data mentah VIPayment tersimpan. Belum ada produk dipublikasikan.")}catch(e){say("Gagal: "+e.message)}finally{busy=false;$("syncBtn").disabled=false}};
 $("publishBtn").onclick=async()=>{if(busy)return;const total=selected.size;if(!total){say("Belum ada produk dipilih. Centang produk yang ingin dijual terlebih dahulu.");return}if(!confirm("Terbitkan "+total+" produk terpilih ke katalog pelanggan? Produk live lain tidak akan dihapus."))return;busy=true;$("publishBtn").disabled=true;say("Memvalidasi dan menerbitkan produk terpilih...");try{const {data,error}=await db.functions.invoke("vipayment-publish-selection");if(error)throw error;if(!data?.success)throw new Error(data?.error||"Publikasi gagal");const skipped=(data.skipped_items||[]).slice(0,8).map(x=>x.code+" — "+x.reason).join("\n");let msg="Publikasi selesai. Berhasil: "+data.published+" produk. Ditahan: "+data.skipped+" produk.";if(skipped)msg+="\n\nContoh produk yang ditahan:\n"+skipped;if(data.skipped>8)msg+="\n...dan "+(data.skipped-8)+" lainnya.";say(msg)}catch(e){say("Gagal publikasi: "+e.message)}finally{busy=false;$("publishBtn").disabled=false}};
@@ -78,6 +95,40 @@ $("prev").onclick=()=>{page--;render()};$("next").onclick=()=>{page++;render()};
 $("rows").addEventListener("change",async e=>{if(!e.target.classList.contains("pick"))return;const c=e.target.dataset.skuKey;e.target.disabled=true;try{await setPick(c,e.target.checked);render()}catch(err){e.target.checked=!e.target.checked;say("Gagal menyimpan pilihan: "+err.message)}});
 async function bulk(on){let arr=filtered();if(mode==="sale")arr=arr.filter(x=>selected.has(x.sku_key));let chunk=arr.slice(page*PAGE,(page+1)*PAGE);for(const x of chunk)await setPick(x.sku_key,on);render();say("Pilihan halaman berhasil diperbarui.")}
 $("selectPage").onclick=()=>bulk(true).catch(e=>say(e.message));$("clearPage").onclick=()=>bulk(false).catch(e=>say(e.message));
-db.auth.getSession().then(async({data})=>{if(!data.session){sessionUI(null);return}try{await checkAdmin(data.session.user);sessionUI(data.session);await loadSelections();await loadCatalog()}catch(e){await db.auth.signOut();sessionUI(null);sayLogin("Sesi admin tidak valid: "+e.message)}});
+
+let gameConfigRows=[];
+const configStatus=s=>{$("gameConfigStatus").textContent=s};
+const configOptions=s=>String(s||"").split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+function selectedGameConfig(){return gameConfigRows.find(g=>g.id===$("gameConfigSelect").value)||null}
+function renderGameConfig(g){
+ $("nicknameCode").value=g?.nickname_code||"";const c=g?.form_config&&typeof g.form_config==="object"?g.form_config:{},no=c.data_no&&typeof c.data_no==="object"?c.data_no:{},zone=c.data_zone&&typeof c.data_zone==="object"?c.data_zone:{};
+ $("formNoLabel").value=no.label||"User ID";$("formNoPlaceholder").value=no.placeholder||"Masukkan User ID";$("formNoType").value=["text","number","select"].includes(no.type)?no.type:"text";$("formNoRequired").checked=no.required!==false;$("formNoOptions").value=Array.isArray(no.options)?no.options.join("\n"):"";
+ $("formZoneEnabled").checked=!!c.data_zone;$("formZoneLabel").value=zone.label||"Server";$("formZonePlaceholder").value=zone.placeholder||"Pilih Server";$("formZoneType").value=["text","number","select"].includes(zone.type)?zone.type:"select";$("formZoneRequired").checked=zone.required!==false;$("formZoneOptions").value=Array.isArray(zone.options)?zone.options.join("\\n"):"";$("formGuide").value=String(c.guide||"");
+ configStatus(g?"Mengedit konfigurasi: "+g.name+" ("+g.slug+")":"Pilih game.");
+}
+async function loadGameConfigs(){
+ configStatus("Memuat konfigurasi game…");const {data,error}=await db.from("xpaypoint_games").select("id,slug,name,nickname_code,form_config").order("name");if(error)throw error;gameConfigRows=data||[];
+ const current=$("gameConfigSelect").value;$("gameConfigSelect").innerHTML='<option value="">Pilih game</option>'+gameConfigRows.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+' · '+esc(g.slug)+'</option>').join("");
+ if(gameConfigRows.some(g=>g.id===current))$("gameConfigSelect").value=current;else if(gameConfigRows.length)$("gameConfigSelect").value=gameConfigRows[0].id;
+ renderGameConfig(selectedGameConfig());configStatus("Daftar game dimuat: "+gameConfigRows.length+" game.");
+}
+$("gameConfigSelect").addEventListener("change",()=>renderGameConfig(selectedGameConfig()));
+$("loadGameConfigBtn").onclick=()=>loadGameConfigs().catch(e=>configStatus("Gagal memuat: "+e.message));
+$("saveGameConfigBtn").onclick=async()=>{
+ const g=selectedGameConfig();if(!g){configStatus("Pilih game terlebih dahulu.");return;}
+ const noType=$("formNoType").value,zoneEnabled=$("formZoneEnabled").checked,zoneType=$("formZoneType").value,noOptions=configOptions($("formNoOptions").value),zoneOptions=configOptions($("formZoneOptions").value);
+ if(noType==="select"&&!noOptions.length){configStatus("Input data_no bertipe select wajib memiliki opsi.");return;}
+ if(zoneEnabled&&zoneType==="select"&&!zoneOptions.length){configStatus("Input data_zone bertipe select wajib memiliki opsi server.");return;}
+ const form_config={data_no:{key:"data_no",label:$("formNoLabel").value.trim()||"User ID",placeholder:$("formNoPlaceholder").value.trim(),type:noType,required:$("formNoRequired").checked,options:noType==="select"?noOptions:[]},data_zone:zoneEnabled?{key:"data_zone",label:$("formZoneLabel").value.trim()||"Server",placeholder:$("formZonePlaceholder").value.trim(),type:zoneType,required:$("formZoneRequired").checked,options:zoneType==="select"?zoneOptions:[]}:null,guide:$("formGuide").value.trim()};
+ $("saveGameConfigBtn").disabled=true;configStatus("Menyimpan konfigurasi…");
+ try{const {error}=await db.rpc("admin_upsert_game_form_config",{p_game_id:g.id,p_nickname_code:$("nicknameCode").value.trim()||null,p_form_config});if(error)throw error;await loadGameConfigs();$("gameConfigSelect").value=g.id;renderGameConfig(selectedGameConfig());configStatus("Tersimpan: "+g.name+". Hanya nickname_code dan form_config yang diperbarui.");}
+ catch(e){configStatus("Gagal menyimpan: "+e.message)}finally{$("saveGameConfigBtn").disabled=false;}
+};
+$("clearGameConfigBtn").onclick=async()=>{
+ const g=selectedGameConfig();if(!g){configStatus("Pilih game terlebih dahulu.");return;}if(!confirm("Hapus nickname_code dan form_config untuk "+g.name+"?"))return;$("clearGameConfigBtn").disabled=true;
+ try{const {error}=await db.rpc("admin_upsert_game_form_config",{p_game_id:g.id,p_nickname_code:null,p_form_config:null});if(error)throw error;await loadGameConfigs();$("gameConfigSelect").value=g.id;renderGameConfig(selectedGameConfig());configStatus("Konfigurasi dihapus untuk "+g.name+". Data game dan produk tidak dihapus.");}
+ catch(e){configStatus("Gagal menghapus: "+e.message)}finally{$("clearGameConfigBtn").disabled=false;}
+};
+db.auth.getSession().then(async({data})=>{if(!data.session){sessionUI(null);return}try{await checkAdmin(data.session.user);sessionUI(data.session);await loadGameConfigs();await loadSelections();await loadCatalog()}catch(e){await db.auth.signOut();sessionUI(null);sayLogin("Sesi admin tidak valid: "+e.message)}});
 })();
 </script></body></html>
