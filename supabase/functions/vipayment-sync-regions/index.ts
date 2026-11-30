@@ -16,6 +16,20 @@ function normalizeStatus(value: unknown): "available" | "empty" {
   return "empty";
 }
 
+function marginFor(base: number): number {
+  const p = Math.max(0, Number(base) || 0);
+  const bands = [
+    { lo: 0, hi: 50000, min: 100, max: 137 },
+    { lo: 50001, hi: 100000, min: 200, max: 257 },
+    { lo: 100001, hi: 250000, min: 400, max: 507 },
+    { lo: 250001, hi: 500000, min: 850, max: 1007 },
+    { lo: 500001, hi: 1099000, min: 1007, max: 1507 },
+  ];
+  const band = bands.find((item) => p >= item.lo && p <= item.hi);
+  if (!band) return p > 1099000 ? 1507 : 100;
+  return Math.round(band.min + (p - band.lo) * (band.max - band.min) / (band.hi - band.lo));
+}
+
 function classifyTarget(item: Record<string, unknown>): "via_login" | "voucher_email" | "riot_id" | "id_zone" | "uid_server" | "single_id" | null {
   const rawNote = String(item.description || item.note || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
   const note = rawNote.toLowerCase();
@@ -200,7 +214,7 @@ Deno.serve(async (req: Request) => {
       .lt("supplier_updated_at", syncStartedAt);
     if (pruneError) throw pruneError;
 
-    // Preserve admin-entered selling prices; supplier sync updates base cost only.
+    // Manual sale-selection rows remain untouched. Live product prices are recalculated only when cost changes or sell_price is at/below cost.
 
     // Update existing live products only after a complete, validated supplier snapshot.
     // Ambiguous duplicate supplier codes are deactivated rather than assigned the wrong cost.
@@ -212,15 +226,15 @@ Deno.serve(async (req: Request) => {
     for (let offset = 0; ; offset += 500) {
       const { data: liveBatch, error: liveError } = await db
         .from("xpaypoint_products")
-        .select("id,name,provider_sku,metadata")
+        .select("id,name,provider_sku,metadata,base_price,sell_price,is_active")
         .eq("provider", "vipayment")
         .range(offset, offset + 499);
       if (liveError) throw liveError;
       liveProducts.push(...(liveBatch || []));
       if (!liveBatch || liveBatch.length < 500) break;
     }
-    let liveUpdated = 0, liveDeactivated = 0, ambiguousSkipped = 0;
-    const liveOperations: Array<{ id: string; patch: Record<string, unknown>; updated: boolean; deactivated: boolean }> = [];
+    let liveUpdated = 0, liveDeactivated = 0, sellPricesModified = 0, ambiguousSkipped = 0;
+    const liveOperations: Array<{ id: string; patch: Record<string, unknown>; updated: boolean; deactivated: boolean; sellPriceModified: boolean }> = [];
     const liveUpdatedAt = new Date().toISOString();
     for (const product of liveProducts) {
       const matches = byCode.get(String(product.provider_sku || "")) || [];
@@ -235,29 +249,48 @@ Deno.serve(async (req: Request) => {
       if (supplier) {
         const validCost = Number.isSafeInteger(Number(supplier.base_price)) && Number(supplier.base_price) > 0;
         const active = supplier.status === "available" && validCost && !!supplier.target_type;
-        const patch: Record<string, unknown> = {
-          is_active: active,
-          updated_at: liveUpdatedAt,
-          metadata: {
-            ...((product.metadata && typeof product.metadata === "object") ? product.metadata : {}),
-            supplier_note: String(supplier.note || supplier.description || ""),
-            supplier_description: String(supplier.description || supplier.note || ""),
-            target_type: supplier.target_type || null,
-            target_server_required: supplier.target_type ? (supplier.target_type === "id_zone" || (supplier.target_type === "uid_server" && /server|zone/i.test(String(supplier.note || supplier.description || "")) && !/(if needed|if required|jika dibutuhkan|jika diperlukan)/i.test(String(supplier.note || supplier.description || "")))) : false,
-          },
+        const nextMetadata = {
+          ...productMetadata,
+          supplier_note: String(supplier.note || supplier.description || ""),
+          supplier_description: String(supplier.description || supplier.note || ""),
+          target_type: supplier.target_type || null,
+          target_server_required: supplier.target_type ? (supplier.target_type === "id_zone" || (supplier.target_type === "uid_server" && /server|zone/i.test(String(supplier.note || supplier.description || "")) && !/(if needed|if required|jika dibutuhkan|jika diperlukan)/i.test(String(supplier.note || supplier.description || "")))) : false,
         };
-        if (validCost) patch.base_price = Number(supplier.base_price);
-        liveOperations.push({ id: product.id, patch, updated: true, deactivated: !active });
+        const patch: Record<string, unknown> = {};
+        const oldBase = product.base_price == null ? null : Number(product.base_price);
+        const oldSell = product.sell_price == null ? null : Number(product.sell_price);
+        const nextBase = validCost ? Number(supplier.base_price) : oldBase;
+        const baseChanged = validCost && oldBase !== nextBase;
+        const repairUnderCost = validCost && (oldSell === null || oldSell <= nextBase);
+        if (product.is_active !== active) patch.is_active = active;
+        if (validCost && baseChanged) patch.base_price = nextBase;
+        if (validCost && (baseChanged || repairUnderCost)) patch.sell_price = nextBase + marginFor(nextBase);
+        const metadataChanged = productMetadata.supplier_note !== nextMetadata.supplier_note
+          || productMetadata.supplier_description !== nextMetadata.supplier_description
+          || productMetadata.target_type !== nextMetadata.target_type
+          || productMetadata.target_server_required !== nextMetadata.target_server_required;
+        if (metadataChanged) patch.metadata = nextMetadata;
+        if (Object.keys(patch).length > 0) {
+          patch.updated_at = liveUpdatedAt;
+          liveOperations.push({
+            id: product.id,
+            patch,
+            updated: true,
+            deactivated: product.is_active !== false && !active,
+            sellPriceModified: Object.prototype.hasOwnProperty.call(patch, "sell_price"),
+          });
+        }
       } else if (matches.length > 1) {
         // Supplier code is shared by multiple variants. Do not guess which
         // price belongs to the live product and do not deactivate it.
         ambiguousSkipped++;
-      } else {
+      } else if (product.is_active !== false) {
         liveOperations.push({
           id: product.id,
           patch: { is_active: false, updated_at: liveUpdatedAt },
-          updated: false,
+          updated: true,
           deactivated: true,
+          sellPriceModified: false,
         });
       }
     }
@@ -285,6 +318,7 @@ Deno.serve(async (req: Request) => {
       for (const result of results) {
         if (result.operation.updated) liveUpdated++;
         if (result.operation.deactivated) liveDeactivated++;
+        if (result.operation.sellPriceModified) sellPricesModified++;
       }
     }
 
@@ -295,7 +329,7 @@ Deno.serve(async (req: Request) => {
       unresolved_target_count: unresolvedTargetCount,
       unresolved_target_sample: unresolvedTargets.slice(0, 100).map((row) => ({ code: row.code, game: row.game, name: row.name, note: row.note })),
       unresolved_targets_truncated: unresolvedTargetCount > 100,
-      available, empty, live_updated: liveUpdated, live_deactivated: liveDeactivated, sell_prices_modified: 0, ambiguous_codes_skipped: ambiguousSkipped, invalid_rows: invalid, identical_duplicate_rows: duplicates,
+      available, empty, live_updated: liveUpdated, live_deactivated: liveDeactivated, sell_prices_modified: sellPricesModified, ambiguous_codes_skipped: ambiguousSkipped, invalid_rows: invalid, identical_duplicate_rows: duplicates,
       conflicting_duplicate_rows: conflictingDuplicates,
       deleted_old_rows: deletedOldRows ?? 0,
       raw_vipayment_data_saved: true,
