@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.skieestore-admin-ops]
 verify_jwt = true
+
+[functions.skieestore-kasera-create]
+verify_jwt = false
