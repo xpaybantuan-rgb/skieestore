@@ -51,7 +51,7 @@ Dokumen ini adalah hukum tertinggi untuk setiap pengerjaan repository `xpaybantu
 
 BAGIAN VII: KONTEKS TEKNIS & PANDUAN CARA PAKAI
 
-36. ARSITEKTUR & STACK RESMI: Website menggunakan Vanilla HTML, CSS, dan JavaScript statis yang di-host di Cloudflare Pages dengan integrasi database/storage Supabase. Dilarang menambahkan framework berat (React, Vue, Tailwind CLI) tanpa izin tertulis founder.
+36. ARSITEKTUR & STACK RESMI: Website menggunakan Vanilla HTML, CSS, dan JavaScript statis yang di-host di Cloudflare Pages. Appwrite (project SKIEESTORE, database skieestore_core) adalah satu-satunya database dan layanan data resmi SKIEESTORE. Supabase dilarang digunakan sebagai database utama, fallback, proxy, storage, auth, query, atau dependency runtime. Seluruh fitur data dibangun ulang untuk Appwrite dari nol; jangan migrasikan data lama secara membabi buta. Dilarang menambahkan framework berat (React, Vue, Tailwind CLI) tanpa izin tertulis founder.
 37. STANDAR COMMIT MESSAGE: Setiap commit wajib memakai format deskriptif dan terukur (contoh: fix(ui): rapikan padding global footer atau docs(rules): tambah bagian VIII ekosistem 46-50 di AGENTS.md).
 38. PANDUAN PEMANGGILAN & EKSEKUSI SESI:
 	• Cara Memulai Tugas: Founder cukup menyebut target spesifik (1 komponen/halaman per sesi) agar Single-Pass Execution berjalan tanpa efek samping.
@@ -63,13 +63,13 @@ BAGIAN VII: KONTEKS TEKNIS & PANDUAN CARA PAKAI
 ## BAGIAN VIII: EKOSISTEM AUTOPILOT 5 INTEGRASI GITHUB (ZERO-MANUAL FOUNDER)
 41) **MODE AUTOPILOT DIRECT-TO-MAIN (TANPA MANUAL FOUNDER):** Karena founder menghendaki alur kerja tanpa langkah manual pengecekan atau klik Merge PR berulang, AI wajib bekerja secara mandiri dan langsung mengeksekusi perubahan tuntas hingga ter-commit/ter-merge ke branch `main` agar Cloudflare Workers and Pages otomatis men-deploy ke `skieestore.biz.id`.
 42) **SIMULASI SELF-REVIEW CODERABBIT SEBELUM PUSH:** Sebelum melakukan push ke `main`, AI wajib menjalankan pemeriksaan mandiri layaknya audit CodeRabbit (`coderabbitai`): memastikan nol syntax error, nol konflik CSS/JS, kepatuhan penuh pada Aturan 1–50, serta merespons dan memperbaiki otomatis jika ada catatan review dari CodeRabbit di GitHub.
-43) **PENJAGAAN INTEGRASI SUPABASE (ZERO-BREAKAGE):** Dilarang keras mengubah, menghapus, atau memodifikasi konfigurasi klien, URL endpoint, anon key, struktur tabel, maupun bucket storage Supabase (seperti `skieestore-banners` dan katalog produk) tanpa perintah eksplisit dari founder.
+43) **APPWRITE ONLY (ZERO-SUPABASE):** Seluruh fitur SKIEESTORE wajib memakai Appwrite sebagai satu-satunya sumber data. Dilarang menambahkan atau mempertahankan dependency Supabase pada kode runtime, halaman, Cloudflare Functions/Workers, autentikasi, katalog, order, pembayaran, supplier, membership, maupun storage. Hapus ketergantungan lama hanya dalam perubahan terencana yang sudah diaudit dan diuji; jangan menghapus proyek Supabase eksternal tanpa perintah terpisah dari founder.
 44) **KESADARAN MONITORING SENTRY (ZERO CONSOLE ERROR):** Setiap perubahan JavaScript wajib bebas dari uncaught exception, variabel `undefined`, atau null reference agar tidak memicu laporan error baru di dashboard Sentry saat pengunjung mengakses `skieestore.biz.id`.
 45) **OUTPUT SKRIP SELF-CHECK RINGKAS (HEMAT KUOTA VISUAL):** Di akhir Laporan Perubahan, AI wajib menyertakan 1 blok singkat perintah JavaScript Console (maksimal 8 baris) yang dapat dijalankan founder untuk memverifikasi layout/warna/viewport secara instan tanpa harus mengunggah tangkapan layar.
 
 ## BAGIAN IX: EKOSISTEM KEAMANAN & VERIFIKASI PRODUKSI (ATURAN 46–50)
 
-46) **SUPABASE — AUDIT KEAMANAN SEBELUM QUERY:** Sebelum mengubah query atau akses data, verifikasi skema tabel, kebijakan RLS, dan konfigurasi public storage yang benar-benar terkait. Dilarang mengubah struktur tabel produksi atau mengekspos service_role key. Jika tugas hanya mengubah UI/CSS, jangan menyentuh query, skema, RLS, bucket, atau kredensial.
+46) **APPWRITE — AUDIT KEAMANAN SEBELUM QUERY:** Sebelum mengubah query atau akses data, verifikasi skema TablesDB, permission/row security, index, dan konfigurasi Storage yang benar-benar terkait. Akses database privat hanya melalui backend Cloudflare Worker/Function dengan Appwrite API key di secret binding; jangan pernah mengekspos API key ke browser, log, atau repository. Jangan menyimpan kredensial, token mentah, atau payload webhook sensitif dalam tabel. Jika tugas hanya mengubah UI/CSS, jangan menyentuh query, skema, permission, bucket, atau kredensial.
 
 47) **FIRECRAWL — VERIFIKASI LIVE SETELAH DEPLOY:** Setelah setiap rilis, wajib fetch live URL produksi `/`, `/topup`, `/cek-pesanan`, dan `/profil`. Pastikan seluruhnya HTTP 200 serta tidak ada sisa elemen/markup lama yang seharusnya sudah dihapus. Catat hasil per URL; jangan menyamakan HTTP 200 dengan bukti interaksi berfungsi.
 
