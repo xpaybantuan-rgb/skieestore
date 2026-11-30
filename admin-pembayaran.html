@@ -11,7 +11,7 @@
 .btn{border:0;border-radius:10px;padding:11px 15px;background:#087BFF;color:#fff;font-size:11px;font-weight:850;cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#fff;color:#333;border:1px solid #e5e7eb}
 .panel{background:#fff;border:1px solid #e7e9ef;border-radius:18px;padding:20px;box-shadow:0 10px 30px #15192708;margin-bottom:14px}
 h1{font-size:24px;letter-spacing:-.6px;margin:0 0 6px}.muted{color:#737987;font-size:11px;line-height:1.6;margin:0}
-.login{max-width:420px;margin:9vh auto}.field{display:grid;gap:6px;margin-top:13px}.field label{font-size:10px;font-weight:850;color:#555d6b}.field input,.field textarea{width:100%;border:1px solid #e1e4ea;border-radius:10px;padding:12px;font:500 12px Inter,system-ui;background:#fff;outline:none}.field input:focus,.field textarea:focus{border-color:#087BFF;box-shadow:0 0 0 3px #087BFF14}.field textarea{min-height:65px;resize:vertical}
+.login{max-width:420px;margin:9vh auto}.field{display:grid;gap:6px;margin-top:13px}.field label{font-size:10px;font-weight:850;color:#555d6b}.field input,.field textarea,.field select{width:100%;border:1px solid #e1e4ea;border-radius:10px;padding:12px;font:500 12px Inter,system-ui;background:#fff;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#087BFF;box-shadow:0 0 0 3px #087BFF14}.field textarea{min-height:65px;resize:vertical}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.status{font-size:11px;color:#6b7280;margin-top:12px}.status.error{color:#0756D8}.status.success{color:#187044}
 .cards{display:grid;gap:12px}.payment{border:1px solid #e7e9ef;border-radius:15px;background:#fff;padding:16px}.payment-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.payment-code{font-size:13px;font-weight:900}.badge{display:inline-block;border-radius:99px;padding:5px 9px;background:#fff5e8;color:#996016;font-size:9px;font-weight:900}.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0;padding:12px;border-radius:11px;background:#f8f9fb}.meta small{display:block;color:#858b97;font-size:9px}.meta strong{display:block;font-size:11px;overflow-wrap:anywhere;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.preview{max-width:150px;max-height:150px;object-fit:contain;border:1px solid #e8eaf0;border-radius:10px;padding:4px;margin-top:8px}.empty{padding:28px;text-align:center;color:#777;font-size:12px;border:1px dashed #ddd;border-radius:14px}
@@ -28,7 +28,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
 .login{max-width:440px;margin:10vh auto;padding:30px}
 .login h1{font-size:27px;letter-spacing:-1px}
 .field{gap:8px;margin-top:16px}.field label{font-size:11px;letter-spacing:.025em}
-.field input,.field textarea{padding:13px 14px;border-radius:12px;font-size:13px}
+.field input,.field textarea,.field select{padding:13px 14px;border-radius:12px;font-size:13px}
 .btn{border-radius:11px;padding:12px 16px;font-size:11px;letter-spacing:.01em;transition:transform .15s,box-shadow .15s}
 .btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 7px 18px #087BFF25}
 .btn.secondary{background:#fff;border-color:#e4e6ec}
@@ -77,7 +77,7 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
 .ops-kpi small{display:block;color:var(--theme-muted);font-size:10px;font-weight:700}
 .ops-kpi strong{display:block;font-size:18px;margin-top:7px;color:var(--theme-text)}
 .ops-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
-.ops-row input,.ops-row select{border:1px solid var(--theme-line);border-radius:var(--theme-radius-sm);padding:10px 12px;font:inherit;font-size:12px;min-width:130px;background:#fff;color:var(--theme-text)}
+.ops-row input:not([type="checkbox"]),.ops-row select{border:1px solid var(--theme-line);border-radius:var(--theme-radius-sm);padding:10px 12px;font:inherit;font-size:12px;min-width:130px;background:#fff;color:var(--theme-text)}
 .ops-row input[type=search]{flex:1}
 .ops-table{width:100%;border-collapse:collapse;min-width:850px}
 .ops-table th,.ops-table td{padding:10px 9px;border-bottom:1px solid var(--theme-line);text-align:left;font-size:11px;vertical-align:middle}
@@ -130,7 +130,31 @@ body{background:radial-gradient(1000px 420px at 90% -15%,#ffe6ea 0,transparent 6
 <section class="panel admin-extra" id="adminVipayment"><div class="toolbar"><div><h2>VIPayment · Sinkron & pilih produk</h2><p class="muted">Tarik katalog terbaru dari supplier, pilih produk yang ingin dijual, lalu publikasikan ke toko SKIEESTORE.</p></div><button class="btn" id="syncVipayment">Sinkron dari VIPayment</button></div><div class="vip-stats"><div class="vip-stat"><small>Produk di katalog supplier</small><strong id="vipStageCount">9.942</strong></div><div class="vip-stat"><small>Dipilih untuk dijual</small><strong id="vipSelectedCount">0</strong></div><div class="vip-stat"><small>Produk aktif di toko</small><strong id="vipLiveCount">—</strong></div></div><div class="vip-tools"><select id="vipGameSelect" aria-label="Pilih game"><option value="">Semua game</option></select><input id="vipSearch" placeholder="Opsional: cari nama produk atau SKU"><button class="btn secondary" id="vipSearchBtn">Cari produk</button><button class="btn secondary" id="vipRefreshBtn">Muat ulang</button></div><div class="vip-hint">Pilih produk satu per satu. Harga rekomendasi memakai margin bertingkat dan bisa diedit sebelum dipublikasikan. Sinkron katalog tidak otomatis mengubah produk yang sedang dijual.</div><div class="vip-list" id="vipCatalogList"><div class="empty">Tekan “Muat halaman” untuk melihat produk VIPayment.</div></div><div class="vip-pagination"><button class="btn secondary" id="vipPrev" disabled>Sebelumnya</button><span id="vipPageLabel">Halaman 1</span><button class="btn secondary" id="vipNext">Berikutnya</button></div><div class="actions"><button class="btn secondary" id="vipSaveSelection">Simpan pilihan & harga</button><button class="btn" id="vipPublishSelection">Publikasikan produk terpilih ke toko</button></div><div class="status" id="vipStatus" role="status"></div></section>
 <section class="panel admin-extra" id="adminWallet"><div class="toolbar"><div><h2>Dompet SKIEE · Member</h2><p class="muted">Ringkasan saldo deposit, rewards, dan aktivitas top-up. Saldo tidak diedit langsung.</p></div><button class="btn secondary" id="loadAdminWallet">Muat ulang</button></div><div class="kpis kpis-four"><div class="kpi"><div class="kpi-label">Dompet member</div><div class="kpi-value" id="adminWalletCount">—</div></div><div class="kpi"><div class="kpi-label">Total Deposit</div><div class="kpi-value" id="adminDepositTotal">—</div></div><div class="kpi"><div class="kpi-label">Total Rewards</div><div class="kpi-value" id="adminRewardsTotal">—</div></div><div class="kpi"><div class="kpi-label">Mutasi ledger</div><div class="kpi-value" id="adminLedgerCount">—</div></div></div><h3 style="font-size:14px;margin:22px 0 10px">Permintaan top-up terbaru</h3><div class="table-scroll"><table class="admin-table"><thead><tr><th>Member ID</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Dibuat</th></tr></thead><tbody id="adminTopupRows"><tr><td colspan="5">Belum dimuat</td></tr></tbody></table></div><p class="notice">Penambahan atau pengurangan saldo harus melalui transaksi ledger yang tercatat. Panel ini hanya menampilkan data dan tidak mengubah saldo member.</p></section>
 
-<div class="admin-tabs"><a href="#adminFinance">Keuangan</a><a href="#adminPriceOps">Harga & Modal</a><a href="#adminFlash">Flash Sale</a><a href="#adminMembers">Member</a><a href="#adminTransactions">Mutasi</a><a href="#adminBanners">Banner</a><a href="#adminStore">Status Toko</a><a href="#adminEmail">Tes Email</a></div>
+<div class="admin-tabs"><a href="#adminFinance">Keuangan</a><a href="#adminPriceOps">Harga & Modal</a><a href="#adminFlash">Flash Sale</a><a href="#adminMembers">Member</a><a href="#adminTransactions">Mutasi</a><a href="#adminBanners">Banner</a><a href="#adminStore">Status Toko</a><a href="#adminGameFormConfig">Form Game</a><a href="#adminEmail">Tes Email</a></div>
+<section class="panel admin-extra" id="adminGameFormConfig">
+ <div class="toolbar"><div><h2>Konfigurasi Form Tujuan Game</h2><p class="muted">Atur label, tipe input, pilihan server, nickname_code, dan panduan sesuai instruksi tujuan resmi VIPayment. Perubahan hanya menyimpan konfigurasi form game.</p></div><button class="btn secondary" id="gameConfigReload" type="button">Muat ulang game</button></div>
+ <div class="ops-row"><select id="gameConfigSelect" aria-label="Pilih game untuk konfigurasi"><option value="">Memuat daftar game…</option></select></div>
+ <div class="grid">
+  <div class="field"><label for="gameNicknameCode">Kode cek nickname VIPayment (opsional)</label><input id="gameNicknameCode" type="text" placeholder="Kode nickname sesuai VIPayment"></div>
+  <div class="field"><label for="gameNoLabel">Label input utama · data_no</label><input id="gameNoLabel" type="text" placeholder="Contoh: User ID"></div>
+  <div class="field"><label for="gameNoPlaceholder">Placeholder input utama</label><input id="gameNoPlaceholder" type="text" placeholder="Masukkan User ID"></div>
+  <div class="field"><label for="gameNoType">Tipe input utama</label><select id="gameNoType"><option value="text">Text</option><option value="number">Number</option><option value="select">Select</option></select></div>
+ </div>
+ <div class="ops-row"><label><input id="gameNoRequired" type="checkbox" checked> data_no wajib diisi</label></div>
+ <div class="field"><label for="gameNoOptions">Opsi data_no (satu opsi per baris, hanya untuk tipe Select)</label><textarea id="gameNoOptions" rows="3" placeholder="Isi opsi jika input utama bertipe Select"></textarea></div>
+ <div class="ops-row"><label><input id="gameZoneEnabled" type="checkbox"> Game membutuhkan data_zone / Server</label></div>
+ <div class="grid">
+  <div class="field"><label for="gameZoneLabel">Label input tambahan · data_zone</label><input id="gameZoneLabel" type="text" placeholder="Contoh: Server"></div>
+  <div class="field"><label for="gameZonePlaceholder">Placeholder input tambahan</label><input id="gameZonePlaceholder" type="text" placeholder="Pilih Server"></div>
+  <div class="field"><label for="gameZoneType">Tipe input tambahan</label><select id="gameZoneType"><option value="text">Text</option><option value="number">Number</option><option value="select" selected>Select</option></select></div>
+ </div>
+ <div class="ops-row"><label><input id="gameZoneRequired" type="checkbox" checked> data_zone wajib diisi</label></div>
+ <div class="field"><label for="gameZoneOptions">Daftar server / opsi (satu opsi per baris)</label><textarea id="gameZoneOptions" rows="5" placeholder="Contoh: Asia-S1&#10;Asia-S2&#10;Asia-S3"></textarea></div>
+ <div class="field"><label for="gameFormGuide">Panduan untuk pembeli</label><textarea id="gameFormGuide" rows="4" placeholder="Jelaskan cara menemukan User ID dan Server berdasarkan instruksi resmi game/supplier."></textarea></div>
+ <div class="actions"><button class="btn" id="gameConfigSave" type="button">Simpan konfigurasi</button><button class="btn secondary" id="gameConfigClear" type="button">Hapus konfigurasi</button></div>
+ <div class="status" id="gameConfigStatus" role="status" aria-live="polite">Pilih game untuk memuat konfigurasi yang tersimpan.</div>
+ <p class="ops-note">Tidak mengubah SKU VIPayment, harga modal, harga jual, produk live, alur pembayaran, maupun pengiriman pesanan.</p>
+</section>
 <section class="panel admin-extra" id="adminEmail">
  <div class="toolbar"><div><h2>Uji Notifikasi Email</h2><p class="muted">Kirim satu email percobaan ke adminskiee@gmail.com melalui Resend. Tidak membuat transaksi atau mengubah saldo.</p></div><button class="btn" type="button" id="sendTestEmail">Kirim Email Tes</button></div>
  <div class="status" id="testEmailStatus" role="status" aria-live="polite">Gunakan tombol ini setelah login sebagai admin.</div>
@@ -548,6 +572,80 @@ $("sendTestEmail").addEventListener("click",async()=>{
  }catch(e){el.textContent="Gagal: "+(e.message||String(e));el.className="status error";}
  finally{button.disabled=false;}
 });
+let gameFormConfigRows=[];
+const gameConfigOptions=value=>String(value||"").split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+const gameConfigStatus=(message,type="")=>opsStatus("gameConfigStatus",message,type);
+function selectedGameFormConfig(){return gameFormConfigRows.find(g=>g.id===$("gameConfigSelect").value)||null}
+function renderGameFormConfig(g){
+ const config=g?.form_config&&typeof g.form_config==="object"?g.form_config:{};
+ const no=config.data_no&&typeof config.data_no==="object"?config.data_no:{};
+ const zone=config.data_zone&&typeof config.data_zone==="object"?config.data_zone:{};
+ $("gameNicknameCode").value=g?.nickname_code||"";
+ $("gameNoLabel").value=no.label||"User ID";
+ $("gameNoPlaceholder").value=no.placeholder||"Masukkan User ID";
+ $("gameNoType").value=["text","number","select"].includes(no.type)?no.type:"text";
+ $("gameNoRequired").checked=no.required!==false;
+ $("gameNoOptions").value=Array.isArray(no.options)?no.options.join("\n"):"";
+ $("gameZoneEnabled").checked=!!config.data_zone;
+ $("gameZoneLabel").value=zone.label||"Server";
+ $("gameZonePlaceholder").value=zone.placeholder||"Pilih Server";
+ $("gameZoneType").value=["text","number","select"].includes(zone.type)?zone.type:"select";
+ $("gameZoneRequired").checked=zone.required!==false;
+ $("gameZoneOptions").value=Array.isArray(zone.options)?zone.options.join("\n"):"";
+ $("gameFormGuide").value=String(config.guide||"");
+ gameConfigStatus(g?"Mengedit "+g.name+" · "+g.slug:"Pilih game.");
+}
+async function opsLoadGameFormConfig(){
+ gameConfigStatus("Memuat daftar game…");
+ const {data,error}=await sb.from("xpaypoint_games").select("id,slug,name,nickname_code,form_config").order("name");
+ if(error)throw error;
+ gameFormConfigRows=data||[];
+ const previous=$("gameConfigSelect").value;
+ $("gameConfigSelect").innerHTML='<option value="">Pilih game</option>'+gameFormConfigRows.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+' · '+esc(g.slug)+'</option>').join("");
+ if(gameFormConfigRows.some(g=>g.id===previous))$("gameConfigSelect").value=previous;
+ else if(gameFormConfigRows.length)$("gameConfigSelect").value=gameFormConfigRows[0].id;
+ renderGameFormConfig(selectedGameFormConfig());
+ gameConfigStatus("Daftar game dimuat: "+gameFormConfigRows.length+" game.");
+}
+async function opsSaveGameFormConfig(){
+ const game=selectedGameFormConfig();
+ if(!game){gameConfigStatus("Pilih game terlebih dahulu.","error");return}
+ const noType=$("gameNoType").value,zoneEnabled=$("gameZoneEnabled").checked,zoneType=$("gameZoneType").value;
+ const noOptions=gameConfigOptions($("gameNoOptions").value),zoneOptions=gameConfigOptions($("gameZoneOptions").value);
+ if(noType==="select"&&!noOptions.length){gameConfigStatus("Input data_no bertipe Select wajib memiliki opsi.","error");return}
+ if(zoneEnabled&&zoneType==="select"&&!zoneOptions.length){gameConfigStatus("Input data_zone bertipe Select wajib memiliki opsi server.","error");return}
+ const form_config={
+  data_no:{key:"data_no",label:$("gameNoLabel").value.trim()||"User ID",placeholder:$("gameNoPlaceholder").value.trim(),type:noType,required:$("gameNoRequired").checked,options:noType==="select"?noOptions:[]},
+  data_zone:zoneEnabled?{key:"data_zone",label:$("gameZoneLabel").value.trim()||"Server",placeholder:$("gameZonePlaceholder").value.trim(),type:zoneType,required:$("gameZoneRequired").checked,options:zoneType==="select"?zoneOptions:[]}:null,
+  guide:$("gameFormGuide").value.trim()
+ };
+ const button=$("gameConfigSave");button.disabled=true;gameConfigStatus("Menyimpan konfigurasi…");
+ try{
+  const {error}=await sb.rpc("admin_upsert_game_form_config",{p_game_id:game.id,p_nickname_code:$("gameNicknameCode").value.trim()||null,p_form_config:form_config});
+  if(error)throw error;
+  await opsLoadGameFormConfig();$("gameConfigSelect").value=game.id;renderGameFormConfig(selectedGameFormConfig());
+  gameConfigStatus("Konfigurasi "+game.name+" berhasil disimpan. Hanya nickname_code dan form_config yang diperbarui.","success");
+ }catch(error){gameConfigStatus("Gagal menyimpan: "+(error.message||"Kesalahan tidak diketahui"),"error")}
+ finally{button.disabled=false}
+}
+async function opsClearGameFormConfig(){
+ const game=selectedGameFormConfig();
+ if(!game){gameConfigStatus("Pilih game terlebih dahulu.","error");return}
+ if(!confirm("Hapus nickname_code dan form_config untuk "+game.name+"? Data game, SKU, dan produk tidak dihapus."))return;
+ const button=$("gameConfigClear");button.disabled=true;gameConfigStatus("Menghapus konfigurasi…");
+ try{
+  const {error}=await sb.rpc("admin_upsert_game_form_config",{p_game_id:game.id,p_nickname_code:null,p_form_config:null});
+  if(error)throw error;
+  await opsLoadGameFormConfig();$("gameConfigSelect").value=game.id;renderGameFormConfig(selectedGameFormConfig());
+  gameConfigStatus("Konfigurasi "+game.name+" dihapus. Data game dan produk tetap utuh.","success");
+ }catch(error){gameConfigStatus("Gagal menghapus: "+(error.message||"Kesalahan tidak diketahui"),"error")}
+ finally{button.disabled=false}
+}
+$("gameConfigSelect").addEventListener("change",()=>renderGameFormConfig(selectedGameFormConfig()));
+$("gameConfigReload").addEventListener("click",()=>opsLoadGameFormConfig().catch(e=>gameConfigStatus(e.message,"error")));
+$("gameConfigSave").addEventListener("click",opsSaveGameFormConfig);
+$("gameConfigClear").addEventListener("click",opsClearGameFormConfig);
+
 const opsTabLoaded=new Set();
 const opsTabLoading=new Map();
 function opsLoadTab(id){
@@ -561,7 +659,8 @@ function opsLoadTab(id){
   adminTransactions:()=>Promise.all([opsLoadTransactions(),opsLoadMembershipTransactions()]),
   adminBanners:()=>opsLoadBanners(),
   adminStore:()=>Promise.all([opsLoadStore(),opsLoadDuitkuStatus()]),
-  adminEmail:()=>Promise.resolve()
+  adminEmail:()=>Promise.resolve(),
+  adminGameFormConfig:()=>opsLoadGameFormConfig()
  };
  if(!loaders[id])return Promise.resolve();
  const statusMap={adminFinance:"opsFinanceStatus",adminPriceOps:"opsPriceStatus",adminFlash:"opsFlashStatus",adminMembers:"opsMemberStatus",adminTransactions:"opsTransactionStatus",adminBanners:"opsBannerStatus",adminStore:"opsStoreStatus"};
@@ -573,13 +672,15 @@ function opsActivateTab(id,fromClick=false){
  const target=$(id);if(!target||!target.classList.contains("admin-extra"))return;
  document.querySelectorAll("#dashboard .admin-extra").forEach(p=>{const active=p.id===id;p.classList.toggle("active",active);p.setAttribute("aria-hidden",active?"false":"true");});
  document.querySelectorAll(".admin-tabs a").forEach(a=>{const active=a.getAttribute("href")==="#"+id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
- if(currentUser)opsLoadTab(id).catch(e=>{const statusIds={adminFinance:"opsFinanceStatus",adminPriceOps:"opsPriceStatus",adminFlash:"opsFlashStatus",adminMembers:"opsMemberStatus",adminTransactions:"opsTransactionStatus",adminBanners:"opsBannerStatus",adminStore:"opsStoreStatus",adminEmail:"testEmailStatus"};if(statusIds[id])opsStatus(statusIds[id],e.message||"Panel gagal dimuat.","error")});
- if(fromClick)target.scrollIntoView({behavior:"smooth",block:"start"});
+ if(currentUser)opsLoadTab(id).catch(e=>{const statusIds={adminFinance:"opsFinanceStatus",adminPriceOps:"opsPriceStatus",adminFlash:"opsFlashStatus",adminMembers:"opsMemberStatus",adminTransactions:"opsTransactionStatus",adminBanners:"opsBannerStatus",adminStore:"opsStoreStatus",adminEmail:"testEmailStatus",adminGameFormConfig:"gameConfigStatus"};if(statusIds[id])opsStatus(statusIds[id],e.message||"Panel gagal dimuat.","error")});
+ if(fromClick){history.replaceState(null,"","#"+id);target.scrollIntoView({behavior:"smooth",block:"start"});}
 }
 document.addEventListener("click",e=>{const button=e.target instanceof Element?e.target.closest("#opsSaveFlash"):null;if(!button)return;e.preventDefault();if(button.dataset.busy==="true")return;button.dataset.busy="true";button.disabled=true;const originalLabel=button.textContent;button.textContent="Menyimpan…";opsStatus("opsFlashStatus","Klik diterima. Menyimpan Flash Sale…");Promise.resolve().then(()=>opsSaveFlash()).catch(error=>opsStatus("opsFlashStatus",error.message||"Gagal menyimpan Flash Sale.","error")).finally(()=>{button.dataset.busy="false";button.disabled=false;button.textContent=originalLabel})},true);
 document.querySelector(".admin-tabs")?.addEventListener("click",e=>{const a=e.target.closest("a[href^=\"#admin\"]");if(!a)return;e.preventDefault();opsActivateTab(a.getAttribute("href").slice(1),true)});
-opsActivateTab("adminFinance");
-async function opsLoadAll(){opsInit();return opsLoadTab("adminFinance")}
+const requestedTab=location.hash.slice(1);
+opsActivateTab($(requestedTab)&&$(requestedTab).classList.contains("admin-extra")?requestedTab:"adminFinance");
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if($(id)&&$(id).classList.contains("admin-extra"))opsActivateTab(id)});
+async function opsLoadAll(){opsInit();const active=document.querySelector("#dashboard .admin-extra.active");return opsLoadTab(active?.id||"adminFinance")}
 
  boot();
 })();
