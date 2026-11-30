@@ -568,7 +568,16 @@ function applyFormConfig(){const previousType=String(activeForm?.target_type||""
   return;
  }
  $("accountPanel").classList.remove("is-locked");$("accountLockedMessage").hidden=true;
- activeForm=applyVipaymentTargetConfig(getFormConfig(selectedProduct,selected),selectedProduct,selected);activeForm.help=accountHelpText(activeForm,selected);if(!activeForm.target_type&&!/mobile legends|free fire|pubg mobile/i.test(String(selected?.name||"").toLowerCase())){activeForm.nicknameSupported=false;activeForm.hideNicknameSummary=true;}activeForm.targetValidationType=activeForm.targetValidationType||getTargetValidationType(activeForm,selected);$("accountHelpAccordion").hidden=false;
+ activeForm=applyVipaymentTargetConfig(getFormConfig(selectedProduct,selected),selectedProduct,selected);
+ if(/be the king/i.test(selected?.name||"")){
+  activeForm.playerLabel="User ID";activeForm.playerPlaceholder="Masukkan User ID Be The King";
+  activeForm.serverLabel="Server";activeForm.serverPlaceholder="Pilih Server Asia-S1 sampai Asia-S127";
+  activeForm.showServer=true;activeForm.serverRequired=true;activeForm.playerRequired=true;
+  activeForm.requiresTarget=true;activeForm.requiresManual=false;activeForm.showPlatform=false;
+  activeForm.nicknameSupported=false;activeForm.hideNicknameSummary=true;activeForm.beTheKingServerFormat=true;activeForm.zoneIdFormat=false;
+  activeForm.help="Untuk menemukan User ID, masuk ke dalam Map lalu pilih Pengaturan. User ID tercantum di sana. Pilih Server sesuai format resmi game (Asia-S1 sampai Asia-S127). Pastikan User ID dan Server sesuai akun kamu sebelum melanjutkan.";
+ }
+ activeForm.help=accountHelpText(activeForm,selected);if(!activeForm.target_type&&!/mobile legends|free fire|pubg mobile/i.test(String(selected?.name||"").toLowerCase())){activeForm.nicknameSupported=false;activeForm.hideNicknameSummary=true;}activeForm.targetValidationType=activeForm.targetValidationType||getTargetValidationType(activeForm,selected);$("accountHelpAccordion").hidden=false;
  $("accountTitle").textContent=/email|gmail/.test(activeForm.playerLabel)?"Data Penerima":"Data Tujuan";
  $("playerLabel").textContent=activeForm.playerLabel;$("playerId").placeholder=activeForm.playerPlaceholder;
  $("serverLabel").textContent=activeForm.serverLabel;$("serverId").placeholder=activeForm.serverPlaceholder;
