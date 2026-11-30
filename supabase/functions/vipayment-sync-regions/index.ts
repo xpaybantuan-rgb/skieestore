@@ -156,10 +156,29 @@ Deno.serve(async (req: Request) => {
     }
     if (invalid > 0) return json({ error: "Ada baris katalog VIPayment yang tidak valid. Data lama dipertahankan.", invalid_rows: invalid, received_from_vipayment: catalogData.length }, 422);
     if (!selected.size) return json({ error: "Tidak ada SKU valid. Data lama dipertahankan." }, 422);
+
+    // A repeated supplier service code represents the same order service.
+    // Reuse an explicit input type only when every explicitly classified variant
+    // for the same game + service code agrees. Conflicting evidence stays NULL.
+    const explicitTargetsByCode = new Map<string, Set<string>>();
+    for (const row of selected.values()) {
+      if (typeof row.target_type !== "string") continue;
+      const key = String(row.game) + "\u001f" + String(row.code);
+      const targets = explicitTargetsByCode.get(key) || new Set<string>();
+      targets.add(row.target_type);
+      explicitTargetsByCode.set(key, targets);
+    }
+    for (const row of selected.values()) {
+      if (row.target_type) continue;
+      const key = String(row.game) + "\u001f" + String(row.code);
+      const targets = explicitTargetsByCode.get(key);
+      if (targets?.size === 1) row.target_type = [...targets][0];
+    }
+
     const unresolvedTargets = [...selected.values()].filter((row) => !row.target_type);
     const unresolvedTargetCount = unresolvedTargets.length;
 
-    // Ambiguous supplier instructions remain NULL and are never guessed.
+    // Unresolved or conflicting supplier instructions remain NULL.
     // Products with unknown destination formats are disabled until verified.
 
     // Replace by reconciliation: fetch and validate the complete supplier snapshot first,
@@ -187,11 +206,13 @@ Deno.serve(async (req: Request) => {
     // Ambiguous duplicate supplier codes are deactivated rather than assigned the wrong cost.
     const byCode = new Map<string, any[]>();
     for (const row of rows) byCode.set(row.code, [...(byCode.get(row.code) || []), row]);
+    const normalizeVariant = (value: unknown) => String(value ?? "")
+      .trim().toLowerCase().replace(/^s(?=\\d)/, "").replace(/\\s+/g, " ");
     const liveProducts: any[] = [];
     for (let offset = 0; ; offset += 500) {
       const { data: liveBatch, error: liveError } = await db
         .from("xpaypoint_products")
-        .select("id,provider_sku,metadata")
+        .select("id,name,provider_sku,metadata")
         .eq("provider", "vipayment")
         .range(offset, offset + 499);
       if (liveError) throw liveError;
@@ -203,8 +224,15 @@ Deno.serve(async (req: Request) => {
     const liveUpdatedAt = new Date().toISOString();
     for (const product of liveProducts) {
       const matches = byCode.get(String(product.provider_sku || "")) || [];
-      if (matches.length === 1) {
-        const supplier = matches[0];
+      const productMetadata = (product.metadata && typeof product.metadata === "object")
+        ? product.metadata as Record<string, unknown>
+        : {};
+      const exactMatches = matches.filter((row) =>
+        normalizeVariant(row.name) === normalizeVariant(product.name) &&
+        normalizeVariant(row.server) === normalizeVariant(productMetadata.server)
+      );
+      const supplier = matches.length === 1 ? matches[0] : exactMatches.length === 1 ? exactMatches[0] : null;
+      if (supplier) {
         const validCost = Number.isSafeInteger(Number(supplier.base_price)) && Number(supplier.base_price) > 0;
         const active = supplier.status === "available" && validCost && !!supplier.target_type;
         const patch: Record<string, unknown> = {
