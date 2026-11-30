@@ -5,7 +5,7 @@
 </style><link rel="icon" type="image/webp" href="/assets/skieestore-logo-exact.webp?v=3"><link rel="stylesheet" href="/assets/neo-brutalism.css?v=9">
 </head><body><main class="wrap"><section class="panel"><div class="brand">SKIEESTORE / ADMIN</div><h1 class="title">Katalog & Pilihan Produk VIPAYMENT</h1><p class="muted">Semua region ditampilkan. Pilih game, cari nominal Diamond/DM atau produk, lalu centang item yang ingin dimasukkan ke menu jual SKIEESTORE.</p><div class="warning">Pilihan disimpan sebagai daftar calon produk jual di Supabase. Ini BELUM mengaktifkan produk di website pelanggan dan tidak mengubah harga produk live.</div>
 <section id="login"><input id="email" class="field" type="email" value="xpaybantuan@gmail.com" placeholder="Email admin" autocomplete="username"><input id="password" class="field" type="password" placeholder="Password akun admin Supabase" autocomplete="current-password"><button id="loginBtn" class="btn" type="button">Login Admin</button><div id="loginStatus" class="status" role="status" aria-live="polite">Masukkan password akun admin Supabase, lalu tekan Login Admin.</div></section>
-<section id="work" class="hidden"><p id="who" class="muted"></p><div class="actions"><button id="syncBtn" class="btn">Ambil / Perbarui Semua Harga VIPayment</button><button id="publishBtn" class="btn" style="background:#16834a">Terbitkan Produk Terpilih</button><button id="logoutBtn" class="btn dark">Keluar</button></div><div id="status" class="status">Login berhasil. Muat katalog dari Supabase atau ambil harga terbaru dari VIPayment.</div>
+<section id="work" class="hidden"><p id="who" class="muted"></p><div class="actions"><button id="syncBtn" class="btn">Ambil / Perbarui Semua Harga VIPayment</button><button id="webhookTestBtn" class="btn dark" type="button">Tes Koneksi Webhook</button><button id="publishBtn" class="btn" style="background:#16834a">Terbitkan Produk Terpilih</button><button id="logoutBtn" class="btn dark">Keluar</button></div><div id="status" class="status">Login berhasil. Muat katalog dari Supabase atau ambil harga terbaru dari VIPayment.</div>
 <div class="stats"><div class="stat"><b id="total">0</b><small>Total katalog</small></div><div class="stat"><b id="shown">0</b><small>Hasil filter</small></div><div class="stat"><b id="chosen">0</b><small>Dipilih untuk menu jual</small></div></div>
 <div class="tabs"><button class="tab active" id="allTab">Semua Produk</button><button class="tab" id="saleTab">Menu yang Mau Dijual</button></div>
 <div class="filters"><select id="gameFilter"><option value="">Semua game</option></select><select id="regionFilter"><option value="">Semua region</option><option value="ID">Indonesia (ID)</option><option value="GLOBAL">Global</option><option value="OTHER">Region lainnya</option></select><input id="search" class="field" placeholder="Cari game / Diamond / DM / nominal / kode"><select id="statusFilter"><option value="">Semua status</option><option value="available">Tersedia</option><option value="empty">Kosong / lainnya</option></select></div>
@@ -63,6 +63,24 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function region(g){let s=String(g||"").toLowerCase();if(/\bglobal\b/.test(s))return"GLOBAL";if(/\bindo(?:nesia)?\b/.test(s)||/\(\s*id\s*\)/.test(s)||/\bid\b/.test(s))return"ID";return"OTHER"}
 function status(s){return String(s||"").toLowerCase()==="available"?"available":"empty"}
 function say(s){$("status").textContent=s}
+$("webhookTestBtn").onclick=async()=>{
+ if(busy)return;
+ busy=true;$("webhookTestBtn").disabled=true;say("Menjalankan tes HMAC webhook. Tidak ada transaksi atau perubahan katalog...");
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  const token=data.session?.access_token;
+  if(!token)throw new Error("Sesi admin tidak ditemukan. Login ulang lalu coba lagi.");
+  const response=await fetch("https://xpaypoint-vipayment-gateway.xpaybantuan.workers.dev/health",{method:"POST",headers:{Authorization:"Bearer "+token}});
+  const result=await response.json().catch(()=>({error:"Respons Worker bukan JSON"}));
+  if(response.status===200&&result.ok===true&&result.supabase_status===200){
+   say("LULUS — Worker HTTP 200; Supabase vipayment-webhook HTTP 200. Probe TEST-PING-000 hanya memakai trxid uji yang tidak dikenal; tidak membuat pesanan atau transaksi. Periksa log produksi untuk bukti eksekusi.");
+  }else{
+   say("GAGAL — Worker HTTP "+response.status+"; Supabase HTTP "+(result.supabase_status??"tidak tersedia")+". "+(result.error||result.response||"Periksa konfigurasi dan log."));
+  }
+ }catch(e){say("GAGAL — "+(e?.message||"Tes koneksi tidak dapat dijalankan."))}
+ finally{busy=false;$("webhookTestBtn").disabled=false}
+};
 function marginFor(base){
   const p=Math.max(0,Number(base)||0);
   const bands=[
