@@ -103,11 +103,12 @@
 #duitkuQrModal .qr-title{font-size:22px;line-height:1.25;font-weight:800;color:#101828;margin:0 0 8px}
 #duitkuQrModal .qr-sub{font-size:14px;line-height:1.55;color:#667085}
 #duitkuQrModal .qr-amount{font-size:32px;line-height:1.2;font-weight:850;letter-spacing:-.04em;color:#101828;margin:14px 0 18px}
-#duitkuQrModal .qr-code{width:280px;max-width:100%;min-height:280px;padding:10px;border:1px solid #EAECF0;border-radius:18px;background:#fff;display:grid;place-items:center}
+#duitkuQrModal .qr-code{width:300px;max-width:100%;min-height:300px;padding:0;border:1px solid #EAECF0;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden}
 #duitkuQrModal .qr-code img,#duitkuQrModal .qr-code canvas{max-width:100%;height:auto!important}
 #duitkuQrModal .qr-expiry{margin-top:16px;padding:10px 14px;border-radius:999px;background:#F2F4F7;color:#344054;font-size:13px;font-weight:700}
 #duitkuQrModal .qr-order-code{margin-top:12px;color:#475467;font-size:12px;font-weight:700;letter-spacing:.04em}
-#duitkuQrModal .qr-actions{width:100%;max-width:360px;display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+#duitkuQrModal .qr-actions{width:100%;max-width:380px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+#duitkuQrModal #duitkuOpenInvoice{grid-column:1/-1}
 #duitkuQrModal .qr-actions button,#duitkuQrModal .qr-actions a{min-height:48px;border-radius:12px;font-weight:750}
 #duitkuQrModal .qr-actions .qr-wide{background:#F2F4F7;color:#344054}
 @media(min-width:600px){#duitkuQrModal{padding:24px}#duitkuQrModal .qr-card{min-height:0;align-self:center;border:1px solid #EAECF0;border-radius:24px;padding:36px 32px;box-shadow:0 24px 70px rgba(16,24,40,.12)}}
@@ -260,10 +261,11 @@
   <div class="qr-code" id="duitkuQrCode"></div>
   <div class="qr-expiry" id="duitkuQrTimer">Menyiapkan masa berlaku…</div>
   <div class="qr-order-code" id="skieeQrOrderCode">INVOICE SKIEESTORE</div>
-  <p class="qr-sub" style="margin:12px 0 0">Buka aplikasi bank atau e-wallet, pilih Scan QRIS, lalu pindai kode di atas. Pastikan nominalnya sesuai.</p>
+  <p class="qr-sub" id="duitkuQrInstructions" style="margin:12px 0 0">Scan hanya QRIS EMVCo yang valid. Pastikan nominalnya sesuai.</p>
   <div class="qr-actions">
-   <button type="button" id="duitkuCopyQr">Salin kode QRIS</button>
-   <a class="qr-primary" id="duitkuOpenInvoice" href="#" target="_blank" rel="noopener" hidden>Buka invoice</a>
+   <button type="button" id="duitkuCopyQr" disabled>Salin kode QRIS</button>
+   <button type="button" id="duitkuDownloadQr" disabled>Download QRIS</button>
+   <a class="qr-primary" id="duitkuOpenInvoice" href="#" target="_blank" rel="noopener" hidden>Buka invoice KaseraPay</a>
    <button type="button" class="qr-wide" id="duitkuCloseQr">Tutup QRIS</button>
   </div>
  </section>
@@ -678,22 +680,63 @@ function updateSummary(){$("summaryNicknameRow").hidden=activeForm.nicknameSuppo
 function updateGameSeo(game){const baseTitle="Katalog Top Up Game & Voucher Digital | SKIEESTORE";const baseDescription="Pilih top up Mobile Legends, Free Fire, PUBG Mobile, dan voucher digital di katalog SKIEESTORE. Cek nominal serta harga sebelum mengisi data tujuan dan memesan.";const canonical=document.querySelector('link[rel="canonical"]');const description=document.querySelector('meta[name="description"]');const ogTitle=document.querySelector('meta[property="og:title"]');const ogDescription=document.querySelector('meta[property="og:description"]');const ogUrl=document.querySelector('meta[property="og:url"]');const twitterTitle=document.querySelector('meta[name="twitter:title"]');const twitterDescription=document.querySelector('meta[name="twitter:description"]');if(!game){document.title=baseTitle;if(description)description.content=baseDescription;if(ogTitle)ogTitle.content=baseTitle;if(ogDescription)ogDescription.content=baseDescription;if(ogUrl)ogUrl.content="https://skieestore.biz.id/topup";if(twitterTitle)twitterTitle.content=baseTitle;if(twitterDescription)twitterDescription.content="Pilih game, cek nominal dan harga, lalu lanjutkan pemesanan di SKIEESTORE.";if(canonical)canonical.href="https://skieestore.biz.id/topup";return}const name=String(game.name||"Game");const title="Top Up "+name+" Murah & Cepat | SKIEESTORE";const desc="Top up "+name+" di SKIEESTORE. Lihat pilihan nominal dan harga terbaru, masukkan data akun dengan benar, lalu siapkan pesanan dengan praktis.";const url=window.__SKIEE_CANONICAL__||("https://skieestore.biz.id/topup?game="+encodeURIComponent(game.id));document.title=title;if(description)description.content=desc;if(ogTitle)ogTitle.content=title;if(ogDescription)ogDescription.content=desc;if(ogUrl)ogUrl.content=url;if(twitterTitle)twitterTitle.content=title;if(twitterDescription)twitterDescription.content=desc;if(canonical)canonical.href=url}
 function openGame(id){selected=games.find(g=>g.id===id);if(!selected)return;updateGameSeo(selected);selectedProduct=null;openProductGroup=null;applyFormConfig();setActiveFlowStep("product");$("catalogPage").classList.add("hide");$("gameDetailPage").classList.add("show");$("heroName").textContent=selected.name;$("heroMeta").textContent="Oleh "+publisherForGame(selected);$("heroCategory").textContent=categoryLabel(selected.category);$("heroArt").innerHTML=selected.image_url?'<img src="'+safe(selected.image_url)+'" alt="'+safe(selected.name)+'">':gameArtwork(selected);const heroImg=$("heroArt").querySelector("img");if(heroImg)heroImg.onerror=()=>{$("heroArt").innerHTML=gameArtwork(selected)};$("playerId").value="";$("serverId").value="";$("serverSelect").value="";$("platformSelect").value="";$("productSearch").value="";updateSummary();renderProducts();const u=new URL(location.href);u.searchParams.set("game",selected.id);history.pushState({game:selected.id},"",u);window.scrollTo({top:0,behavior:"smooth"})}
 function closeGame(){selected=null;updateGameSeo(null);selectedProduct=null;document.documentElement.classList.remove("has-game-param");$("gameDetailPage").classList.remove("show");$("catalogPage").classList.remove("hide");const u=new URL(location.href);u.searchParams.delete("game");history.pushState({},"",u);window.scrollTo({top:0,behavior:"smooth"})}
-$("productSearch").oninput=renderProducts;$("playerId").oninput=()=>{if(activeForm.aovOpenIdFormat||activeForm.astralGuardiansRoleIdFormat||activeForm.beTheKingServerFormat)$("playerId").value=$("playerId").value.replace(/\\D/g,"");scheduleNicknameCheck()};$("serverId").oninput=scheduleNicknameCheck;$("serverSelect").onchange=()=>{$("serverId").value=$("serverSelect").value;scheduleNicknameCheck()};$("platformSelect").onchange=()=>{$("serverId").value=$("platformSelect").value;scheduleNicknameCheck()};let duitkuQrTimer=null,duitkuQrRaw="";
+$("productSearch").oninput=renderProducts;$("playerId").oninput=()=>{if(activeForm.aovOpenIdFormat||activeForm.astralGuardiansRoleIdFormat||activeForm.beTheKingServerFormat)$("playerId").value=$("playerId").value.replace(/\\D/g,"");scheduleNicknameCheck()};$("serverId").oninput=scheduleNicknameCheck;$("serverSelect").onchange=()=>{$("serverId").value=$("serverSelect").value;scheduleNicknameCheck()};$("platformSelect").onchange=()=>{$("serverId").value=$("platformSelect").value;scheduleNicknameCheck()};let duitkuQrTimer=null,duitkuQrRaw="",duitkuQrOrder="";
+function isValidEmvQris(value){
+ const raw=String(value||"");
+ if(!raw.startsWith("000201")||! /^[\x20-\x7E]+$/.test(raw))return false;
+ let offset=0,crcTag=null;
+ while(offset<raw.length){
+  if(offset+4>raw.length)return false;
+  const tag=raw.slice(offset,offset+2),lengthText=raw.slice(offset+2,offset+4);
+  if(!/^\d{2}$/.test(lengthText))return false;
+  const length=Number(lengthText),end=offset+4+length;
+  if(end>raw.length)return false;
+  if(tag==="63"){if(length!==4||end!==raw.length)return false;crcTag=raw.slice(offset+4,end);break;}
+  offset=end;
+ }
+ if(!crcTag||!/^[0-9A-Fa-f]{4}$/.test(crcTag))return false;
+ let crc=0xFFFF;
+ for(let i=0;i<raw.length-4;i++){crc^=raw.charCodeAt(i)<<8;for(let bit=0;bit<8;bit++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF;}
+ return crc.toString(16).toUpperCase().padStart(4,"0")===crcTag.toUpperCase();
+}
+function buildQrisCanvas(payload,size){
+ const holder=document.createElement("div"),qr=new QRCode(holder,{text:payload,width:size,height:size,colorDark:"#000000",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M});
+ const source=holder.querySelector("canvas"),modules=qr?._oQRCode?.getModuleCount?.();
+ if(!source||!modules)throw Error("QRIS tidak dapat dirender dengan aman.");
+ const quiet=Math.ceil(source.width/modules*4),canvas=document.createElement("canvas");
+ canvas.width=source.width+quiet*2;canvas.height=source.height+quiet*2;
+ const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas QRIS tidak tersedia.");
+ ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(source,quiet,quiet);
+ return canvas;
+}
 function showDuitkuQr(payment,method,orderCode){
- const modal=$("duitkuQrModal"),target=$("duitkuQrCode");
- if(!modal||!target||!payment?.qr_string||typeof QRCode==="undefined")throw Error("QRIS diterima tetapi gambar QR belum bisa ditampilkan. Muat ulang halaman.");
- duitkuQrRaw=String(payment.qr_string);target.innerHTML="";
- new QRCode(target,{text:duitkuQrRaw,width:260,height:260,colorDark:"#111111",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+ const modal=$("duitkuQrModal"),target=$("duitkuQrCode"),copy=$("duitkuCopyQr"),download=$("duitkuDownloadQr");
+ if(!modal||!target)throw Error("Panel pembayaran tidak tersedia.");
+ duitkuQrRaw=String(payment?.qr_string||"").trim();duitkuQrOrder=String(orderCode||"SKIEESTORE").toUpperCase();target.innerHTML="";
+ const valid=isValidEmvQris(duitkuQrRaw)&&typeof QRCode!=="undefined";
+ copy.disabled=!valid;download.disabled=!valid;
+ if(valid){
+  const canvas=buildQrisCanvas(duitkuQrRaw,240);canvas.style.width="300px";canvas.style.maxWidth="100%";canvas.style.height="auto";canvas.setAttribute("role","img");canvas.setAttribute("aria-label","QRIS pembayaran SKIEESTORE");target.appendChild(canvas);
+  $("duitkuQrTitle").textContent="Scan QRIS untuk membayar";
+  $("duitkuQrMethod").textContent="QRIS KaseraPay";
+  $("duitkuQrTimer").textContent="QRIS siap dipindai atau diunduh.";$("duitkuQrInstructions").textContent="Buka aplikasi bank atau e-wallet, pilih Scan QRIS, lalu pindai kode ini. Atau download PNG untuk Upload dari Galeri.";
+ }else{
+  $("duitkuQrTitle").textContent="QRIS langsung belum tersedia";
+  $("duitkuQrMethod").textContent="KaseraPay belum mengirim payload QRIS EMVCo yang valid.";
+  $("duitkuQrTimer").textContent="Jangan scan kode ini. Gunakan invoice KaseraPay jika masih aktif.";$("duitkuQrInstructions").textContent="QRIS langsung belum valid. Jangan scan atau unduh kode ini; buka invoice KaseraPay jika masih aktif.";
+  const notice=document.createElement("p");notice.className="qr-sub";notice.textContent="Kode QR ditahan karena format atau CRC16 tidak valid. Tombol salin dan download dinonaktifkan agar tidak menghasilkan QR pembayaran palsu.";target.appendChild(notice);
+ }
  $("duitkuQrAmount").textContent=money(payment.amount);
- $("duitkuQrMethod").textContent="QRIS SKIEESTORE";$("skieeQrOrderCode").textContent="INVOICE "+String(orderCode||"SKIEESTORE").toUpperCase();
- const link=$("duitkuOpenInvoice");if(payment.payment_url){link.href=payment.payment_url;link.hidden=false;}else link.hidden=true;
- const expiry=payment.expires_at?new Date(payment.expires_at).getTime():Date.now()+600000;
- const tick=()=>{const left=Math.max(0,expiry-Date.now());$("duitkuQrTimer").textContent=left>0?"Berlaku "+Math.floor(left/60000)+" menit "+Math.floor(left%60000/1000)+" detik":"QRIS kedaluwarsa. Buat invoice baru.";if(left<=0&&duitkuQrTimer){clearInterval(duitkuQrTimer);duitkuQrTimer=null;}};
+ $("skieeQrOrderCode").textContent="INVOICE "+duitkuQrOrder;
+ const link=$("duitkuOpenInvoice");if(payment?.payment_url){link.href=payment.payment_url;link.hidden=false;}else link.hidden=true;
+ const expiry=payment?.expires_at?new Date(payment.expires_at).getTime():Date.now()+600000;
+ const tick=()=>{const left=Math.max(0,expiry-Date.now());if(!valid)$("duitkuQrTimer").textContent=left>0?"QRIS langsung belum tersedia · Invoice berlaku "+Math.floor(left/60000)+" menit":"Invoice kedaluwarsa. Buat invoice baru.";else $("duitkuQrTimer").textContent=left>0?"Berlaku "+Math.floor(left/60000)+" menit "+Math.floor(left%60000/1000)+" detik":"QRIS kedaluwarsa. Buat invoice baru.";if(left<=0&&duitkuQrTimer){clearInterval(duitkuQrTimer);duitkuQrTimer=null;}};
  tick();if(duitkuQrTimer)clearInterval(duitkuQrTimer);duitkuQrTimer=setInterval(tick,1000);modal.classList.add("show");
 }
 $("duitkuCloseQr").onclick=()=>{$("duitkuQrModal").classList.remove("show");if(duitkuQrTimer){clearInterval(duitkuQrTimer);duitkuQrTimer=null;}};
 $("duitkuQrModal").addEventListener("click",e=>{if(e.target===$("duitkuQrModal"))$("duitkuCloseQr").click();});
-$("duitkuCopyQr").onclick=async()=>{try{await navigator.clipboard.writeText(duitkuQrRaw);$("duitkuCopyQr").textContent="Kode QRIS tersalin";}catch{$("duitkuCopyQr").textContent="Tidak dapat menyalin";}};
+$("duitkuCopyQr").onclick=async()=>{if(!isValidEmvQris(duitkuQrRaw))return;try{await navigator.clipboard.writeText(duitkuQrRaw);$("duitkuCopyQr").textContent="Kode QRIS tersalin";}catch{$("duitkuCopyQr").textContent="Tidak dapat menyalin";}};
+$("duitkuDownloadQr").onclick=()=>{if(!isValidEmvQris(duitkuQrRaw)||typeof QRCode==="undefined")return;try{const canvas=buildQrisCanvas(duitkuQrRaw,1200),link=document.createElement("a");link.download="SKIEESTORE-"+duitkuQrOrder+"-QRIS.png";link.href=canvas.toDataURL("image/png");link.click();}catch(error){$("duitkuDownloadQr").textContent="Gagal membuat PNG";}};
 function rememberRecentOrder(orderCode){try{const code=String(orderCode||"").trim().toUpperCase();if(!code)return;const item={order_code:code,game_name:selected?.name||selected?.game_name||"Game",product_name:selectedProduct?.name||selectedProduct?.product_name||selectedProduct?.title||"Produk",created_at:new Date().toISOString()};let list=JSON.parse(localStorage.getItem("skieestore_recent_orders_v1")||"[]");if(!Array.isArray(list))list=[];list=[item,...list.filter(x=>String(x.order_code||"").toUpperCase()!==code)].slice(0,5);localStorage.setItem("skieestore_recent_orders_v1",JSON.stringify(list));}catch(e){console.warn("Riwayat invoice lokal tidak dapat disimpan",e)}}
 $("receiptEmail").oninput=updateSummary;$("receiptWhatsapp").oninput=updateSummary;document.querySelectorAll("input[name=paymentMethod]").forEach(el=>el.addEventListener("change",()=>{document.querySelectorAll("input[name=paymentMethod]").forEach(x=>x.closest(".payment-option")?.classList.toggle("selected",x.checked));updateSummary()}));async function createSkieestoreKaseraInvoice(){
  const button=$("checkoutButton");if(button.disabled||!selectedProduct||!currentIsOwner)return;
@@ -708,8 +751,7 @@ $("receiptEmail").oninput=updateSummary;$("receiptWhatsapp").oninput=updateSumma
   if(!response.ok||!result?.ok)throw new Error(result?.error||"Gagal membuat invoice KaseraPay.");
   rememberRecentOrder(result.order_code);
   try{localStorage.setItem("skieestore_order_access_"+result.order_code,result.guest_token||guestToken);}catch(e){}
-  if(result.payment?.qr_string){showDuitkuQr(result.payment,"NQ",result.order_code);$("duitkuQrMethod").textContent="QRIS KaseraPay";$("checkoutStatus").textContent="Invoice berhasil dibuat. Bayar sesuai nominal pada QRIS.";}
-  else if(result.payment?.payment_url){$("duitkuOpenInvoice").href=result.payment.payment_url;$("duitkuOpenInvoice").hidden=false;$("checkoutStatus").textContent="Invoice berhasil dibuat. Tekan Buka Invoice untuk membayar.";}
+  if(result.payment?.qr_string||result.payment?.payment_url){showDuitkuQr(result.payment,"NQ",result.order_code);$("checkoutStatus").textContent=isValidEmvQris(result.payment?.qr_string)?"Invoice berhasil dibuat. Bayar sesuai nominal pada QRIS.":"Invoice dibuat, tetapi payload QRIS langsung tidak valid. Jangan scan QR; gunakan invoice KaseraPay jika masih aktif.";}
   else throw new Error("KaseraPay tidak mengembalikan QRIS atau tautan invoice.");
  }catch(error){$("checkoutStatus").textContent=error.message||"Pembayaran gagal disiapkan.";}
  finally{updateSummary();}
