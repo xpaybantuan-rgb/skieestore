@@ -207,7 +207,7 @@ Deno.serve(async (req: Request) => {
     const byCode = new Map<string, any[]>();
     for (const row of rows) byCode.set(row.code, [...(byCode.get(row.code) || []), row]);
     const normalizeVariant = (value: unknown) => String(value ?? "")
-      .trim().toLowerCase().replace(/^s(?=\\d)/, "").replace(/\\s+/g, " ");
+      .trim().toLowerCase().replace(/^s(?=\d)/, "").replace(/\s+/g, " ");
     const liveProducts: any[] = [];
     for (let offset = 0; ; offset += 500) {
       const { data: liveBatch, error: liveError } = await db
