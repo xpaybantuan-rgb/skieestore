@@ -56,8 +56,8 @@ main input:focus, main select:focus, main textarea:focus{
 }
 main .kicker, main .eyebrow, main .price{color:#2563EB!important}
 .xp-footer, footer.xp-footer{
-  background:#fff!important;color:#334155!important;border-top:1px solid var(--ui-line)!important;
-  border-radius:20px 20px 0 0!important;box-shadow:none!important;
+  background:#fff!important;color:#090D16!important;border:2px solid #222!important;border-bottom:0!important;
+  border-radius:8px 8px 0 0!important;box-shadow:4px 4px 0 #222!important;
 }
 .xp-footer h3, .xp-footer .xp-foot-brand{color:#090D16!important}
 .xp-footer .xp-foot-desc, .xp-footer .xp-foot-security, .xp-footer .xp-foot-copy{color:#090D16!important}

@@ -11,9 +11,9 @@
 #games .game-tile:active{transform:scale(.99)}
 #games .game-tile-art{display:block;position:relative;width:100%;aspect-ratio:1/1;min-width:0;overflow:hidden;border-radius:10px;background:#F8FAFC}
 #games .game-tile-art img,#games .game-tile-art svg{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border:0;border-radius:inherit}
-#games .game-tile-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;width:100%}
-#games .game-tile-copy strong{display:-webkit-box;overflow:hidden;width:100%;color:#090D16;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:600;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#games .game-tile-count{color:#64748B;font-family:Inter,sans-serif;font-size:11px;font-weight:500;line-height:1.3;font-variant-numeric:tabular-nums}
+#games .game-tile-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;width:100%;min-height:58px}
+#games .game-tile-copy strong{display:-webkit-box;overflow:hidden;width:100%;min-height:2.5em;color:#090D16;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:600;line-height:1.25;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#games .game-tile-copy small{display:block;flex:0 0 1.25em;min-height:1.25em;margin-top:4px;overflow:hidden;color:#64748B;font-family:Inter,sans-serif;font-size:11px;font-weight:500;line-height:1.25;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 #games .game-tile-arrow{display:none}
 #games .game-tile.skeleton-card{pointer-events:none;cursor:default}
 #games .game-tile .skeleton-art{background:#F1F5F9}

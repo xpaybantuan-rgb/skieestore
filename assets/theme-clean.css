@@ -298,7 +298,7 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
 .region-check-data span,.region-check-supported{color:var(--theme-muted)!important}
 
 /* Global footer — full Saweria-inspired Neo-brutalist treatment, layout stays 2 columns × 3 rows. */
-.xp-footer#footer,footer.xp-footer,#footer.xp-footer,.xp-footer{
+footer.xp-footer#footer,.xp-footer#footer,footer.xp-footer,#footer.xp-footer,.xp-footer{
  display:block!important;background:var(--theme-surface-muted)!important;color:var(--theme-text)!important;
  border-top:3px solid var(--theme-outline)!important;box-shadow:0 -3px 0 var(--theme-outline)!important;
  padding:30px 0 calc(92px + env(safe-area-inset-bottom))!important;margin-top:32px!important;

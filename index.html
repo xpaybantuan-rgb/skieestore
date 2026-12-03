@@ -117,23 +117,14 @@
 
 
 
-<link rel="stylesheet" href="/assets/modern-ui.css?v=20261129-rebuild-3">
+<link rel="stylesheet" href="/assets/modern-ui.css?v=20261203-neo-full2">
 
 
-<link rel="stylesheet" href="/assets/homepage-inline-4.css?v=20261203-neo-full1">
+<link rel="stylesheet" href="/assets/homepage-inline-4.css?v=20261203-neo-full2">
 <link rel="stylesheet" href="/assets/site-nav.css?v=20261203-neo-full1">
-<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261129-rebuild-3">
-<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261203-neo-full1"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SiteNavigationElement","name":"Top Up Mobile Legends","url":"https://saweria.co/skieestore/toko-top-up/mobile-legends-bang-bang","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Top Up Free Fire","url":"https://saweria.co/skieestore/toko-top-up/free-fire","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Katalog Top Up Game","url":"https://saweria.co/skieestore/toko-top-up","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Cek Status Pesanan","url":"https://saweria.co/skieestore/toko-top-up","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Kontak SKIEESTORE","url":"https://skieestore.biz.id/kontak","isPartOf":{"@id":"https://skieestore.biz.id/#website"}}]}</script>
+<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261203-neo-full2">
+<link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261203-neo-full2"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SiteNavigationElement","name":"Top Up Mobile Legends","url":"https://saweria.co/skieestore/toko-top-up/mobile-legends-bang-bang","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Top Up Free Fire","url":"https://saweria.co/skieestore/toko-top-up/free-fire","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Katalog Top Up Game","url":"https://saweria.co/skieestore/toko-top-up","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Cek Status Pesanan","url":"https://saweria.co/skieestore/toko-top-up","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Kontak SKIEESTORE","url":"https://skieestore.biz.id/kontak","isPartOf":{"@id":"https://skieestore.biz.id/#website"}}]}</script>
 
-<style id="publisher-alignment-fix">
-/* Publisher selalu berada pada baris dan posisi yang sama di setiap kartu game. */
-#gameGrid .game-tile-copy,.game-tile-grid .game-tile-copy{display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important;min-width:0!important;min-height:58px!important;}
-#gameGrid .game-tile-copy strong,.game-tile-grid .game-tile-copy strong{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:2.5em!important;line-height:1.25!important;}
-#gameGrid .game-tile-copy small,.game-tile-grid .game-tile-copy small{display:block!important;flex:0 0 1.25em!important;min-height:1.25em!important;line-height:1.25em!important;margin-top:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
-#games .gamecard .gameinfo{display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important;min-width:0!important;min-height:58px!important;}
-#games .gamecard .gameinfo strong{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:2.5em!important;line-height:1.25!important;}
-#games .gamecard .gameinfo small{display:block!important;flex:0 0 1.25em!important;min-height:1.25em!important;line-height:1.25em!important;margin-top:4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
-</style>
 </head>
 <body>
 <script src="/assets/site-nav.js?v=20261203-saweria2"></script>
@@ -319,7 +310,13 @@ async function loadHomeBanners(){
 }
 async function init(){
   const yearEl=$("year");if(yearEl)yearEl.textContent=new Date().getFullYear();
-  games=SAWERIA_GAME_CATALOG.concat(SAWERIA_EXTRA_CATALOG);
+  const canonicalCatalog=new Map();
+  SAWERIA_GAME_CATALOG.concat(SAWERIA_EXTRA_CATALOG).forEach(item=>{
+    if(item&&typeof item.slug==="string"&&item.slug.trim())canonicalCatalog.set(item.slug,item);
+  });
+  const appCategorySlugs=new Set(["topup-dreamlikee","topup-hiispii","topup-maxim","topup-mangatoon","topup-melojam","topup-meoo-coin","topup-mixu","topup-sawa-play","topup-tencent-qq-coins"]);
+  appCategorySlugs.forEach(slug=>{const item=canonicalCatalog.get(slug);if(item)item.category="Apps";});
+  games=Array.from(canonicalCatalog.values());
   const initialQuery=new URLSearchParams(location.search).get("q");
   if(initialQuery)$("gameSearch").value=initialQuery;
   renderCategoryTabs();
@@ -431,6 +428,6 @@ document.documentElement.dataset.theme="light";localStorage.removeItem("xp-theme
 
 
 
-<script src="/assets/global-assistant.js?v=20261129-vv-fix-2" defer></script><script src="/assets/skieestore-global.js?v=20261203-saweria1" defer></script><script src="/assets/global-footer.js?v=20261203-footer-neo2" defer></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(error){console.warn("PWA service worker gagal didaftarkan",error);});});}</script>
-<link rel="stylesheet" href="/assets/theme-clean.css?v=20261203-neo-full1">
+<script src="/assets/global-assistant.js?v=20261129-vv-fix-2" defer></script><script src="/assets/skieestore-global.js?v=20261203-saweria1" defer></script><script src="/assets/global-footer.js?v=20261203-footer-neo3" defer></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(error){console.warn("PWA service worker gagal didaftarkan",error);});});}</script>
+<link rel="stylesheet" href="/assets/theme-clean.css?v=20261203-neo-full2">
 </body></html>
