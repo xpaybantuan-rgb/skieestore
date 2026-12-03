@@ -52,7 +52,6 @@
 <meta name="theme-color" content="#2563EB">
 <link rel="apple-touch-icon" href="/assets/skieestore-logo-asli.png">
 <link rel="canonical" href="https://skieestore.biz.id/">
-<link rel="preload" as="image" href="https://rjgeitbkpcyymgemcztx.supabase.co/storage/v1/object/public/skieestore-banners/f9f4f7b7-69a5-43eb-82ec-802529a09f18.jpg" fetchpriority="high">
 <meta property="og:site_name" content="SKIEESTORE">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["Organization","OnlineStore"],"@id":"https://skieestore.biz.id/#store","name":"SKIEESTORE","alternateName":["SKIEE STORE","Skiee Store","SKIEESTORE"],"url":"https://skieestore.biz.id/","logo":"https://skieestore.biz.id/assets/skieestore-logo-asli.png","description":"Toko online untuk pemesanan top up game dan produk digital."}</script>
@@ -122,7 +121,7 @@
 
 <link rel="stylesheet" href="/assets/homepage-inline-4.css?v=20261203-neo-full2">
 <link rel="stylesheet" href="/assets/site-nav.css?v=20261203-neo-full1">
-<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261203-ui-final1">
+<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261203-neo1001">
 <link rel="stylesheet" href="/assets/homepage-inline-5.css?v=20261203-home-final1"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SiteNavigationElement","name":"Top Up Mobile Legends","url":"https://saweria.co/skieestore/toko-top-up/mobile-legends-bang-bang","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Top Up Free Fire","url":"https://saweria.co/skieestore/toko-top-up/free-fire","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Katalog Top Up Game","url":"https://saweria.co/skieestore/toko-top-up","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Cek Status Pesanan","url":"https://saweria.co/skieestore/toko-top-up","isPartOf":{"@id":"https://skieestore.biz.id/#website"}},{"@type":"SiteNavigationElement","name":"Kontak SKIEESTORE","url":"https://skieestore.biz.id/kontak","isPartOf":{"@id":"https://skieestore.biz.id/#website"}}]}</script>
 
 </head>
@@ -130,7 +129,6 @@
 <script src="/assets/site-nav.js?v=20261203-saweria2"></script>
 <div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gameSearch" type="search" placeholder="Cari produk digital..." autocomplete="off" aria-label="Cari produk digital" aria-controls="searchSuggestions" aria-expanded="false"></label><div class="search-suggestions" id="searchSuggestions" hidden></div></div></div>
 <main>
-<section class="home-banner-section" id="homeBannerSection" aria-label="Promo SKIEESTORE"><div class="container"><div class="home-banner" id="homeBanner"><div class="home-banner-track" id="homeBannerTrack"><a class="home-banner-slide" href="https://saweria.co/skieestore/toko-top-up"><img src="https://rjgeitbkpcyymgemcztx.supabase.co/storage/v1/object/public/skieestore-banners/f9f4f7b7-69a5-43eb-82ec-802529a09f18.jpg" alt="Banner SKIEESTORE" width="1600" height="900" fetchpriority="high" loading="eager" decoding="async"></a></div></div><div class="home-banner-dots" id="homeBannerDots" hidden></div></div></section>
 <section class="region-promo-section"><div class="container"><a class="region-promo" href="/cek-region.html"><span class="region-promo-copy"><strong>Cek Nickname &amp; Region Dulu!</strong><small>Pastikan data akun game benar sebelum top up.</small></span><span class="region-promo-cta">Cek Akun Sekarang <span aria-hidden="true">→</span></span></a></div></section>
 
 <section class="section" id="games"><div class="container">
@@ -264,50 +262,6 @@ function renderGames(){
  else wrap.hidden=true;
 }
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const HOME_BANNER_AUTOPLAY_MS=4500;
-async function loadHomeBanners(){
- const section=$("homeBannerSection"),banner=$("homeBanner"),track=$("homeBannerTrack"),dots=$("homeBannerDots");
- if(!section||!banner||!track||!dots)return;
- let autoplayTimer=null,active=0,pointer=null,suppressClickUntil=0,paused=false;
- const clearAutoSlide=()=>{if(autoplayTimer!==null){clearInterval(autoplayTimer);autoplayTimer=null;}};
- const showSlide=index=>{
-  const count=track.children.length;if(!count)return;
-  active=(index+count)%count;track.style.transform="translate3d(-"+(active*100)+"%,0,0)";
-  dots.querySelectorAll("button").forEach((button,i)=>{const selected=i===active;button.classList.toggle("active",selected);button.setAttribute("aria-current",selected?"true":"false");});
-  try{sessionStorage.setItem("skiee-home-banner-index",String(active));}catch(error){}
- };
- const startAutoSlide=()=>{clearAutoSlide();if(!paused&&!document.hidden&&track.children.length>1)autoplayTimer=setInterval(()=>showSlide(active+1),HOME_BANNER_AUTOPLAY_MS);};
- const pauseAutoSlide=()=>{paused=true;clearAutoSlide();};
- const resumeAutoSlide=()=>{paused=false;startAutoSlide();};
- const preloadBanner=async row=>{
-  const image=new Image();image.decoding="async";image.fetchPriority="high";image.loading="eager";image.src=String(row.image_url||"");
-  try{if(typeof image.decode==="function")await image.decode();else await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;});return row;}catch(error){return null;}
- };
- dots.addEventListener("click",event=>{const button=event.target.closest("[data-home-dot]");if(!button)return;clearAutoSlide();showSlide(Number(button.dataset.homeDot));startAutoSlide();});
- banner.addEventListener("pointerdown",event=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointer={id:event.pointerId,x:event.clientX,y:event.clientY};pauseAutoSlide();},{passive:true});
- banner.addEventListener("pointerup",event=>{if(!pointer||pointer.id!==event.pointerId)return;const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;pointer=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){clearAutoSlide();showSlide(active+(dx<0?1:-1));suppressClickUntil=Date.now()+350;}resumeAutoSlide();},{passive:true});
- banner.addEventListener("pointercancel",()=>{pointer=null;resumeAutoSlide();},{passive:true});
- banner.addEventListener("click",event=>{if(Date.now()<suppressClickUntil){event.preventDefault();event.stopPropagation();}},true);
- banner.addEventListener("mouseenter",pauseAutoSlide);banner.addEventListener("mouseleave",resumeAutoSlide);
- banner.addEventListener("focusin",pauseAutoSlide);banner.addEventListener("focusout",event=>{if(!banner.contains(event.relatedTarget))resumeAutoSlide();});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)clearAutoSlide();else startAutoSlide();});
- section.hidden=false;
- try{
-  const rows=await api("site_banners?select=id,title,image_url,target_url,placement,aspect_ratio,sort_order&is_active=eq.true&placement=eq.home&order=sort_order.asc,created_at.desc");
-  const candidates=rows.filter(row=>{if(!row||!row.image_url)return false;try{const url=new URL(String(row.image_url),location.origin);return (url.protocol==="https:"||url.origin===location.origin)&&!url.username&&!url.password;}catch(error){return false;}});
-  if(!candidates.length){startAutoSlide();return;}
-  const preloaded=await Promise.all(candidates.map(preloadBanner)),slides=preloaded.filter(Boolean);
-  if(!slides.length){startAutoSlide();return;}
-  track.innerHTML=slides.map(row=>{
-   const href="https://saweria.co/skieestore/toko-top-up";
-   const wide=row.aspect_ratio==="2:1";
-   return '<a class="home-banner-slide" href="'+safe(href)+'"><img src="'+safe(row.image_url)+'" alt="'+safe(row.title||"Banner SKIEESTORE")+'" width="'+(wide?"2100":"1600")+'" height="'+(wide?"800":"900")+'" loading="eager" fetchpriority="high" decoding="async" draggable="false"></a>';
-  }).join("");
-  dots.innerHTML=slides.map((row,index)=>'<button type="button" data-home-dot="'+index+'" aria-label="Tampilkan banner '+(index+1)+'" aria-current="'+(index===0?"true":"false")+'" class="'+(index===0?"active":"")+'"></button>').join("");
-  dots.hidden=slides.length<2;let saved=0;try{saved=Number(sessionStorage.getItem("skiee-home-banner-index"))||0;}catch(error){}
-  showSlide(saved);startAutoSlide();
- }catch(error){console.warn("Banner Beranda gagal dimuat:",error);startAutoSlide();}
-}
 async function init(){
   const yearEl=$("year");if(yearEl)yearEl.textContent=new Date().getFullYear();
   const canonicalCatalog=new Map();
@@ -365,7 +319,7 @@ async function init(){
   if(initialQuery)renderSearchSuggestions();
  }
  // Start game catalog before optional chat initialization so chat errors cannot block the catalog.
-init();loadHomeBanners();
+init();
 function renderSearchSuggestions(){
   const q=$("gameSearch").value.trim().toLowerCase(),box=$("searchSuggestions");
   if(!q){box.hidden=true;box.innerHTML="";$("gameSearch").setAttribute("aria-expanded","false");return}
@@ -428,6 +382,6 @@ document.documentElement.dataset.theme="light";localStorage.removeItem("xp-theme
 
 
 
-<script src="/assets/global-assistant.js?v=20261129-vv-fix-2" defer></script><script src="/assets/skieestore-global.js?v=20261203-global-final1" defer></script><script src="/assets/global-footer.js?v=20261203-footer-final1" defer></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(error){console.warn("PWA service worker gagal didaftarkan",error);});});}</script>
-<link rel="stylesheet" href="/assets/theme-clean.css?v=20261203-footer-final3">
+<script src="/assets/global-assistant.js?v=20261203-neo1001" defer></script><script src="/assets/skieestore-global.js?v=20261203-global-final1" defer></script><script src="/assets/global-footer.js?v=20261203-footer-final1" defer></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(error){console.warn("PWA service worker gagal didaftarkan",error);});});}</script>
+<link rel="stylesheet" href="/assets/theme-clean.css?v=20261203-neo1001">
 </body></html>
