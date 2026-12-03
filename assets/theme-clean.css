@@ -9,7 +9,7 @@
  --theme-text:#090D16;
  --theme-muted:#4A5568;
  --theme-line:#E2E8F0;
- --theme-outline:#222222;
+ --theme-outline:#0F172A;
  --theme-blue:#2563EB;
  --theme-blue-hover:#2563EB;
  --theme-blue-soft:#BEE3F8;
@@ -21,7 +21,7 @@
  --theme-radius-sm:6px;
  --theme-radius-md:8px;
  --theme-radius-lg:10px;
- --theme-card-shadow:0 1px 2px rgba(0,0,0,.06);
+ --theme-card-shadow:3px 3px 0 #0F172A;
  --theme-hard-shadow:4px 4px 0 #222222;
  --bg:var(--theme-bg);
  --surface:var(--theme-surface-raised);
@@ -349,3 +349,33 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
 @media(prefers-reduced-motion:reduce){
  .btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.pay-now,.nickname-check-button,.calc-cta,.article-read,.game-catalog-more,.p-btn,#lookup button,.form button[type="submit"]{transition:none!important}
 }
+
+/* Unified Neo-Brutalism finish: every visible interactive and surface component. */
+html,body{max-width:100%;overflow-x:hidden}
+body{padding-bottom:112px!important}
+main{padding-bottom:112px!important}
+:where(.legal-page,.legal-page *){box-sizing:border-box}
+.legal-page{width:min(980px,calc(100% - 28px));margin:28px auto 0;padding:0 0 112px!important;color:#090D16}
+.legal-page .legal-hero,.legal-page .legal-card{background:#fff!important;border:2.5px solid #0F172A!important;border-radius:12px!important;box-shadow:4px 4px 0 #0F172A!important;padding:22px!important;margin:0 0 16px!important}
+.legal-page .legal-eyebrow{display:inline-flex;align-items:center;min-height:28px;padding:4px 9px;background:#FACC15;border:2px solid #0F172A;border-radius:6px;box-shadow:2px 2px 0 #0F172A;font:800 10px/1.2 Inter,sans-serif;letter-spacing:.06em}
+.legal-page h1,.legal-page h2,.legal-page h3{font-family:"Plus Jakarta Sans",sans-serif;color:#090D16}
+.legal-page h1{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:12px 0 8px}
+.legal-page h2{font-size:16px;line-height:1.35;margin:20px 0 7px;padding-bottom:7px;border-bottom:2px solid #0F172A}
+.legal-page h2:first-child{margin-top:0}
+.legal-page p,.legal-page li{font:500 13px/1.8 Inter,sans-serif;color:#172033}
+.legal-page a{color:#1D4ED8;text-decoration:underline;text-underline-offset:3px;font-weight:750}
+.legal-page .legal-hero p{margin:0}
+:where(.card,.panel,.surface,.calc-card,.calc-result,.calc-note,.article-card,.article-dialog,.article-empty,.region-check-card,.region-check-result,.region-check-hero,.faq-accordion-item,.faq-answer,.site-menu-card,.site-menu-user,.site-menu-subitems,.profile-access-card,.profile-access-actions a,.p-card,.p-plan,.modal,.dialog,.toast,.alert,[role="alert"],[role="status"]){border:2px solid #0F172A!important;border-radius:10px!important;box-shadow:3px 3px 0 #0F172A!important}
+:where(button,.btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.site-menu-register,.site-menu-logout,.site-menu-calc-toggle,.site-menu-link,.article-filter,.article-read,.calc-cta,.calc-tabs a,.p-btn,.iconbtn,.header-search-btn,.site-nav-menu-toggle,.chat-fab,#chatToggle,.skiee-ai-fab){border:2px solid #0F172A!important;border-radius:8px!important;box-shadow:3px 3px 0 #0F172A!important;transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease!important}
+:where(button,.btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.site-menu-register,.site-menu-logout,.site-menu-calc-toggle,.site-menu-link,.article-filter,.article-read,.calc-cta,.calc-tabs a,.p-btn,.iconbtn,.header-search-btn,.site-nav-menu-toggle,.chat-fab,#chatToggle,.skiee-ai-fab):active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 #0F172A!important}
+:where(input,select,textarea,.searchbox,[contenteditable="true"]){border:2px solid #0F172A!important;border-radius:8px!important;box-shadow:2px 2px 0 #0F172A!important;outline:none}
+:where(input,select,textarea,.searchbox,[contenteditable="true"]):focus{border-color:#2563EB!important;outline:2px solid #2563EB!important;outline-offset:2px}
+:where(.badge,.tag,.chip,.game-badge,.game-count-badge,.product-count,.article-tag,.chat-mode-badge,.p-plan-badge,.step-no){border:2px solid #0F172A!important;border-radius:6px!important;box-shadow:2px 2px 0 #0F172A!important}
+:where(.alert,.notice,.toast,[role="alert"],[role="status"],.region-check-result,.payment-notice,.state){border:2px solid #0F172A!important;border-radius:9px!important;box-shadow:3px 3px 0 #0F172A!important}
+:where(dialog,.article-dialog,.modal,.modal-content,.site-menu-card){border:2.5px solid #0F172A!important;border-radius:12px!important;box-shadow:4px 4px 0 #0F172A!important}
+.site-menu-link:hover,.site-menu-subitems a:hover,.site-menu-login:hover,.site-menu-register:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #0F172A!important}
+.site-menu-guest a,.site-menu-user,.site-menu-subitems a{border:2px solid #0F172A!important;border-radius:8px!important;box-shadow:2px 2px 0 #0F172A!important}
+:where(.header,.main-site-header,.header.header){border:2.5px solid #0F172A!important;border-radius:12px!important;box-shadow:4px 4px 0 #0F172A!important}
+:where(.skiee-bottom-nav,.bottomnav){border:2.5px solid #0F172A!important;border-radius:12px!important;box-shadow:4px 4px 0 #0F172A!important}
+@media(max-width:767px){body{padding-bottom:124px!important}main{padding-bottom:112px!important}.legal-page{margin-top:18px;width:calc(100% - 24px)}.legal-page .legal-hero,.legal-page .legal-card{padding:17px!important}}
+@media(prefers-reduced-motion:reduce){:where(button,a,.btn,.button){transition:none!important}}
