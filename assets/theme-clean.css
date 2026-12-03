@@ -98,7 +98,7 @@ main .kicker,main .eyebrow,main .price,main .product-price,main .nominal-price,
 /* Primary and secondary actions use Saweria's tactile, hard-shadow treatment. */
 .btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.pay-now,
 .nickname-check-button,.calc-cta,.article-read,.game-catalog-more,
-.profile-access-actions a,.p-btn,.region-check-submit{
+.profile-access-actions a,.p-btn,.region-check-submit,#lookup button,.form button[type="submit"]{
  border:2px solid var(--theme-outline)!important;border-radius:6px!important;
  box-shadow:4px 4px 0 var(--theme-outline)!important;
  transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
@@ -186,7 +186,8 @@ body :is(input,textarea)::placeholder{color:#4A5568!important;opacity:1!importan
  border:2px solid var(--theme-outline)!important;border-radius:6px!important;
  box-shadow:2px 2px 0 var(--theme-outline)!important;
 }
-#games .game-category-tab.active,#games .game-category-tab[aria-selected="true"]{
+#games .game-category-tab.active,#games .game-category-tab[aria-selected="true"],
+#games .game-category-tab.active span,#games .game-category-tab[aria-selected="true"] span{
  background:var(--theme-blue)!important;color:#FFFFFF!important;border-color:var(--theme-outline)!important;
  box-shadow:3px 3px 0 var(--theme-outline)!important;
 }
@@ -317,5 +318,5 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
  box-shadow:2px 2px 0 var(--theme-outline)!important;
 }
 @media(prefers-reduced-motion:reduce){
- .btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.pay-now,.nickname-check-button,.calc-cta,.article-read,.game-catalog-more,.p-btn{transition:none!important}
+ .btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.pay-now,.nickname-check-button,.calc-cta,.article-read,.game-catalog-more,.p-btn,#lookup button,.form button[type="submit"]{transition:none!important}
 }
