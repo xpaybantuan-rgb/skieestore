@@ -10,7 +10,7 @@ footer.innerHTML=`
   <p class="xp-foot-desc">SKIEESTORE adalah landing page katalog yang mengarahkan pengunjung ke toko Saweria. Pemilihan nominal, checkout, pembayaran, dan pelacakan pesanan dilakukan di toko Saweria SKIEESTORE.</p>
   <div class="xp-foot-grid">
    <section class="xp-foot-links-section"><h3>Informasi &amp; Bantuan</h3><div class="xp-foot-links">
-    <a href="/tentang-skieestore">Tentang SKIEESTORE</a><a href="/pusat-bantuan">Pusat Bantuan</a><a href="/cara-top-up">Panduan Cara Top Up</a><a href="/kebijakan-privasi">Kebijakan Privasi</a><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
+    <a href="/tentang-skieestore">Tentang SKIEESTORE</a><a href="/cara-top-up">FAQ &amp; Alur Transaksi</a><a href="/pusat-bantuan">Hubungi Customer Service</a><a href="/kebijakan-privasi">Kebijakan Privasi</a><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
    </div></section>
    <section class="xp-foot-transaction-section"><h3>Katalog &amp; Pesanan di Saweria</h3><div class="xp-foot-links">
     <a href="https://saweria.co/skieestore/toko-top-up" target="_blank" rel="noopener noreferrer">Buka Toko Saweria</a><a href="https://saweria.co/skieestore/toko-top-up" target="_blank" rel="noopener noreferrer">Lacak Pesanan di Saweria</a>
