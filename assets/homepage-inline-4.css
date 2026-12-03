@@ -2,12 +2,12 @@
 #games,#keunggulan,#faq-home{width:100%;max-width:100%;min-width:0;scroll-margin-top:84px}
 #games .game-category-tabs{display:flex;align-items:center;gap:6px;width:100%;max-width:100%;min-width:0;margin:18px 0 16px;padding:2px 0 8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
 #games .game-category-tabs::-webkit-scrollbar{display:none}
-#games .game-category-tab{flex:0 0 auto;min-height:36px;padding:0 12px;border:1px solid #E2E8F0;border-radius:999px;background:#FFFFFF;color:#475569;font:600 13px/1.2 Inter,sans-serif;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+#games .game-category-tab{flex:0 0 auto;min-height:36px;padding:0 12px;border:2px solid #222222;border-radius:6px;background:#FFFFFF;color:#090D16;font:600 13px/1.2 Inter,sans-serif;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 #games .game-category-tab[aria-selected="true"],#games .game-category-tab.active{background:#2563EB;border-color:#2563EB;color:#FFFFFF}
 #games .game-category-tab:focus-visible,#games .game-catalog-more:focus-visible,#games .game-tile:focus-visible{outline:3px solid rgba(37,99,235,.2);outline-offset:2px}
 #games .game-tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;min-width:0}
-#games .game-tile{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;width:100%;padding:8px;border:1px solid #E2E8F0;border-radius:12px;background:#FFFFFF;color:#090D16;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
-#games .game-tile:hover{border-color:#2563EB;background:#FFFFFF}
+#games .game-tile{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;width:100%;padding:8px;border:2px solid #222222;border-radius:8px;background:#FFFFFF;color:#090D16;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
+#games .game-tile:hover{border-color:#222222;background:#FEEBC8;box-shadow:3px 3px 0 #222222}
 #games .game-tile:active{transform:scale(.99)}
 #games .game-tile-art{display:block;position:relative;width:100%;aspect-ratio:1/1;min-width:0;overflow:hidden;border-radius:10px;background:#F8FAFC}
 #games .game-tile-art img,#games .game-tile-art svg{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border:0;border-radius:inherit}
@@ -22,13 +22,13 @@
 #games .game-catalog-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #2563EB;border-radius:12px;background:#FFFFFF;color:#2563EB;font-family:Inter,sans-serif;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 #games .game-catalog-more:hover{background:#EFF6FF;border-color:#2563EB;color:#2563EB}
 #keunggulan .feature-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
-#keunggulan .feature-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:18px;border:1px solid #E2E8F0;border-radius:15px;background:#F8FAFC;color:#090D16}
+#keunggulan .feature-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:18px;border:2px solid #222222;border-radius:8px;background:#FFFFFF;box-shadow:3px 3px 0 #222222;color:#090D16}
 #keunggulan .feature-icon-wrap{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#EFF6FF;color:#2563EB}
 #keunggulan .feature-icon-wrap svg{display:block;width:20px;height:20px;fill:none;stroke:#2563EB;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #keunggulan .feature-card strong{color:#090D16;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.35}
 #keunggulan .feature-card p{margin:0;color:#475569;font-family:Inter,sans-serif;font-size:13px;font-weight:400;line-height:1.65}
 #faq-home .faq-accordion-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0}
-#faq-home .faq-accordion-item{min-width:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:14px;background:#FFFFFF;transition:border-color .2s ease,background-color .2s ease}
+#faq-home .faq-accordion-item{min-width:0;overflow:hidden;border:2px solid #222222;border-radius:8px;background:#FFFFFF;box-shadow:3px 3px 0 #222222;transition:border-color .2s ease,background-color .2s ease}
 #faq-home .faq-accordion-item.is-open{border-color:#2563EB;background:#F8FAFC}
 #faq-home .faq-question{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:58px;padding:15px 16px;border:0;border-radius:0;background:transparent;color:#090D16;text-align:left;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;line-height:1.45;cursor:pointer}
 #faq-home .faq-question::after{content:"";display:block;flex:0 0 9px;width:9px;height:9px;margin-right:3px;border-right:2px solid #2563EB;border-bottom:2px solid #2563EB;transform:rotate(45deg);transition:transform .22s ease}

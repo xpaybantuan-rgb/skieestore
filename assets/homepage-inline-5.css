@@ -6,7 +6,7 @@
 
 /* SKIEESTORE hero banner — rebuilt as a single preloaded track. */
 .home-banner-section{padding:18px 0 0;background:transparent}
-.home-banner{position:relative;width:100%;overflow:hidden;border-radius:16px;aspect-ratio:16/9;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.home-banner{position:relative;width:100%;overflow:hidden;border:2px solid #222222;border-radius:8px;box-shadow:4px 4px 0 #222222;aspect-ratio:16/9;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .home-banner-track{display:flex;width:100%;height:100%;transform:translate3d(0,0,0);transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
 .home-banner-slide{display:block;position:relative;flex:0 0 100%;width:100%;min-width:100%;height:100%;overflow:hidden}
 .home-banner-slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
@@ -21,7 +21,7 @@
 /* Flash Sale homepage — one-row light horizontal carousel. */
 .flash-sale-section{padding:14px 0 0;margin:0;overflow:hidden}
 .flash-sale-section[hidden]{display:none!important}
-.flash-sale-shell{width:100%;min-width:0;padding:13px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:17px;box-shadow:0 4px 16px rgba(15,23,42,.045);overflow:hidden}
+.flash-sale-shell{width:100%;min-width:0;padding:13px;background:#F8FAFC;border:2px solid #222222;border-radius:8px;box-shadow:3px 3px 0 #222222;overflow:hidden}
 .flash-sale-header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .flash-sale-heading{min-width:0;flex:1}
 .flash-sale-heading h2{display:flex;align-items:center;gap:6px;margin:0;color:#090D16;font-family:"Plus Jakarta Sans",sans-serif;font-size:15px;font-weight:800;letter-spacing:.01em;line-height:1.25}
@@ -32,7 +32,7 @@
 .flash-sale-clock strong{font-family:Inter,sans-serif;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.045em;line-height:1.25;color:#FFFFFF;white-space:nowrap}
 .flash-sale-track{position:relative;display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;width:100%;max-width:100%;margin-top:12px;padding:1px 2px 4px 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:0;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .flash-sale-track::-webkit-scrollbar{display:none}
-.flash-sale-item{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;flex:0 0 clamp(235px,76vw,260px);width:clamp(235px,76vw,260px);min-width:0;min-height:91px;padding:10px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:13px;box-shadow:0 2px 8px rgba(15,23,42,.035);color:#090D16;text-decoration:none;scroll-snap-align:start;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.flash-sale-item{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;flex:0 0 clamp(235px,76vw,260px);width:clamp(235px,76vw,260px);min-width:0;min-height:91px;padding:10px;background:#FFFFFF;border:2px solid #222222;border-radius:8px;box-shadow:2px 2px 0 #222222;color:#090D16;text-decoration:none;scroll-snap-align:start;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .flash-sale-item:hover, .flash-sale-item:focus-visible{border-color:#2563EB;box-shadow:0 7px 18px rgba(37,99,235,.10);outline:none}
 .flash-sale-item:active{transform:scale(.99)}
 .flash-sale-thumb{display:grid;place-items:center;width:52px;height:52px;aspect-ratio:1/1;overflow:hidden;border-radius:12px;background:#EFF6FF}
@@ -58,9 +58,9 @@
 #games .game-category-nav:not(.is-scrollable) .game-category-arrow{display:none}
 #games .game-category-tabs{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:1 1 auto;width:100%;min-width:0;max-width:100%;padding:2px 1px 8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 #games .game-category-tabs::-webkit-scrollbar{display:none}
-#games .game-category-tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:0 14px;border:1px solid #E2E8F0;border-radius:999px;background:#FFFFFF;color:#334155;font-family:Inter,sans-serif;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;scroll-snap-align:start;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+#games .game-category-tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:0 14px;border:2px solid #222222;border-radius:6px;background:#FFFFFF;color:#090D16;font-family:Inter,sans-serif;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;scroll-snap-align:start;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 #games .game-category-tab small{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F1F5F9;color:#64748B;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
-#games .game-category-tab.active{border-color:#2563EB;background:#FFFFFF;color:#2563EB}
+#games .game-category-tab.active{border-color:#222222;background:#2563EB;color:#FFFFFF;box-shadow:3px 3px 0 #222222}
 #games .game-category-tab.active small{background:#EFF6FF;color:#2563EB}
 #games .game-category-tab:focus-visible,#games .game-category-arrow:focus-visible{outline:3px solid rgba(37,99,235,.22);outline-offset:2px}
 #games .game-category-arrow{display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #E2E8F0;border-radius:12px;background:#FFFFFF;color:#2563EB;font-family:Inter,sans-serif;font-size:25px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease}
