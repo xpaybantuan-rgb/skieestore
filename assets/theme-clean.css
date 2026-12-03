@@ -335,17 +335,17 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
 @media(max-width:360px){.xp-footer .xp-social-tab{gap:5px!important;padding:7px!important;font-size:10px!important}.xp-footer .xp-social-tab svg{width:18px!important;height:18px!important;flex-basis:18px!important}}
 /* Standalone login/register remain on their existing ice-mist background. */
 .skiee-bottom-nav,.bottomnav{
- background:#FFFFFF!important;border:2.5px solid #0F172A!important;border-radius:10px!important;
+ background:#FFFFFF!important;border:2.5px solid #0F172A!important;border-radius:16px!important;
  box-shadow:4px 4px 0 #0F172A!important;box-sizing:border-box!important;
 }
 .skiee-bottom-nav .nav-item,.bottomnav a{
- color:var(--theme-muted)!important;background:transparent!important;border:1px solid transparent!important;border-radius:8px!important;
+ color:var(--theme-muted)!important;background:transparent!important;border:1px solid transparent!important;border-radius:12px!important;
 }
 .skiee-bottom-nav .nav-item.active,.skiee-bottom-nav .nav-item[aria-current="page"],.bottomnav a.active,.bottomnav a[aria-current="page"]{
  color:var(--theme-blue)!important;background:var(--theme-blue-soft)!important;border:2px solid #0F172A!important;
  box-shadow:2px 2px 0 #0F172A!important;
 }
-@media(max-width:767px){.skiee-bottom-nav{width:calc(100% - 20px)!important;max-width:1120px!important;min-height:60px!important;left:10px!important;right:10px!important;bottom:8px!important;margin:0 auto!important}}
+@media(max-width:767px){.skiee-bottom-nav{width:calc(100% - 20px)!important;max-width:1120px!important;min-height:58px!important;left:10px!important;right:10px!important;bottom:8px!important;margin:0 auto!important}}
 @media(prefers-reduced-motion:reduce){
  .btn,.button,.primary,.btn-primary,.auth-submit,.site-menu-login,.pay-now,.nickname-check-button,.calc-cta,.article-read,.game-catalog-more,.p-btn,#lookup button,.form button[type="submit"]{transition:none!important}
 }
