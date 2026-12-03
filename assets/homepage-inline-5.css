@@ -4,6 +4,14 @@
 
 /* Shared visual theme is defined once in assets/theme-clean.css. */
 
+.region-promo-section{padding:12px 0 0}
+.region-promo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:92px;padding:14px 16px;background:#BFDBFE;border:2px solid #0F172A;border-radius:10px;box-shadow:3px 3px 0 #0F172A;color:#090D16;text-decoration:none;box-sizing:border-box}
+.region-promo-copy{display:flex;min-width:0;flex-direction:column;gap:5px}
+.region-promo-copy strong{font:800 14px/1.25 "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.region-promo-copy small{font:500 11px/1.4 Inter,sans-serif;color:#1E293B}
+.region-promo-cta{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;background:#FACC15;border:2px solid #0F172A;border-radius:8px;box-shadow:2px 2px 0 #0F172A;color:#090D16;font:800 11px/1 Inter,sans-serif;white-space:nowrap}
+.region-promo:active .region-promo-cta{transform:translate(1px,1px);box-shadow:1px 1px 0 #0F172A}
+@media(max-width:390px){.region-promo{gap:8px;padding:12px;min-height:88px}.region-promo-copy strong{font-size:12px}.region-promo-copy small{font-size:10px}.region-promo-cta{min-height:38px;padding:0 8px;font-size:10px}}
 /* SKIEESTORE hero banner — rebuilt as a single preloaded track. */
 .home-banner-section{padding:18px 0 0;background:transparent}
 .home-banner{position:relative;width:100%;overflow:hidden;border:2px solid #222222;border-radius:8px;box-shadow:4px 4px 0 #222222;aspect-ratio:16/9;touch-action:pan-y;user-select:none;-webkit-user-select:none}
