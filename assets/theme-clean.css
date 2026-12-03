@@ -379,3 +379,11 @@ main{padding-bottom:112px!important}
 :where(.skiee-bottom-nav,.bottomnav){border:2.5px solid #0F172A!important;border-radius:12px!important;box-shadow:4px 4px 0 #0F172A!important}
 @media(max-width:767px){body{padding-bottom:124px!important}main{padding-bottom:112px!important}.legal-page{margin-top:18px;width:calc(100% - 24px)}.legal-page .legal-hero,.legal-page .legal-card{padding:17px!important}}
 @media(prefers-reduced-motion:reduce){:where(button,a,.btn,.button){transition:none!important}}
+
+/* Custom 404 page. */
+.error-page{width:min(720px,calc(100% - 28px));margin:clamp(42px,10vh,110px) auto 0;padding:26px;background:#fff;border:2.5px solid #0F172A;border-radius:12px;box-shadow:4px 4px 0 #0F172A;text-align:center}
+.error-page .error-code{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:42px;padding:5px 12px;background:#FACC15;border:2px solid #0F172A;border-radius:8px;box-shadow:3px 3px 0 #0F172A;font:900 19px Inter,sans-serif}
+.error-page h1{margin:18px 0 8px;font:800 clamp(25px,5vw,36px)/1.2 "Plus Jakarta Sans",sans-serif;color:#090D16}
+.error-page p{margin:0 auto 20px;max-width:520px;font:500 14px/1.7 Inter,sans-serif;color:#334155}
+.error-page .error-home{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;background:#2563EB;color:#fff;border:2.5px solid #0F172A;border-radius:9px;box-shadow:4px 4px 0 #0F172A;font:800 13px Inter,sans-serif;text-decoration:none}
+.error-page .error-home:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #0F172A}
