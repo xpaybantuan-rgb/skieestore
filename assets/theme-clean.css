@@ -348,7 +348,7 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
  outline:3px solid var(--theme-blue)!important;outline-offset:2px!important;border-radius:3px!important;
 }
 body #footer.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"]{
- justify-content:center!important;min-height:46px!important;margin:2px 0 7px!important;padding:8px 10px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;margin:2px 0 7px!important;padding:8px 10px!important;
  color:#FFFFFF!important;background:var(--theme-blue)!important;border:2px solid var(--theme-outline)!important;
  border-radius:6px!important;box-shadow:3px 3px 0 var(--theme-outline)!important;
  text-decoration:none!important;font-weight:800!important;text-align:center!important;
