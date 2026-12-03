@@ -1,136 +1,26 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="/manifest.webmanifest">
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#2563EB">
-<link rel="apple-touch-icon" href="/assets/skieestore-logo-asli.png"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#2563EB"><title>Cek Pesanan — SKIEESTORE</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cek-pesanan-inline-1.css?v=20261130-ui-2">
+<title>Track Order | SKIEESTORE</title>
+<meta name="description" content="Lacak pesanan SKIEESTORE melalui tab Track Order pada toko resmi Saweria @skieestore.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/skieestore-global.css?v=20261203-global-final1">
-<link rel="icon" type="image/webp" href="/assets/skieestore-logo-exact.webp?v=3">
-<link rel="stylesheet" href="/assets/cek-pesanan-inline-2.css?v=2">
-
-
-
-
-
-
-
-
-
-
-
-
-  <link rel="stylesheet" href="assets/header-compact.css?v=2">
-
-<link rel="stylesheet" href="/assets/cek-pesanan-inline-3.css?v=1">
-<script id="skiee-global-text-normalizer">
-(function(){
-  function clean(root){
-    if(!root||!root.querySelectorAll)return;
-    root.querySelectorAll('.xp-footer *,.game-count-badge,.game-badge,.catalog-count,.product-count,.badge-count,[class*="badge"],[class*="count"]').forEach(function(el){
-      if(el.children.length)return;
-      var v=(el.textContent||'').trim(),m=v.match(/^(\\d+)\\s+PRODUK\\s+(?:AKTIF|A[A-Z ]*).*$/i);
-      if(m)el.textContent=m[1]+' Produk';
-      else if((m=v.match(/^(\\d+)\\s+ITEM\\s+(?:AKTIF|A[A-Z ]*).*$/i)))el.textContent=m[1]+' Item';
-    });
-    root.querySelectorAll('.xp-footer *').forEach(function(el){
-      if(el.children.length)return;
-      var v=el.textContent||'';
-      el.textContent=v.replace(/\\bQRQRIS\\b/g,'QRIS').replace(/\\bDDANA\\b/g,'DANA').replace(/\\bOOVO\\b/g,'OVO');
-    });
-  }
-  function start(){clean(document);var target=document.body;if(target&&window.MutationObserver)new MutationObserver(function(records){records.forEach(function(r){r.addedNodes&&r.addedNodes.forEach(function(n){if(n.nodeType===1)clean(n);});});}).observe(target,{childList:true,subtree:true});}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
-</script>
-
-
-<link rel="stylesheet" href="/assets/modern-ui.css?v=20261203-ui-final2">
 <link rel="stylesheet" href="/assets/site-nav.css?v=20261203-neo1001">
-<link rel="stylesheet" href="/assets/global-ui-overrides.css?v=20261203-neo1001">
-</head><body>
-<div class="header-search-panel" id="headerSearchPanel" hidden><div class="container"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalGameSearch" type="search" placeholder="Cari game..." autocomplete="off" aria-label="Cari game"></label></div></div><main class="container main"><section class="panel"><div class="kicker">ORDER TRACKING</div><h1>Cek Pesanan</h1><p class="muted">Masukkan Nomor Invoice untuk melihat status transaksi SKIEESTORE kamu.</p><form class="form" id="lookup"><input id="code" placeholder="Contoh: SS-1DB190F7BB2341B7" autocomplete="off" required minlength="8" maxlength="40"><button id="submit" type="submit">Lacak Pesanan</button></form><section class="recent-orders" id="recentOrders" aria-label="Riwayat Pesanan Terakhir di Perangkat Ini"><h2>Riwayat Pesanan Terakhir di Perangkat Ini</h2><p class="muted">Maksimal 5 invoice yang tersimpan di browser perangkat ini.</p><div class="recent-orders-list" id="recentOrdersList"></div></section><div class="result" id="result" aria-live="polite"></div><div class="steps">Nomor Invoice dapat ditemukan pada bukti atau detail pesanan. Masukkan kode invoice persis seperti yang tertera.</div></section></main><script>
-const yearEls=document.querySelectorAll(".footer-year");yearEls.forEach(e=>e.textContent=new Date().getFullYear());
-const URL="https://rjgeitbkpcyymgemcztx.supabase.co",KEY="sb_publishable_1b6C4q5vgbX0XfP_EV5yjQ_Qk9Cq4lR",el=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),labels={pending_payment:"Menunggu Pembayaran",paid:"Sudah Dibayar",processing:"Sedang Diproses",success:"Berhasil",failed:"Gagal",cancelled:"Dibatalkan",refunded:"Dana Dikembalikan"};
-el("lookup").addEventListener("submit",async e=>{e.preventDefault();const code=el("code").value.trim().toUpperCase();if(!code)return;el("submit").disabled=true;el("submit").textContent="Memeriksa…";el("result").innerHTML='<p class="muted">Sedang mencari pesanan…</p>';try{const r=await fetch(URL+"/rest/v1/rpc/xpaypoint_lookup_order",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_order_code:code})});if(!r.ok)throw Error("Layanan cek pesanan belum tersedia. Coba beberapa saat lagi.");const rows=await r.json();if(!rows.length){el("result").innerHTML='<div class="error">Pesanan tidak ditemukan. Periksa kembali Nomor Invoice kamu.</div>';return}const o=rows[0],d=new Date(o.created_at),canPay=o.status==="pending_payment";el("result").innerHTML='<div class="card"><span class="status">'+esc(labels[o.status]||o.status)+'</span><div class="row"><span>Nomor Pesanan</span><strong>'+esc(o.order_code)+'</strong></div><div class="row"><span>Game</span><strong>'+esc(o.game_name)+'</strong></div><div class="row"><span>Produk</span><strong>'+esc(o.product_name)+'</strong></div><div class="row"><span>Tanggal</span><strong>'+esc(d.toLocaleString("id-ID"))+'</strong></div>'+(o.fulfilled_at?'<div class="row"><span>Selesai</span><strong>'+esc(new Date(o.fulfilled_at).toLocaleString("id-ID"))+'</strong></div>':'')+(canPay?'<input class="pay-phone" id="resumeWhatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nomor WhatsApp saat checkout" aria-label="Nomor WhatsApp saat checkout"><button type="button" class="pay-now" id="resumePayment">Bayar Sekarang</button><p class="pay-help">Masukkan nomor WhatsApp yang digunakan saat membuat pesanan untuk membuka kembali pembayaran.</p>':'')+'</div>';if(canPay){const savedToken=sessionStorage.getItem("skiee_guest_token_"+o.order_code);if(savedToken)el("resumeWhatsapp").hidden=true;el("resumePayment").addEventListener("click",async()=>{const phone=el("resumeWhatsapp").value.trim(),btn=el("resumePayment"),guestToken=sessionStorage.getItem("skiee_guest_token_"+o.order_code);if(!guestToken&&!phone){el("resumeWhatsapp").focus();return}btn.disabled=true;btn.textContent="Menyiapkan QRIS Duitku…";try{const action=guestToken?"topup_create":"topup_resume",payload=guestToken?{order_code:o.order_code,guest_token:guestToken}:{order_code:o.order_code,whatsapp:phone};const r=await fetch("/api/duitku?action="+action,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok||!d.payment)throw Error(d.code==="DUITKU_NOT_CONFIGURED"?"Kredensial merchant Duitku belum dikonfigurasi.":d.code==="STORE_MAINTENANCE"?"Toko sedang maintenance.":d.message||d.code||"Pembayaran belum dapat dibuka.");const p=d.payment;if(p.payment_url){location.href=p.payment_url;return}throw Error("Tautan pembayaran Duitku tidak tersedia.");}catch(err){el("result").insertAdjacentHTML("beforeend",'<div class="error" style="margin-top:10px">'+esc(err.message)+'</div>');btn.disabled=false;btn.textContent="Coba Lagi"}})}}catch(err){el("result").innerHTML='<div class="error">'+esc(err.message)+'</div>'}finally{el("submit").disabled=false;el("submit").textContent="Lacak Pesanan"}});
-
-const initialOrderCode=new URLSearchParams(location.search).get("order_code");if(initialOrderCode){el("code").value=initialOrderCode.toUpperCase();el("lookup").requestSubmit();}
-</script>
-<script>document.querySelectorAll(".footer-year").forEach(e=>e.textContent=new Date().getFullYear());</script>
-
-<script>
-
-</script>
-<script>document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().getFullYear());</script>
-
-<div class="toast" id="toast" hidden></div>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="Asisten virtual SKIEESTORE" hidden>
-  <div class="chat-head">
-    <div class="chat-brand"><span class="chat-avatar" aria-label="Logo SKIEESTORE">S</span><div class="chat-brand-copy"><strong>SKIEESTORE AI · Asisten Virtual</strong></div></div>
-    <button class="chat-close" id="chatClose" aria-label="Tutup chat">×</button>
-  </div>
-  <div class="chat-toolbar">
-    <button class="chat-tool-btn primary" id="chatNew">＋ Chat baru</button>
-    <button class="chat-tool-btn" id="chatHistoryOpen">◷ Riwayat chat</button>
-  </div>
-  <div class="chat-history-panel" id="chatHistoryPanel" hidden>
-    <div class="chat-history-head"><span>Riwayat percakapan</span><button class="chat-close" id="chatHistoryClose" aria-label="Tutup riwayat">×</button></div>
-    <div class="chat-history-list" id="chatHistoryList"></div>
-  </div>
-  <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-  <div class="chat-typing" id="chatTyping" hidden>SKIEESTORE AI sedang mengetik…</div>
-  <form class="chat-compose" id="chatForm">
-    <textarea id="chatInput" rows="1" maxlength="2500" placeholder="Tulis pertanyaanmu…" aria-label="Pesan untuk SKIEESTORE AI"></textarea>
-    <button class="chat-compose-btn chat-clear" id="chatClear" type="button" aria-label="Hapus semua teks" title="Hapus semua teks" hidden>×</button>
-    <button class="chat-compose-btn" id="chatExpand" type="button" aria-label="Perbesar kolom pesan" title="Perbesar kolom pesan">⤢</button>
-    <button class="chat-send" id="chatSend" type="submit" aria-label="Kirim pesan">➤</button>
-  </form>
-  <div class="chat-footer">© <span id="chatYear"></span> SKIEESTORE · Asisten virtual</div>
-</div>
-
-
-<script>(()=>{const KEY="skieestore_recent_orders_v1",code=document.getElementById("code"),form=document.getElementById("lookup"),list=document.getElementById("recentOrdersList");if(!code||!form||!list)return;const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let items=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||"[]");items=Array.isArray(parsed)?parsed.slice(0,5):[]}catch(_){items=[]}if(!items.length){list.innerHTML='<div class="recent-orders-empty">Belum ada invoice tersimpan di perangkat ini.</div>';return}list.innerHTML=items.map((o,i)=>'<button type="button" class="recent-order-item" data-recent-index="'+i+'" aria-label="Buka invoice '+esc(o.order_code)+' untuk '+esc(o.game_name||"Game")+' - '+esc(o.product_name||"Produk")+'"><strong>'+esc(o.order_code)+'</strong><span class="recent-order-details">'+esc(o.game_name||"Game")+' <span class="recent-order-separator" aria-hidden="true">•</span> '+esc(o.product_name||"Produk")+'</span><small>'+esc(o.created_at?new Date(o.created_at).toLocaleString("id-ID"):"Tanggal tidak tersedia")+'</small></button>').join("");list.addEventListener("click",e=>{const item=e.target.closest("[data-recent-index]");if(!item)return;const record=items[Number(item.dataset.recentIndex)];if(!record||!record.order_code)return;code.value=record.order_code;form.requestSubmit()})})();</script>
-
-<script id="skiee-production-text-hotfix-v2">
-(function(){
- function clean(root){
-  if(!root||!root.querySelectorAll)return;
-  root.querySelectorAll('#gameGrid .gamecard .gameinfo small,.gamegrid .gamecard .gameinfo small').forEach(function(el){
-   var v=(el.textContent||'').trim(),m=v.match(/^(\d+)\s+PRODUK\b.*$/i);
-   if(m){var next=m[1]+' Produk';if(v!==next)el.textContent=next;return;}
-   m=v.match(/^(\d+)\s+ITEM\b.*$/i);
-   if(m){var nextItem=m[1]+' Item';if(v!==nextItem)el.textContent=nextItem;}
-  });
-  root.querySelectorAll('.xp-foot-payments span,.xp-footer .xp-foot-payments span').forEach(function(el){
-   var v=(el.textContent||'').trim();
-   var next=v.replace(/QRQRIS/gi,'QRIS').replace(/DDANA/gi,'DANA').replace(/OOVO/gi,'OVO');
-   if(v!==next)el.textContent=next;
-  });
- }
- function start(){
-  clean(document);
-  if(window.MutationObserver&&document.body){
-   var observer=new MutationObserver(function(){clean(document);});
-   observer.observe(document.body,{subtree:true,childList:true,characterData:true});
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<link rel="stylesheet" href="/assets/cek-pesanan-inline-4.css?v=20261130-ui-2">
-
-<script src="/assets/global-assistant.js?v=20261203-neo1001" defer></script><script src="/assets/skieestore-global.js?v=20261203-neo1002" defer></script><script src="/assets/site-nav.js?v=20261203-neo1001" defer></script><script src="/assets/global-footer.js?v=20261203-footer-final1" defer></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(error){console.warn("PWA service worker gagal didaftarkan",error);});});}</script>
 <link rel="stylesheet" href="/assets/theme-clean.css?v=20261203-neo1002">
-</body></html>
+</head>
+<body>
+<script src="/assets/site-nav.js?v=20261203-neo1001" defer></script>
+<main class="error-page" role="main">
+<span class="error-code">TRACK ORDER</span>
+<h1>Lacak Pesanan</h1>
+<p>Pelacakan pesanan, invoice, dan status pengiriman dilakukan melalui tab <strong>Track Order</strong> pada toko resmi Saweria SKIEESTORE.</p>
+<a class="error-home" href="https://saweria.co/skieestore/toko-top-up" rel="noopener noreferrer">Buka Track Order di Saweria →</a>
+</main>
+<script src="/assets/global-footer.js?v=20261203-footer-final1" defer></script>
+</body>
+</html>
