@@ -58,8 +58,8 @@ a{-webkit-tap-highlight-color:transparent}
 body>header,body>header.header,header.header,.header,body .top,body header.top,body .site-header,
 .header-search-panel,.main-header-search-panel{
  background:#FFFFFF!important;color:var(--theme-text)!important;
- border:2px solid var(--theme-outline)!important;border-radius:8px!important;
- box-shadow:4px 4px 0 var(--theme-outline)!important;
+ border:2.5px solid #0F172A!important;border-radius:10px!important;
+ box-shadow:4px 4px 0 #0F172A!important;
 }
 .nav,.header .nav,.nav.skiee-global-nav{
  background:#FFFFFF!important;border:2px solid var(--theme-outline)!important;
@@ -294,8 +294,8 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
 .region-check-result.loading{background:var(--theme-blue-soft)!important;color:var(--theme-text)!important}
 .region-check-result.error{background:#FED7D7!important;border-color:var(--theme-outline)!important;color:#742A2A!important}
 .region-check-result.success{background:var(--theme-yellow-soft)!important;border-color:var(--theme-outline)!important;color:var(--theme-text)!important}
-.region-check-data{border-top:1px solid #CBD5E0!important}
-.region-check-data span,.region-check-supported{color:var(--theme-muted)!important}
+.region-check-data{border-top:1px solid #CBD5E0!important}.region-check-data span{white-space:nowrap!important;flex-shrink:0!important}
+.region-check-data span,.region-check-supported{color:var(--theme-muted)!important}.region-check-topup-link{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:48px!important;margin-top:14px!important;padding:10px 14px!important;background:#FACC15!important;border:2px solid #0F172A!important;border-radius:10px!important;box-shadow:4px 4px 0 #0F172A!important;color:#090D16!important;font:800 12px/1.3 Inter,sans-serif!important;text-align:center!important;text-decoration:none!important;box-sizing:border-box!important}.region-check-topup-link:active{transform:translate(2px,2px)!important;box-shadow:2px 2px 0 #0F172A!important}
 
 /* Global footer — single source of truth, responsive three-column Neo-brutalism. */
 .xp-footer{box-sizing:border-box;width:100%;height:auto!important;margin-top:34px;padding:30px 0 26px!important;background:#fff!important;color:#090D16!important;border:2px solid #0f172a!important;border-bottom:0!important;border-radius:10px 10px 0 0!important;box-shadow:4px 4px 0 #0f172a!important}
