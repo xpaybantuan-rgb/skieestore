@@ -16,7 +16,7 @@ footer.innerHTML=`
     <a href="https://saweria.co/skieestore/toko-top-up" target="_blank" rel="noopener noreferrer">Buka Katalog &amp; Pilih Nominal</a><a href="https://saweria.co/skieestore/toko-top-up" target="_blank" rel="noopener noreferrer">Lacak Pesanan · Tab Track Order</a>
    </div><p class="xp-foot-note">Pembayaran dilakukan di checkout Saweria; pilihan metode mengikuti yang tampil saat checkout, termasuk QRIS bila tersedia. Simpan Track ID setelah membayar. Status pesanan dapat berubah dari Bayar, Diproses, hingga Selesai/Terkirim.</p></section>
    <section class="xp-foot-links-section"><h3>Fitur &amp; Panduan</h3><div class="xp-foot-links">
-    <a href="/profil">SKIEE Membership</a><a href="/artikel">Artikel / Blog</a><a href="/kalkulator/win-rate">Kalkulator Win Rate</a><a href="/kalkulator/magic-wheel">Kalkulator Magic Wheel</a><a href="/kalkulator/zodiac">Kalkulator Zodiac</a>
+    <a href="/artikel">Artikel / Blog</a><a href="/kalkulator/win-rate">Kalkulator Win Rate</a><a href="/kalkulator/magic-wheel">Kalkulator Magic Wheel</a><a href="/kalkulator/zodiac">Kalkulator Zodiac</a>
    </div></section>
    <section class="xp-foot-contact-section"><h3>Hubungi Kami</h3><div class="xp-foot-contact">
     <a href="https://wa.me/6282160778137?text=Halo%20Admin%20SKIEESTORE%2C%20saya%20butuh%20bantuan%20dari%20website%20skieestore.biz.id%3A%0A%0A%E2%80%A2%20Layanan%3A%20%0A%E2%80%A2%20Nomor%20Invoice%3A%20%0A%E2%80%A2%20Kendala%20%2F%20Pertanyaan%3A%20" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Customer Service SKIEESTORE"><span>WhatsApp Customer Service</span></a>
