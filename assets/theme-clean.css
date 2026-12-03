@@ -186,10 +186,12 @@ body :is(input,textarea)::placeholder{color:#4A5568!important;opacity:1!importan
  border:2px solid var(--theme-outline)!important;border-radius:6px!important;
  box-shadow:2px 2px 0 var(--theme-outline)!important;
 }
-#games .game-category-tab.active,#games .game-category-tab[aria-selected="true"],
-#games .game-category-tab.active span,#games .game-category-tab[aria-selected="true"] span{
+#games .game-category-tab.active,#games .game-category-tab[aria-selected="true"]{
  background:var(--theme-blue)!important;color:#FFFFFF!important;border-color:var(--theme-outline)!important;
  box-shadow:3px 3px 0 var(--theme-outline)!important;
+}
+#games .game-category-tab.active span,#games .game-category-tab[aria-selected="true"] span{
+ color:#FFFFFF!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
 #games .game-category-tab small{background:var(--theme-yellow)!important;color:var(--theme-text)!important;border-radius:4px!important}
 #games .game-category-arrow:disabled{background:#EDF2F7!important;color:#718096!important;opacity:.62}
