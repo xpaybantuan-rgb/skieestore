@@ -7,10 +7,10 @@ footer.className="xp-footer";footer.id="footer";
 footer.innerHTML=`
  <div class="xp-foot-wrap">
   <a class="xp-foot-brand" href="/" aria-label="SKIEESTORE Beranda"><img class="xp-foot-logo" src="/assets/skieestore-logo-transparent.png?v=1" alt="SKIEESTORE"></a>
-  <p class="xp-foot-desc">Top up game dan voucher digital jadi lebih sat-set! Pilih produk, isi data, lalu bayar praktis via QRIS. Pesanan diproses cepat dan otomatis, jadi kamu bisa langsung lanjut mabar.</p>
+  <p class="xp-foot-desc">Pilih game di katalog SKIEESTORE, lanjutkan ke halaman Saweria untuk memilih nominal dan menyelesaikan transaksi. Status pesanan dapat diperiksa melalui tab Track Order di katalog Saweria.</p>
   <div class="xp-foot-grid">
    <section class="xp-foot-links-section"><h3>Informasi &amp; Bantuan</h3><div class="xp-foot-links">
-    <a href="/tentang-skieestore">Tentang SKIEESTORE</a><a href="/pusat-bantuan">Pusat Bantuan</a><a href="/cara-top-up">Cara Top Up</a><a href="/kebijakan-privasi">Kebijakan Privasi</a><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
+    <a href="/tentang-skieestore">Tentang SKIEESTORE</a><a href="/pusat-bantuan">Pusat Bantuan</a><a href="https://saweria.co/skieestore/toko-top-up">Katalog Saweria</a><a href="/kebijakan-privasi">Kebijakan Privasi</a><a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
    </div></section>
   <section class="xp-foot-links-section"><h3>Fitur &amp; Panduan</h3><div class="xp-foot-links">
     <a href="/profil">SKIEE Membership</a><a href="/artikel">Artikel / Blog</a><a href="/kalkulator/win-rate">Kalkulator Win Rate</a><a href="/kalkulator/magic-wheel">Kalkulator Magic Wheel</a><a href="/kalkulator/zodiac">Kalkulator Zodiac</a>
