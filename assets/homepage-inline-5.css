@@ -115,11 +115,15 @@ main .price, main .product-price, main .nominal-price, main .checkout-total{colo
 @media(prefers-reduced-motion:reduce){.flash-sale-item{transition:none}}
 
 
-/* Horizontal product category tabs */
-#games .game-category-tabs{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 10px;margin:0 0 12px}
+/* Horizontal product category tabs with visible arrow controls */
+#games .game-category-nav{display:flex;align-items:center;gap:7px;width:100%;min-width:0;margin:0 0 12px}
+#games .game-category-tabs{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 10px}
 #games .game-category-tabs::-webkit-scrollbar{display:none}
+#games .game-category-arrow{display:inline-flex;flex:0 0 40px;align-items:center;justify-content:center;width:40px;height:44px;padding:0;border:1px solid #E2E8F0;border-radius:12px;background:#FFFFFF;color:#2563EB;font-family:Inter,sans-serif;font-size:26px;font-weight:600;line-height:1;cursor:pointer;transition:background .18s ease,border-color .18s ease,opacity .18s ease}
+#games .game-category-arrow:hover:not(:disabled){border-color:#2563EB;background:#EFF6FF}
+#games .game-category-arrow:disabled{color:#94A3B8;background:#F8FAFC;opacity:.55;cursor:default}
 #games .game-category-tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid #E2E8F0;border-radius:999px;background:#FFFFFF;color:#334155;font-family:Inter,sans-serif;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 #games .game-category-tab small{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F1F5F9;color:#64748B;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
 #games .game-category-tab.active{border-color:#2563EB;background:#FFFFFF;color:#2563EB}
 #games .game-category-tab.active small{background:#EFF6FF;color:#2563EB}
-@media(min-width:768px){#games .game-category-tabs{gap:10px;margin-bottom:14px}#games .game-category-tab{padding:0 17px;font-size:13px}}
+@media(min-width:768px){#games .game-category-nav{gap:10px;margin-bottom:14px}#games .game-category-arrow{flex-basis:44px;width:44px;height:46px}#games .game-category-tabs{gap:10px}#games .game-category-tab{padding:0 17px;font-size:13px}}
