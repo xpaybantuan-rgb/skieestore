@@ -2,69 +2,7 @@
 
 
 
-/* SKIEESTORE visual-only clean storefront finish. Geometry, order and interactions stay untouched. */
-:root{
- --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F8FAFC;--text:#172033;--muted:#64748B;
- --line:#E2E8F0;--accent:#087BFF;--accent2:#0756D8;--soft:#EFF8FF;
- --shadow:0 8px 24px rgba(15,23,42,.055);
-}
-html[data-theme="light"], html, body{color-scheme:light;background:#F8FAFC;color:#172033}
-body, main{color:#172033}
-.topline{background:#2563EB!important;color:#fff!important}
-.header, body>header, .header-search-panel, .main-header-search-panel{
- background:#fff!important;border-color:#E2E8F0!important;box-shadow:0 2px 12px rgba(15,23,42,.035)!important;
-}
-.nav, .header .nav, .nav.skiee-global-nav{
- background:#fff!important;border:1px solid #E2E8F0!important;border-radius:12px!important;box-shadow:none!important;
-}
-.nav a, .header .nav a, .nav.skiee-global-nav a{
- background:#fff!important;color:#475569!important;border:1px solid transparent!important;border-radius:9px!important;box-shadow:none!important;
-}
-.nav a.active, .nav a[aria-current="page"], .header .nav a.active, nav.skiee-mobile-nav a.active, nav.skiee-mobile-nav a[aria-current="page"], .bottomnav a.active, .bottomnav a[aria-current="page"], .skiee-bottom-nav .nav-item.active{
- background:#FFFFFF!important;background-color:#FFFFFF!important;color:#2563EB!important;
- border-color:#2563EB!important;box-shadow:none!important;
-}
-main .hero-card, main .product, main .state, main .notice, main .info-card, .product-choice, .shortcut-card, .payment-option{
- background:#fff!important;border:1px solid #E2E8F0!important;border-radius:14px!important;
- box-shadow:0 4px 16px rgba(15,23,42,.045)!important;color:#172033!important;
-}
-main .product:hover, .product-choice:hover, .shortcut-card:hover, .payment-option:hover{
- border-color:#B9D9FF!important;box-shadow:0 8px 22px rgba(8,123,255,.08)!important;
-}
-main button, main .btn, main .primary, main .product button, .header-menu-panel a{
- border-radius:10px!important;box-shadow:none!important;
- transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease!important;
-}
-main .primary, main .btn-primary, main .product button:not(:disabled){
- background:#2563EB!important;color:#fff!important;border:1px solid #2563EB!important;
-}
-main .primary:hover, main .btn-primary:hover, main .product button:not(:disabled):hover{
- background:#0669DC!important;border-color:#0669DC!important;box-shadow:0 5px 14px rgba(8,123,255,.16)!important;
-}
-main input:not([type=checkbox]):not([type=radio]):not([type=submit]), main select, main textarea, main .searchbox, .header-search-panel .searchbox, .main-header-search-panel .searchbox{
- background:#fff!important;color:#172033!important;border:1px solid #DCE5EF!important;
- border-radius:10px!important;box-shadow:none!important;
-}
-main input:focus, main select:focus, main textarea:focus{
- border-color:#2563EB!important;outline:3px solid rgba(37,99,235,.12)!important;outline-offset:1px!important;
-}
-main h1, main h2, main h3, main h4, .xp-footer h3, .xp-footer h4{color:#172033!important}
-main .price, main .product-price, main .nominal-price, main .checkout-total{color:#2563EB!important}
-.xp-footer#footer, footer.xp-footer, #footer.xp-footer{
- background:#fff!important;border-top:1px solid #E2E8F0!important;border-radius:0!important;box-shadow:none!important;
-}
-.xp-footer h3, .xp-footer .xp-foot-meta-row strong{color:#172033!important}
-.xp-footer .xp-foot-desc, .xp-footer .xp-foot-meta-row>span:last-child{color:#64748B!important}
-.xp-footer .xp-foot-links a, .xp-footer .xp-foot-contact a, .xp-footer .xp-foot-meta-row a{color:#2563EB!important}
-[fill="#FFD600"], [fill="#FACC15"]{fill:#087BFF!important}
-[stroke="#0F172A"], [stroke="#0f172a"], [stroke="#191b22"]{stroke:#334155!important}
-
-
-
-
-/* Final visual cleanup: remove thick outlines and offset brutalist shadows without changing layout or behavior. */
-:root{--line:#E2E8F0;--shadow-soft:0 4px 16px rgba(15,23,42,.055)}
-:where(#searchSuggestions,#topupSearchResults){background:#fff!important;border-color:#E2E8F0!important;box-shadow:0 10px 28px rgba(15,23,42,.10)!important}
+/* Shared visual theme is defined once in assets/theme-clean.css. */
 
 /* SKIEESTORE hero banner — rebuilt as a single preloaded track. */
 .home-banner-section{padding:18px 0 0;background:transparent}
