@@ -55,3 +55,5 @@ main input:focus, main select:focus, main textarea:focus{
   border-color:#60A5FA!important;outline:0!important;box-shadow:0 0 0 3px rgba(37,99,235,.11)!important;
 }
 main .kicker, main .eyebrow, main .price{color:#2563EB!important}
+
+@media(max-width:767px){body>header.header{width:calc(100% - 20px)!important;margin:7px auto 10px!important;border-radius:16px!important}}
