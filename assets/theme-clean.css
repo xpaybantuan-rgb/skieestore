@@ -297,17 +297,76 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
 .region-check-data{border-top:1px solid #CBD5E0!important}
 .region-check-data span,.region-check-supported{color:var(--theme-muted)!important}
 
-/* Footer, assistant surfaces and persistent navigation. */
+/* Global footer — full Saweria-inspired Neo-brutalist treatment, layout stays 2 columns × 3 rows. */
 .xp-footer#footer,footer.xp-footer,#footer.xp-footer,.xp-footer{
- background:#FFFFFF!important;color:#090D16!important;border-top:2px solid var(--theme-outline)!important;
- box-shadow:0 -2px 0 var(--theme-outline)!important;
+ display:block!important;background:var(--theme-surface-muted)!important;color:var(--theme-text)!important;
+ border-top:3px solid var(--theme-outline)!important;box-shadow:0 -3px 0 var(--theme-outline)!important;
+ padding:30px 0 calc(92px + env(safe-area-inset-bottom))!important;margin-top:32px!important;
 }
-.xp-footer h3,.xp-footer h4,.xp-footer .xp-foot-brand,.xp-footer .xp-foot-desc,
-.xp-footer .xp-foot-security,.xp-footer .xp-foot-copy,.xp-footer .xp-foot-meta-row strong{color:#090D16!important}
-.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row a,
-.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"]{color:var(--theme-blue)!important}
-.xp-footer .xp-foot-payments span{background:#FFFFFF!important;color:var(--theme-text)!important;border:1px solid var(--theme-outline)!important;border-radius:5px!important;box-shadow:2px 2px 0 var(--theme-outline)!important}
-.xp-footer .xp-foot-security,.xp-footer .xp-foot-copy{border-color:var(--theme-outline)!important}
+.xp-footer .xp-foot-wrap{width:min(1160px,calc(100% - 32px))!important;margin:0 auto!important}
+.xp-footer .xp-foot-brand{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:190px!important;max-width:100%!important;min-height:48px!important;height:auto!important;
+ padding:6px 10px!important;background:#FFFFFF!important;border:2px solid var(--theme-outline)!important;
+ border-radius:8px!important;box-shadow:3px 3px 0 var(--theme-outline)!important;
+}
+.xp-footer .xp-foot-logo{display:block!important;width:168px!important;max-width:100%!important;height:36px!important;max-height:36px!important;object-fit:contain!important;object-position:left center!important}
+.xp-footer .xp-foot-desc{
+ max-width:100%!important;margin:16px 0 22px!important;padding:13px 14px!important;
+ color:var(--theme-text)!important;background:var(--theme-yellow-soft)!important;
+ border:2px solid var(--theme-outline)!important;border-radius:8px!important;
+ box-shadow:3px 3px 0 var(--theme-outline)!important;font-size:13px!important;line-height:1.65!important;
+}
+.xp-footer .xp-foot-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:14px!important;
+}
+.xp-footer .xp-foot-grid>section{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ min-width:0!important;padding:13px!important;background:#FFFFFF!important;
+ border:2px solid var(--theme-outline)!important;border-radius:8px!important;
+ box-shadow:3px 3px 0 var(--theme-outline)!important;
+}
+.xp-footer .xp-foot-grid h3{
+ display:inline-flex!important;align-self:flex-start!important;align-items:center!important;
+ width:max-content!important;max-width:100%!important;margin:0 0 10px!important;padding:6px 8px!important;
+ color:var(--theme-text)!important;background:var(--theme-yellow)!important;
+ border:2px solid var(--theme-outline)!important;border-radius:5px!important;
+ font:800 12px/1.25 "Plus Jakarta Sans",sans-serif!important;letter-spacing:.01em!important;
+}
+.xp-footer .xp-foot-links,.xp-footer .xp-foot-contact{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important}
+.xp-footer .xp-foot-links a,.xp-footer .xp-foot-contact a,.xp-footer .xp-foot-meta-row a{
+ display:flex!important;align-items:center!important;min-width:0!important;min-height:44px!important;
+ padding:7px 2px!important;color:var(--theme-blue)!important;background:transparent!important;
+ border:0!important;border-bottom:1px solid #CBD5E0!important;border-radius:0!important;
+ box-shadow:none!important;font:600 12px/1.45 Inter,sans-serif!important;
+ text-decoration:underline!important;text-decoration-color:var(--theme-blue)!important;text-underline-offset:3px!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.xp-footer .xp-foot-links a:last-child,.xp-footer .xp-foot-contact a:last-child{border-bottom:0!important}
+.xp-footer .xp-foot-links a:focus-visible,.xp-footer .xp-foot-contact a:focus-visible{
+ outline:3px solid var(--theme-blue)!important;outline-offset:2px!important;border-radius:3px!important;
+}
+body #footer.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"]{
+ justify-content:center!important;min-height:46px!important;margin:2px 0 7px!important;padding:8px 10px!important;
+ color:#FFFFFF!important;background:var(--theme-blue)!important;border:2px solid var(--theme-outline)!important;
+ border-radius:6px!important;box-shadow:3px 3px 0 var(--theme-outline)!important;
+ text-decoration:none!important;font-weight:800!important;text-align:center!important;
+}
+body #footer.xp-footer .xp-foot-contact a[aria-label="WhatsApp Customer Service SKIEESTORE"] span{
+ display:inline!important;color:#FFFFFF!important;background:transparent!important;font:800 12px/1.3 Inter,sans-serif!important;
+}
+.xp-footer .xp-foot-contact a.xp-foot-email{font-size:10px!important;letter-spacing:-.25px!important;white-space:nowrap!important}
+.xp-footer .xp-foot-meta-value{display:block!important;margin:0!important;padding:7px 2px!important;color:var(--theme-text)!important;font:600 12px/1.5 Inter,sans-serif!important}
+.xp-footer .xp-foot-contact a.xp-foot-location{color:var(--theme-blue)!important}
+.xp-footer .xp-foot-note{margin:8px 0 0!important;padding:9px!important;color:var(--theme-text)!important;background:var(--theme-blue-soft)!important;border:1px solid var(--theme-outline)!important;border-radius:5px!important;font:500 11px/1.5 Inter,sans-serif!important}
+.xp-footer .xp-foot-copy{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ margin:20px 0 0!important;padding:14px 2px 0!important;gap:10px!important;
+ color:var(--theme-text)!important;border-top:2px solid var(--theme-outline)!important;
+ font:600 11px/1.5 Inter,sans-serif!important;
+}
+.xp-footer .xp-foot-copy>span{color:var(--theme-text)!important}
 .skiee-bottom-nav,.bottomnav{
  background:#FFFFFF!important;border:2px solid var(--theme-outline)!important;border-radius:8px!important;
  box-shadow:4px 4px 0 var(--theme-outline)!important;
