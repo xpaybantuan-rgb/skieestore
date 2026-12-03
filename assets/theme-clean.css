@@ -335,7 +335,7 @@ body.topup-page .catalog-page>.intro .eyebrow{color:var(--theme-blue)!important}
 @media(max-width:360px){.xp-footer .xp-social-tab{gap:5px!important;padding:7px!important;font-size:10px!important}.xp-footer .xp-social-tab svg{width:18px!important;height:18px!important;flex-basis:18px!important}}
 /* Standalone login/register remain on their existing ice-mist background. */
 .skiee-bottom-nav,.bottomnav{
- background:#FFFFFF!important;border:2.5px solid #0F172A!important;border-radius:16px!important;
+ background:#FFFFFF!important;border:2.5px solid #0F172A!important;border-radius:10px!important;
  box-shadow:4px 4px 0 #0F172A!important;box-sizing:border-box!important;
 }
 .skiee-bottom-nav .nav-item,.bottomnav a{
