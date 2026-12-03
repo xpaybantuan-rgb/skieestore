@@ -93,7 +93,7 @@ function chatLinkLabel(value,fallback){
   const host=url.hostname.toLowerCase(),path=url.pathname.toLowerCase();
   if(host==="wa.me"||host==="api.whatsapp.com")return "Hubungi CS WhatsApp";
   if(path.includes("topup")||path.includes("produk"))return "Cek Produk";
-  if(path.includes("cek-pesanan"))return "Cek Pesanan";
+  if(path.includes("cek-pesanan"))return "Track Order";
   if(path.includes("pusat-bantuan"))return "Pusat Bantuan";
   if(path.includes("profil"))return "Buka Profil";
   const label=String(fallback||"").trim();
