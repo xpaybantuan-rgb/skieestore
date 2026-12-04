@@ -30,12 +30,10 @@ footer.innerHTML=`
     <h3>Fitur &amp; Kalkulator Game</h3>
     <div class="xp-foot-links xp-foot-feature-links">
      <a href="https://saweria.co/skieestore/toko-top-up" target="_blank" rel="noopener noreferrer">${icons.shop}Katalog Saweria</a>
-     <a href="/cek-region.html">${icons.region}Cek Region &amp; Nickname</a>
      <a href="/kalkulator/win-rate">${icons.win}Kalkulator Win Rate</a>
      <a href="/kalkulator/magic-wheel">${icons.wheel}Kalkulator Magic Wheel</a>
      <a href="/kalkulator/zodiac">${icons.zodiac}Kalkulator Zodiac</a>
      <a href="/artikel">${icons.article}Artikel / Blog</a>
-     <a href="https://saweria.co/skieestore/toko-top-up" target="_blank" rel="noopener noreferrer">${icons.track}Track Order / Lacak Pesanan</a>
     </div>
    </section>
    <section class="xp-foot-help-section">
