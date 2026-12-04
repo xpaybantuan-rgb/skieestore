@@ -1,4 +1,0 @@
-/* Global readable text and accessible placeholders; component visuals live in theme-clean.css. */
-:root{--skiee-ink:#090D16;--skiee-line:#0F172A}
-body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,legend,summary,small,strong,em,cite,time,address,caption,.muted,.text-muted,.subtitle,.subheading,.description,.lead,.eyebrow,.kicker,.section-description,.helper-text,.form-hint,.article-meta,.member-label,.member-card-note,.member-history-note,.auth-subtitle,.auth-switch,.auth-back,.auth-foot,.footer-simple,.footer-copy,.xp-foot-desc,.xp-foot-meta-row,.xp-foot-copy,.site-footer p,.site-footer a,.footer p,.footer a,.foot p,.foot a){opacity:1}
-body :is(input,textarea)::placeholder{color:#475569;opacity:1}
