@@ -519,11 +519,4 @@ document.querySelectorAll(".xp-foot-year").forEach(e=>e.textContent=new Date().g
  const values=result.querySelectorAll(".region-check-data strong"),regionRow=result.querySelector(".region-check-region-row");values[0].textContent=games[g];values[1].textContent=d.nickname;if(g==="free-fire"){values[2].textContent="Otomatis sesuai akun";}else if(d.region){values[2].textContent=d.region;}else{regionRow.hidden=true;}const gameLinks={"mobile-legends":"https://saweria.co/skieestore/toko-top-up/mobile-legends-bang-bang","free-fire":"https://saweria.co/skieestore/toko-top-up/free-fire","honor-of-kings":"https://saweria.co/skieestore/toko-top-up/honor-of-kings","pubg-mobile":"https://saweria.co/skieestore/toko-top-up/topup-pubg-mobile","valorant":"https://saweria.co/skieestore/toko-top-up/valorant","magic-chess-go-go":"https://saweria.co/skieestore/toko-top-up/magic-chess-go-go"};result.querySelector(".region-check-topup-link").href=gameLinks[g]||"https://saweria.co/skieestore/toko-top-up";
  }catch(err){result.className="region-check-result error";result.textContent="✕ "+(err.message||"Gagal mengecek region. Coba lagi.")}finally{button.disabled=false;button.textContent="CEK REGION SEKARANG"}
  });
-})()  const route=pathname.replace(/\\/$/,"");
-  const items=[
-   {href:"/",label:"Beranda",active:route==="",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>'},
-   {href:"/topup.html",label:"Top Up",active:route==="/topup"||route==="/topup.html",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>'},
-   {href:"/cek-pesanan.html",label:"Pesanan",active:route==="/cek-pesanan"||route==="/cek-pesanan.html",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>'},
-   {href:"/profil.html",label:"Profil",active:route==="/profil"||route==="/profil.html",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'}
-  ];
-;
+})();

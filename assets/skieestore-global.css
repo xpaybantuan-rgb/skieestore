@@ -138,7 +138,7 @@ main .price, main .product-price, main .nominal-price, main .checkout-total{colo
 @media(max-width:767px){
   .header .nav, .header nav.nav, nav.nav, .bottomnav{display:none!important;visibility:hidden!important;pointer-events:none!important}
   .skiee-bottom-nav{
-    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
     position:fixed!important;left:10px!important;right:10px!important;bottom:8px!important;
     z-index:2147483000!important;width:calc(100% - 20px)!important;max-width:1120px!important;
     margin:0 auto!important;padding:6px!important;gap:0!important;
